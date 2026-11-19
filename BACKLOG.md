@@ -2,6 +2,34 @@
 
 ---
 
+# PRIORITY: Qwen4 (as soon as open weights exist)
+
+State on 2026-11-19, from secondary coverage and posts on X (no primary Alibaba post was found):
+Qwen4-Max is out as a cloud model only (preview 2026-11-11, launch 2026-11-16, weights closed).
+Alibaba says smaller Qwen4 models will get open weights "soon", without a date; the sources disagree
+on whether a 27B is confirmed. Unsloth posted that Qwen4-27B will run on 16 GB of RAM (and that a
+12 GB variant is in work) with GGUFs on a new version of Unsloth Dynamic (3.1). No weights, model
+card or GGUF files exist yet. "16 GB" most likely means a 3-bit quant of a 27B (the Qwen3.8-27B
+`UD-Q3_K_XL` file is 13.4 GB), the same size class as our 27B stand, not a lighter model.
+
+Check for a release at most once a day. When a model card or weights appear:
+
+- [ ] Read the card and `config.json`: model type, layer pattern (GDN / full attention), hidden
+      size, vocabulary, whether the checkpoint keeps an MTP head, the chat template (thinking,
+      `reasoning_effort` levels). This decides how much of the worker carries over: the fast paths
+      (quantized-linear kernels, the fused GDN, the verify kernels) are written for `qwen3_5`.
+- [ ] Choose the checkpoint: an existing MLX conversion or our own quant; memory target as for
+      the 27B stand (a working limit of 24 GiB on the 32 GB machine, [docs/models.md](docs/models.md)).
+      A download needs the owner's OK.
+- [ ] Smoke on the plain MLX path, then the kernels' self-tests at load, the KV format check (KL
+      harness) and the greedy identity corpus.
+- [ ] Drafters: split the MTP head if the checkpoint has one (`scripts/perf/mtp/split_mtp.py`);
+      look for a DFlash drafter trained for the model; gate `auto` (`scripts/perf/mtp/gate_auto.sh`).
+- [ ] The benchmark matrix against llama.cpp (Unsloth's GGUF) and stock mlx-vlm, as for the 27B and
+      the 9B ([docs/perf/2026-11-17](docs/perf/2026-11-17/), [docs/perf/2026-11-18](docs/perf/2026-11-18/)).
+
+---
+
 # PRIORITY: qwen-server (production inference service)
 
 Replace the test CLI (`chat.py`) with a real service: Rust gateway + thin Python MLX
