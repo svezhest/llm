@@ -210,6 +210,19 @@ message Ack {} message Empty {}
 - [ ] KV for the 9B at long context: q8 + fp16 tail of 1024 (×0.23–0.34 of q8's KL, emulated) and K8 / V6 + rotation + tail (15 KiB/token) need a kernel and a speed A/B before any change; 6-bit fails at 32K.
 
 ## Open / later
+- **Closing the gaps, far future (owner, 2026-11-21: "later"; nothing of this is scheduled).** Where the
+  2026-11 benchmarks leave this server level with or behind the others, beyond the items listed above
+  (the arm rule, cache-hit time to first token):
+  - `auto` on Russian prose at long context: ×0.99 of our own plain decode at 32K on the 9B
+    ([docs/perf/2026-11-18/decode_9b_bench.md](docs/perf/2026-11-18/decode_9b_bench.md)).
+  - Speculation runs only for a lone row: a load with 3 concurrent requests gets nothing from the
+    drafters ([docs/drafters.md](docs/drafters.md)).
+  - Memory of the 27B at long context: the prompt cache fills the whole budget, so the process peaks at
+    the wired limit whatever one dialogue needs (stand note of 2026-11-20: limit 22 → peak 21.5–22.1 GB
+    at 40K); a cap sized to the live dialogue, and a measured prefill reserve without drafters.
+  - Coverage of the comparison: Ollama and LM Studio were not measured, the others are pinned to their
+    mid-November versions; rerun the matrix when they move.
+  - Other architectures: the fast paths are written for `qwen3_5` (see "PRIORITY: Qwen4").
 - TLS + auth on the public API if exposed beyond localhost.
 - **Case B**: Windows + another model as a second gRPC worker behind the SAME gateway; inference Dockerizable there via WSL2 + CUDA. Reuses proto, gateway, metrics, Grafana unchanged.
 
