@@ -1,0 +1,711 @@
+
+### arms/gate9b/gate9b_arms_1k.json (ornith15-9b-mlx-8bit; shared state; fixed dflash, mtp0+q, mtp1+q, mtp3+q)
+costs: X 32 ms, DFlash drafter block (shadow) 15.0 ms, the head's catch-up after DFlash 3.9 ms
+cell            best   tok/s    auto    ceil     arm    arm=   depth    dep=    full   full=    blkA    blkB    blkC    allC   allC=   win16   win64    pred   predP   predA   predC  pred64
+code-2k-0@s   dflash    62.5   0.996   1.000   1.307   1.247   1.118   1.118   1.345   1.319   1.165   1.305   1.329   1.421   1.399   1.095   1.049   0.937   0.945   0.868   0.999   0.993
+               costs: P 28.2 b 28.1 a 8.2 (fit of 12 bursts) D 64.0 H1 36.1 H2 46.6 H3 49.0 H4 56.4 | full: D108 H[1:46/2:11/3:28/4:1] P22 sw83 | pred: D80 H[1:19/3:217] P0 sw70
+               texts part from dflash's at: {'mtp0+q': 1023, 'mtp1+q': 1023, 'mtp3+q': 1023, 'auto': 1023}; X / request: 0.19 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.35 / 0.22 / 0.30, mtp0+q 0.24 / 0.18 / 0.27, mtp1+q 0.14 / 0.15 / 0.27, mtp3+q 0.25 / 0.18 / 0.29
+en-2k-0@s     mtp0+q    44.3   0.986   1.000   1.139   1.129   1.291   1.290   1.305   1.304   0.968   1.136   1.196   1.385   1.378   1.087   1.045   1.026   1.027   0.949   1.067   1.056
+               costs: P 28.1 b 28.1 a 8.2 (fit of 12 bursts) D 64.1 H1 36.6 H2 39.6 H3 49.3 H4 51.9 | full: D31 H[1:138/2:108/3:42] P126 sw180 | pred: D29 H[2:504] P0 sw58
+               texts part from dflash's at: {'mtp0+q': 166, 'mtp1+q': 608, 'mtp3+q': 1023, 'auto': 590}; X / request: 0.14 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.05 / 0.40 / 0.43, mtp0+q 0.06 / 0.39 / 0.40, mtp1+q -0.03 / 0.37 / 0.35, mtp3+q 0.03 / 0.37 / 0.37
+ru-2k-0@s     mtp1+q    45.2   0.967   0.986   1.071   1.063   1.222   1.221   1.220   1.219   0.865   0.985   0.995   1.246   1.241   1.074   1.024   0.941   0.943   0.957   1.005   0.986
+               costs: P 28.1 b 28.1 a 8.2 (fit of 12 bursts) D 64.9 H1 36.5 H2 44.3 H3 50.1 H4 52.7 | full: D0 H[1:187/2:87/3:56/4:2] P154 sw182 | pred: D30 H[1:377/2:117/3:53/4:4] P0 sw60
+               texts part from dflash's at: {'mtp0+q': 1023, 'mtp1+q': 1023, 'mtp3+q': 1023, 'auto': 504}; X / request: 0.14 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.00 / 0.57 / 0.55, mtp0+q 0.04 / 0.34 / 0.35, mtp1+q 0.03 / 0.35 / 0.37, mtp3+q -0.00 / 0.34 / 0.35
+code-2k-0     dflash    64.0   0.999   1.000   1.243   1.213   1.126   1.125   1.321   1.300   1.135   1.287   1.309   1.395   1.380   1.114   1.045   0.904   0.919   0.821   0.999   0.812
+               costs: P 27.5 b 27.4 a 8.6 (fit of 26 bursts) D 62.0 H1 35.1 H2 45.5 H3 48.6 H4 54.5 | full: D96 H[1:52/2:30/3:43] P18 sw91 | pred: D55 H[1:38/3:265] P0 sw58
+               texts part from dflash's at: {'mtp0+q': 398, 'mtp1+q': 1023, 'mtp3+q': 1023, 'auto': 1023}; X / request: 0.20 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.36 / 0.18 / 0.16, mtp0+q 0.19 / 0.17 / 0.24, mtp1+q 0.06 / 0.15 / 0.20, mtp3+q 0.23 / 0.15 / 0.25
+en-2k-0       mtp1+q    46.3   0.969   0.983   1.161   1.130   1.241   1.241   1.266   1.264   0.975   1.141   1.145   1.308   1.300   1.089   1.047   0.985   0.996   0.996   1.028   1.015
+               costs: P 27.5 b 27.4 a 8.6 (fit of 26 bursts) D 62.1 H1 35.2 H2 44.0 H3 49.4 H4 55.0 | full: D33 H[1:201/2:64/3:57] P81 sw115 | pred: D30 H[1:469/2:49/3:33] P0 sw60
+               texts part from dflash's at: {'mtp0+q': 154, 'mtp1+q': 469, 'mtp3+q': 1023, 'auto': 469}; X / request: 0.14 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.13 / 0.37 / 0.46, mtp0+q 0.11 / 0.33 / 0.36, mtp1+q 0.09 / 0.37 / 0.42, mtp3+q 0.10 / 0.34 / 0.38
+ru-2k-0       mtp1+q    48.2   0.953   0.967   1.048   1.035   1.186   1.185   1.184   1.183   0.827   0.937   0.945   1.209   1.202   1.060   1.008   0.918   0.932   0.932   0.982   0.966
+               costs: P 27.6 b 27.4 a 8.6 (fit of 26 bursts) D 62.6 H1 35.3 H2 45.3 H3 50.6 H4 52.3 | full: D0 H[1:234/2:87/3:62/4:2] P80 sw58 | pred: D30 H[1:518/2:18/3:42] P0 sw60
+               texts part from dflash's at: {'mtp0+q': 591, 'mtp1+q': 218, 'mtp3+q': 1023, 'auto': 218}; X / request: 0.15 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.06 / 0.55 / 0.55, mtp0+q 0.07 / 0.30 / 0.32, mtp1+q -0.00 / 0.30 / 0.30, mtp3+q -0.06 / 0.34 / 0.36
+
+### arms/gate9b/gate9b_arms_1k_own.json (ornith15-9b-mlx-8bit; own state; fixed dflash, mtp0+q, mtp1+q, mtp3+q)
+costs: X 39 ms, DFlash drafter block (shadow) 25.6 ms, the head's catch-up after DFlash 3.4 ms
+cell            best   tok/s    auto    ceil     arm    arm=   depth    dep=    full   full=    blkA    blkB    blkC    allC   allC=   win16   win64    pred   predP   predA   predC  pred64
+code-2k-0@s   dflash    57.2   0.984   1.000   1.285   1.250   1.144   1.142   1.356   1.340   1.182   1.248   1.210   1.369   1.354   1.099   1.041   0.879   0.906   0.899   0.999   0.994
+               costs: P 29.2 b 29.2 a 5.4 (fit of 13 bursts) D 69.9 H1 37.9 H2 50.3 H3 55.2 H4 61.3 | full: D109 H[1:37/2:13/3:20/4:5] P30 sw102 | pred: D162 H[1:140] P0 sw62
+               texts part from dflash's at: {'mtp0+q': 1023, 'mtp1+q': 1023, 'mtp3+q': 1023, 'auto': 1023}; X / request: 0.22 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.35 / 0.22 / 0.30, mtp0+q 0.19 / 0.17 / 0.23, mtp1+q 0.14 / 0.15 / 0.27, mtp3+q 0.25 / 0.18 / 0.29
+en-2k-0@s     mtp1+q    41.8   0.965   0.969   1.125   1.113   1.254   1.254   1.266   1.264   0.965   1.030   1.014   1.288   1.283   1.067   1.022   0.943   0.957   0.951   0.994   0.976
+               costs: P 29.4 b 29.2 a 5.4 (fit of 13 bursts) D 70.5 H1 38.4 H2 46.8 H3 55.0 H4 56.2 | full: D28 H[1:152/2:77/3:55] P145 sw204 | pred: D29 H[1:409/2:130/3:30] P0 sw58
+               texts part from dflash's at: {'mtp0+q': 1023, 'mtp1+q': 608, 'mtp3+q': 1023, 'auto': 608}; X / request: 0.16 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.05 / 0.40 / 0.43, mtp0+q 0.12 / 0.40 / 0.39, mtp1+q -0.03 / 0.37 / 0.35, mtp3+q 0.03 / 0.37 / 0.37
+ru-2k-0@s     mtp1+q    43.0   0.969   0.996   1.061   1.060   1.236   1.236   1.238   1.238   0.866   0.906   0.887   1.246   1.245   1.064   1.015   0.945   0.952   0.952   1.005   0.988
+               costs: P 29.4 b 29.2 a 5.4 (fit of 13 bursts) D 70.3 H1 38.5 H2 48.0 H3 55.2 H4 58.3 | full: D9 H[1:185/2:89/3:57] P120 sw157 | pred: D30 H[1:549/2:33/3:6] P0 sw60
+               texts part from dflash's at: {'mtp0+q': 143, 'mtp1+q': 1023, 'mtp3+q': 1023, 'auto': 1023}; X / request: 0.16 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.00 / 0.57 / 0.55, mtp0+q 0.02 / 0.33 / 0.33, mtp1+q 0.03 / 0.35 / 0.37, mtp3+q -0.00 / 0.34 / 0.35
+code-2k-0     dflash    58.4   0.893   1.000   1.248   1.220   1.143   1.142   1.346   1.322   1.159   1.238   1.205   1.361   1.342   1.104   1.032   0.899   0.929   0.844   0.999   0.837
+               costs: P 28.8 b 27.5 a 17.3 (fit of 20 bursts) D 68.0 H1 37.2 H2 44.9 H3 55.9 H4 59.5 | full: D92 H[1:43/2:35/3:20/4:23] P20 sw90 | pred: D60 H[1:15/2:325] P0 sw58
+               texts part from dflash's at: {'mtp0+q': 398, 'mtp1+q': 1023, 'mtp3+q': 1023, 'auto': 398}; X / request: 0.22 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.36 / 0.18 / 0.16, mtp0+q 0.22 / 0.18 / 0.24, mtp1+q 0.06 / 0.15 / 0.20, mtp3+q 0.23 / 0.15 / 0.25
+en-2k-0       mtp0+q    44.9   0.987   1.000   1.127   1.096   1.153   1.153   1.186   1.181   0.968   1.025   1.007   1.202   1.197   1.038   1.013   0.946   0.980   0.976   1.012   0.992
+               costs: P 28.9 b 27.5 a 17.3 (fit of 20 bursts) D 67.6 H1 37.7 H2 51.2 H3 56.5 H4 55.9 | full: D35 H[1:196/2:72/3:50] P87 sw108 | pred: D29 H[1:502/3:51] P31 sw60
+               texts part from dflash's at: {'mtp0+q': 469, 'mtp1+q': 469, 'mtp3+q': 1023, 'auto': 154}; X / request: 0.17 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.13 / 0.37 / 0.46, mtp0+q -0.01 / 0.30 / 0.31, mtp1+q 0.09 / 0.37 / 0.42, mtp3+q 0.10 / 0.34 / 0.38
+ru-2k-0       mtp1+q    45.0   0.901   0.934   1.034   1.024   1.160   1.159   1.167   1.160   0.867   0.894   0.882   1.176   1.166   1.047   1.007   0.938   0.943   0.943   0.999   0.982
+               costs: P 28.7 b 27.5 a 17.3 (fit of 20 bursts) D 67.8 H1 37.7 H2 51.6 H3 55.3 H4 57.3 | full: D0 H[1:253/2:80/3:62/4:1] P70 sw54 | pred: D30 H[1:564/3:10] P0 sw60
+               texts part from dflash's at: {'mtp0+q': 591, 'mtp1+q': 218, 'mtp3+q': 1023, 'auto': 218}; X / request: 0.17 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.06 / 0.55 / 0.55, mtp0+q 0.05 / 0.30 / 0.31, mtp1+q -0.00 / 0.30 / 0.30, mtp3+q -0.06 / 0.34 / 0.36
+
+### arms2/gate9b/gate9b_arms_1k_own.json (ornith15-9b-mlx-8bit; own state; fixed dflash, mtp0+q, mtp1+q, mtp3+q)
+costs: X 38 ms, DFlash drafter block (shadow) 25.2 ms, the head's catch-up after DFlash 4.1 ms
+cell            best   tok/s    auto    ceil     arm    arm=   depth    dep=    full   full=    blkA    blkB    blkC    allC   allC=   win16   win64    pred   predP   predA   predC  pred64
+code-2k-0@s   dflash    55.2   0.924   1.000   1.298   1.267   1.152   1.149   1.361   1.343   1.198   1.275   1.235   1.380   1.364   1.125   1.054   0.877   0.947   0.877   0.995   0.909
+               costs: P 29.7 b 29.0 a 10.0 (fit of 18 bursts) D 72.5 H1 38.8 H2 58.1 H3 56.7 H4 63.1 | full: D98 H[1:35/3:26/4:25] P13 sw65 | pred: D97 H[1:232/3:26/4:29] P0 sw64
+               texts part from dflash's at: {'mtp0+q': 196, 'mtp1+q': 1023, 'mtp3+q': 1023, 'auto': 1009}; X / request: 0.21 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.35 / 0.22 / 0.30, mtp0+q 0.16 / 0.18 / 0.25, mtp1+q 0.14 / 0.15 / 0.27, mtp3+q 0.25 / 0.18 / 0.29
+en-2k-0@s     mtp1+q    40.3   0.980   0.984   1.125   1.111   1.243   1.242   1.259   1.256   0.993   1.069   1.058   1.289   1.284   1.067   1.024   0.930   0.961   0.952   0.994   0.920
+               costs: P 30.2 b 29.0 a 10.0 (fit of 18 bursts) D 73.2 H1 39.9 H2 48.4 H3 57.2 H4 56.6 | full: D31 H[1:150/2:75/3:53/4:3] P142 sw203 | pred: D29 H[1:339/2:141/3:46/4:4] P30 sw60
+               texts part from dflash's at: {'mtp0+q': 608, 'mtp1+q': 608, 'mtp3+q': 1023, 'auto': 608}; X / request: 0.15 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.05 / 0.40 / 0.43, mtp0+q 0.03 / 0.39 / 0.38, mtp1+q -0.03 / 0.37 / 0.35, mtp3+q 0.03 / 0.37 / 0.37
+ru-2k-0@s     mtp1+q    41.6   0.981   0.990   1.051   1.049   1.218   1.217   1.216   1.215   0.892   0.939   0.924   1.223   1.220   1.051   1.016   0.914   0.950   0.947   0.998   0.981
+               costs: P 30.3 b 29.0 a 10.0 (fit of 18 bursts) D 72.9 H1 39.8 H2 48.2 H3 57.7 H4 57.9 | full: D0 H[1:192/2:88/3:56] P151 sw168 | pred: D30 H[1:422/2:95/3:37/4:2] P29 sw61
+               texts part from dflash's at: {'mtp0+q': 143, 'mtp1+q': 1023, 'mtp3+q': 1023, 'auto': 504}; X / request: 0.15 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.00 / 0.57 / 0.55, mtp0+q -0.01 / 0.35 / 0.34, mtp1+q 0.03 / 0.35 / 0.37, mtp3+q -0.00 / 0.34 / 0.35
+code-2k-0     dflash    56.3   0.967   1.000   1.349   1.280   1.173   1.170   1.416   1.370   1.180   1.281   1.251   1.438   1.401   1.179   1.086   0.999   0.992   0.845   0.994   0.983
+               costs: P 29.9 b 26.4 a 32.2 (fit of 20 bursts) D 70.5 H1 38.7 H2 43.0 H3 58.2 H4 61.5 | full: D89 H[1:51/2:49/3:15/4:20] P20 sw84 | pred: D68 H[2:319] P0 sw58
+               texts part from dflash's at: {'mtp0+q': 1023, 'mtp1+q': 1023, 'mtp3+q': 1023, 'auto': 398}; X / request: 0.21 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.36 / 0.18 / 0.16, mtp0+q 0.20 / 0.17 / 0.27, mtp1+q 0.06 / 0.15 / 0.20, mtp3+q 0.23 / 0.15 / 0.25
+en-2k-0       mtp1+q    42.2   1.006   0.883   1.104   1.080   1.190   1.188   1.227   1.221   1.038   1.118   1.071   1.242   1.236   1.037   1.007   0.913   0.965   0.913   0.999   0.978
+               costs: P 29.9 b 26.4 a 32.2 (fit of 20 bursts) D 70.3 H1 38.7 H2 53.2 H3 58.4 H4 60.4 | full: D39 H[1:194/2:72/3:48] P94 sw93 | pred: D31 H[1:382] P327 sw79
+               texts part from dflash's at: {'mtp0+q': 595, 'mtp1+q': 469, 'mtp3+q': 1023, 'auto': 154}; X / request: 0.16 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.13 / 0.37 / 0.46, mtp0+q -0.03 / 0.36 / 0.37, mtp1+q 0.09 / 0.37 / 0.42, mtp3+q 0.10 / 0.34 / 0.38
+ru-2k-0       mtp1+q    44.1   0.971   0.876   1.002   0.991   1.135   1.134   1.139   1.134   0.906   0.943   0.920   1.149   1.142   1.036   0.999   0.924   0.934   0.875   0.980   0.965
+               costs: P 29.8 b 26.4 a 32.2 (fit of 20 bursts) D 70.6 H1 38.5 H2 52.6 H3 58.8 H4 61.0 | full: D22 H[1:233/2:86/3:57/4:4] P17 sw55 | pred: D30 H[1:545] P59 sw64
+               texts part from dflash's at: {'mtp0+q': 279, 'mtp1+q': 218, 'mtp3+q': 1023, 'auto': 218}; X / request: 0.16 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.06 / 0.55 / 0.55, mtp0+q 0.04 / 0.31 / 0.31, mtp1+q -0.00 / 0.30 / 0.30, mtp3+q -0.06 / 0.34 / 0.36
+
+### arms/short9b/short9b_arms.json (ornith15-9b-mlx-8bit; shared state; fixed dflash, mtp0+q, mtp1+q)
+costs: X 17 ms, DFlash drafter block (shadow) 19.3 ms, the head's catch-up after DFlash 5.5 ms
+cell            best   tok/s    auto    ceil     arm    arm=   depth    dep=    full   full=    blkA    blkB    blkC    allC   allC=   win16   win64    pred   predP   predA   predC  pred64
+short-en@s    mtp1+q    41.7   0.942   0.967   1.144   1.128   1.093   1.093   1.143   1.140   0.981   1.080   1.081   1.202   1.198   1.019   0.999   0.927   0.952   0.932   0.998   0.945
+               costs: P 28.2 b 28.4 a 3.3 (fit of 7 bursts) D 62.8 H1 36.6 H2 47.1 H3 47.1 H4 54.9 | full: D19 H[1:65] P59 sw70 | pred: D8 H[1:147/2:7/3:4] P0 sw16
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp1+q': 115, 'auto': 255}; X / request: 0.28 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash -0.05 / 0.50 / 0.51, mtp0+q 0.04 / 0.48 / 0.50, mtp1+q 0.06 / 0.48 / 0.51
+short-ru@s    mtp1+q    43.3   0.935   0.983   1.085   1.071   1.073   1.073   1.088   1.085   0.859   0.923   0.919   1.105   1.103   1.003   0.997   0.941   0.961   0.947   0.991   0.934
+               costs: P 28.1 b 28.4 a 3.3 (fit of 7 bursts) D 62.4 H1 36.6 H2 43.6 H3 47.1 H4 53.0 | full: D13 H[1:78] P55 sw78 | pred: D7 H[1:148/2:3/3:3] P0 sw14
+               texts part from dflash's at: {'mtp0+q': 131, 'mtp1+q': 255, 'auto': 131}; X / request: 0.29 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.02 / 0.67 / 0.68, mtp0+q -0.06 / 0.44 / 0.40, mtp1+q 0.00 / 0.43 / 0.43
+code-2k-0@s   dflash    58.1   0.964   1.000   1.315   1.308   1.113   1.113   1.336   1.333   1.185   1.285   1.291   1.397   1.397   1.097   1.019   0.932   0.942   0.889   1.013   0.910
+               costs: P 28.0 b 28.4 a 3.3 (fit of 7 bursts) D 62.9 H1 35.9 H2 42.2 H3 47.0 H4 57.9 | full: D25 H[1:9/2:7/3:5/4:2] P9 sw30 | pred: D6 H[1:19/3:64] P0 sw12
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp1+q': 255, 'auto': 255}; X / request: 0.39 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.28 / 0.23 / 0.24, mtp0+q 0.23 / 0.16 / 0.15, mtp1+q -0.03 / 0.17 / 0.14
+short-en      mtp1+q    43.7   0.964   0.986   1.077   1.075   1.042   1.042   1.088   1.085   0.958   1.053   1.048   1.144   1.139   1.004   1.000   0.967   0.952   0.964   0.991   0.959
+               costs: P 27.2 b 27.2 a 9.4 (plain step + 2 bursts) D 59.7 H1 35.3 H2 43.2 H3 49.4 H4 51.1 | full: D20 H[1:74/2:5] P41 sw59 | pred: D8 H[1:141/2:10/4:1] P0 sw16
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp1+q': 255, 'auto': 255}; X / request: 0.29 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash -0.15 / 0.50 / 0.43, mtp0+q -0.05 / 0.45 / 0.40, mtp1+q -0.09 / 0.45 / 0.40
+short-ru      mtp1+q    44.1   0.958   0.989   1.052   1.052   1.047   1.047   1.061   1.061   0.883   0.943   0.941   1.087   1.086   0.997   0.997   0.949   0.951   0.951   0.997   0.965
+               costs: P 27.4 b 27.4 a 7.8 (plain step + 2 bursts) D 59.9 H1 35.2 H2 49.4 H3 56.6 H4 50.7 | full: D10 H[1:71/2:3/4:2] P64 sw81 | pred: D7 H[1:151/2:6/4:1] P0 sw14
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp1+q': 255, 'auto': 255}; X / request: 0.29 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash -0.17 / 0.69 / 0.64, mtp0+q 0.01 / 0.45 / 0.45, mtp1+q 0.01 / 0.45 / 0.45
+code-2k-0     dflash    60.5   0.981   1.000   1.281   1.243   1.115   1.115   1.315   1.292   1.157   1.255   1.248   1.342   1.328   1.030   1.066   0.932   0.880   0.863   1.009   0.967
+               costs: P 27.6 b 27.6 a 6.2 (plain step + 2 bursts) D 59.3 H1 34.3 H2 43.8 H3 45.9 H4 60.1 | full: D21 H[1:14/2:12/3:10] P9 sw30 | pred: D7 H[1:7/2:1/3:79] P0 sw14
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp1+q': 255, 'auto': 67}; X / request: 0.40 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.15 / 0.23 / 0.25, mtp0+q 0.19 / 0.14 / 0.20, mtp1+q -0.00 / 0.15 / 0.14
+
+### arms2/short9b/short9b_arms.json (ornith15-9b-mlx-8bit; shared state; fixed dflash, mtp0+q, mtp1+q)
+costs: X 13 ms, DFlash drafter block (shadow) 17.0 ms, the head's catch-up after DFlash 3.5 ms
+cell            best   tok/s    auto    ceil     arm    arm=   depth    dep=    full   full=    blkA    blkB    blkC    allC   allC=   win16   win64    pred   predP   predA   predC  pred64
+short-en@s    mtp1+q    38.1   0.972   0.968   1.140   1.123   1.069   1.067   1.143   1.131   1.060   1.205   1.153   1.221   1.203   1.020   1.001   0.921   0.930   0.921   0.992   0.963
+               costs: P 29.9 b 27.7 a 15.1 (fit of 8 bursts) D 68.9 H1 40.0 H2 54.5 H3 55.6 H4 59.5 | full: D13 H[1:80] P57 sw52 | pred: D7 H[1:23] P208 sw26
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp1+q': 115, 'auto': 255}; X / request: 0.20 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash -0.05 / 0.50 / 0.51, mtp0+q 0.04 / 0.49 / 0.50, mtp1+q 0.06 / 0.48 / 0.51
+short-ru@s    mtp1+q    39.7   0.961   0.990   1.062   1.053   1.053   1.051   1.069   1.066   0.943   1.031   1.000   1.099   1.095   1.004   1.004   0.872   0.953   0.872   1.004   0.916
+               costs: P 29.6 b 27.7 a 15.1 (fit of 8 bursts) D 69.0 H1 39.9 H2 56.1 H3 58.0 H4 58.1 | full: D11 H[1:94/2:2] P34 sw46 | pred: D7 H[1:102/2:4] P81 sw18
+               texts part from dflash's at: {'mtp0+q': 53, 'mtp1+q': 255, 'auto': 255}; X / request: 0.20 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.02 / 0.67 / 0.68, mtp0+q -0.03 / 0.43 / 0.40, mtp1+q 0.00 / 0.43 / 0.43
+code-2k-0@s   dflash    50.9   0.908   1.000   1.290   1.274   1.015   1.014   1.323   1.310   1.242   1.398   1.312   1.362   1.358   1.089   1.014   0.956   0.942   0.956   1.011   0.934
+               costs: P 29.2 b 27.7 a 15.1 (fit of 8 bursts) D 71.8 H1 37.5 H2 54.5 H3 61.7 H4 81.6 | full: D25 H[1:13/2:6/3:6/4:1] P6 sw24 | pred: D8 H[1:119] P0 sw16
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp1+q': 255, 'auto': 255}; X / request: 0.26 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.28 / 0.23 / 0.24, mtp0+q 0.44 / 0.16 / 0.16, mtp1+q -0.03 / 0.17 / 0.14
+short-en      mtp1+q    39.8   0.981   0.983   1.082   1.080   1.047   1.047   1.091   1.089   0.965   1.108   1.085   1.157   1.154   1.005   1.005   0.968   0.953   0.966   0.992   0.962
+               costs: P 29.3 b 29.3 a 9.5 (plain step + 1 bursts) D 66.8 H1 38.8 H2 51.2 H3 53.1 H4 57.8 | full: D21 H[1:62/2:3] P55 sw87 | pred: D8 H[1:152/3:2] P0 sw16
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp1+q': 255, 'auto': 255}; X / request: 0.20 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash -0.15 / 0.50 / 0.43, mtp0+q -0.08 / 0.46 / 0.40, mtp1+q -0.09 / 0.45 / 0.40
+short-ru      mtp1+q    39.9   0.966   0.990   1.068   1.068   1.062   1.062   1.076   1.076   0.903   0.990   0.978   1.108   1.107   0.998   0.998   0.952   0.955   0.955   0.998   0.968
+               costs: P 29.5 b 29.5 a 7.9 (plain step + 1 bursts) D 65.8 H1 39.0 H2 50.1 H3 58.3 H4 56.8 | full: D10 H[1:76/2:2] P65 sw81 | pred: D7 H[1:155/2:4] P0 sw14
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp1+q': 255, 'auto': 255}; X / request: 0.21 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash -0.17 / 0.69 / 0.64, mtp0+q 0.02 / 0.45 / 0.45, mtp1+q 0.01 / 0.45 / 0.45
+code-2k-0     dflash    53.4   0.980   1.000   1.263   1.231   1.119   1.118   1.334   1.307   1.186   1.345   1.328   1.402   1.382   1.058   1.029   0.928   0.890   0.928   0.998   0.923
+               costs: P 28.3 b 28.3 a 17.5 (plain step + 1 bursts) D 67.3 H1 35.9 H2 50.4 H3 60.0 H4 59.2 | full: D25 H[1:14/2:7/4:9] P9 sw30 | pred: D7 H[1:125] P0 sw14
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp1+q': 255, 'auto': 67}; X / request: 0.28 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.15 / 0.23 / 0.25, mtp0+q 0.09 / 0.16 / 0.20, mtp1+q -0.00 / 0.15 / 0.14
+
+### arms/gate27/mtp/gate_auto_greedy.json (qwen38-27b-mlx-oq4e; shared state; fixed dflash, mtp0+q, mtp2+q)
+costs: X 25 ms, DFlash drafter block (shadow) 25.3 ms, the head's catch-up after DFlash 3.9 ms
+cell            best   tok/s    auto    ceil     arm    arm=   depth    dep=    full   full=    blkA    blkB    blkC    allC   allC=   win16   win64    pred   predP   predA   predC  pred64
+code-2k-0     dflash    34.3   0.928   1.000   1.185   1.140   0.961   0.961   1.217   1.180   1.119   1.252   1.172   1.236   1.206   1.007   0.984   0.854   0.870   0.881   0.997   0.798
+               costs: P 58.8 b 58.8 a 0.0 (plain step + 2 bursts) D 137.7 H1 84.6 H2 115.9 H3 120.1 H4 132.3 | full: D24 H[1:8/2:3/3:3/4:7] P5 sw30 | pred: D23 H[1:2/2:1/3:7/4:33] P0 sw11
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.33 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.06 / 0.15 / 0.12, mtp0+q 0.29 / 0.12 / 0.25, mtp2+q 0.08 / 0.07 / 0.14
+en-2k-0       mtp0+q    21.7   0.965   1.000   1.296   1.257   1.272   1.271   1.382   1.370   1.161   1.433   1.266   1.415   1.403   1.064   1.016   0.896   0.954   0.948   0.965   0.919
+               costs: P 59.5 b 59.5 a 0.0 (plain step + 2 bursts) D 141.7 H1 92.1 H2 117.8 H3 120.1 H4 131.1 | full: D16 H[1:19/2:11/3:8/4:10] P12 sw45 | pred: D69 H[1:2/2:1/3:7/4:1] P31 sw15
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 180}; X / request: 0.21 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.04 / 0.17 / 0.07, mtp0+q 0.05 / 0.19 / 0.12, mtp2+q -0.09 / 0.19 / 0.00
+ru-2k-0       mtp0+q    19.7   1.032   1.000   1.140   1.135   1.212   1.211   1.224   1.221   0.953   1.159   1.048   1.246   1.239   1.022   1.009   0.967   0.990   0.916   1.025   0.984
+               costs: P 59.5 b 59.5 a 0.0 (plain step + 2 bursts) D 142.2 H1 86.1 H2 117.9 H3 120.1 H4 132.0 | full: D7 H[1:56/2:20/3:2/4:5] P19 sw43 | pred: D7 H[1:120/2:3/3:13] P0 sw14
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.19 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.12 / 0.41 / 0.49, mtp0+q -0.06 / 0.22 / 0.14, mtp2+q -0.26 / 0.25 / 0.17
+short-en      mtp0+q    19.5   0.992   1.000   1.236   1.220   1.196   1.196   1.287   1.283   1.100   1.366   1.202   1.318   1.316   1.030   0.998   0.876   0.966   0.900   1.014   1.013
+               costs: P 59.2 b 59.2 a 0.0 (plain step + 2 bursts) D 135.8 H1 85.7 H2 117.4 H3 120.1 H4 131.3 | full: D21 H[1:39/2:22] P22 sw45 | pred: D26 H[1:33/2:29] P86 sw22
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.19 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.04 / 0.28 / 0.29, mtp0+q -0.03 / 0.29 / 0.26, mtp2+q 0.04 / 0.29 / 0.34
+short-ru      mtp0+q    19.7   0.960   1.000   1.134   1.128   1.150   1.150   1.171   1.169   0.931   1.098   1.009   1.194   1.192   0.996   0.998   0.898   0.973   0.955   0.997   0.959
+               costs: P 59.3 b 59.3 a 0.0 (plain step + 2 bursts) D 140.3 H1 86.3 H2 119.5 H3 120.1 H4 131.3 | full: D11 H[1:68/2:18] P24 sw52 | pred: D8 H[1:94/2:12] P62 sw19
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.19 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.01 / 0.54 / 0.55, mtp0+q -0.00 / 0.29 / 0.33, mtp2+q -0.00 / 0.33 / 0.33
+
+### arms/gate27/mtp/gate_auto_sampling.json (qwen38-27b-mlx-oq4e; shared state; fixed dflash, mtp0+q, mtp2+q)
+costs: X 27 ms, DFlash drafter block (shadow) 20.9 ms, the head's catch-up after DFlash 1.8 ms
+cell            best   tok/s    auto    ceil     arm    arm=   depth    dep=    full   full=    blkA    blkB    blkC    allC   allC=   win16   win64    pred   predP   predA   predC  pred64
+code-2k-0@s   dflash    30.0   0.905   1.000   1.215   1.169   1.030   1.028   1.262   1.228   1.143   1.324   1.239   1.291   1.270   1.022   1.006   0.798   0.863   0.796   0.989   0.867
+               costs: P 61.1 b 61.1 a 0.0 (plain step + 1 bursts) D 143.5 H1 84.2 H2 119.5 H3 123.3 H4 136.9 | full: D23 H[1:9/2:4/3:5/4:6] P8 sw37 | pred: D33 H[1:55] P0 sw13
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.32 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.17 / 0.17 / 0.15, mtp0+q 0.29 / 0.14 / 0.24, mtp2+q 0.15 / 0.10 / 0.20
+en-2k-0@s     mtp0+q    19.6   1.000   1.000   1.317   1.306   1.227   1.227   1.377   1.372   1.200   1.496   1.346   1.436   1.434   1.080   1.002   0.903   0.931   0.892   0.942   0.926
+               costs: P 60.7 b 60.7 a 0.0 (plain step + 1 bursts) D 142.6 H1 87.3 H2 120.0 H3 123.8 H4 132.4 | full: D26 H[1:32/2:10/3:5] P14 sw44 | pred: D7 H[1:113/2:7/3:1] P31 sw15
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.21 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.05 / 0.31 / 0.31, mtp0+q 0.26 / 0.26 / 0.29, mtp2+q 0.02 / 0.26 / 0.30
+ru-2k-0@s     mtp0+q    19.6   0.961   1.000   1.139   1.134   1.179   1.179   1.199   1.197   0.962   1.199   1.089   1.226   1.225   1.019   0.998   0.913   0.941   0.892   0.991   0.956
+               costs: P 60.2 b 60.2 a 0.0 (plain step + 1 bursts) D 146.5 H1 88.3 H2 120.5 H3 121.6 H4 128.2 | full: D12 H[1:40/2:26/3:5] P27 sw53 | pred: D7 H[1:97/2:13/3:22/4:1] P0 sw14
+               texts part from dflash's at: {'mtp0+q': 152, 'mtp2+q': 255, 'auto': 152}; X / request: 0.21 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.01 / 0.43 / 0.44, mtp0+q 0.12 / 0.26 / 0.21, mtp2+q -0.09 / 0.24 / 0.18
+short-en@s    mtp0+q    19.1   0.980   1.000   1.284   1.273   1.179   1.179   1.320   1.314   1.175   1.497   1.373   1.434   1.432   1.044   1.011   0.916   0.951   0.983   1.006   0.989
+               costs: P 60.2 b 60.2 a 0.0 (plain step + 1 bursts) D 143.1 H1 87.4 H2 120.2 H3 123.3 H4 124.5 | full: D28 H[1:33/2:11/3:1] P29 sw68 | pred: D56 H[1:46/2:4] P37 sw22
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.20 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash -0.03 / 0.28 / 0.24, mtp0+q -0.10 / 0.32 / 0.25, mtp2+q -0.03 / 0.34 / 0.28
+short-ru@s    mtp0+q    18.7   0.978   1.000   1.158   1.154   1.183   1.183   1.209   1.207   0.973   1.166   1.079   1.235   1.231   1.008   0.998   0.914   0.970   0.954   1.005   0.966
+               costs: P 60.2 b 60.2 a 0.0 (plain step + 1 bursts) D 143.8 H1 88.5 H2 122.0 H3 124.2 H4 126.4 | full: D7 H[1:53/2:26/3:1] P40 sw55 | pred: D13 H[1:35/2:15/3:1] P146 sw24
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.20 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.08 / 0.58 / 0.57, mtp0+q 0.02 / 0.32 / 0.34, mtp2+q 0.00 / 0.36 / 0.36
+
+### arms2/gate27/mtp/gate_auto_greedy.json (qwen38-27b-mlx-oq4e; shared state; fixed dflash, mtp0+q, mtp2+q)
+costs: X 28 ms, DFlash drafter block (shadow) 21.2 ms, the head's catch-up after DFlash 1.4 ms
+cell            best   tok/s    auto    ceil     arm    arm=   depth    dep=    full   full=    blkA    blkB    blkC    allC   allC=   win16   win64    pred   predP   predA   predC  pred64
+code-2k-0     dflash    32.8   0.935   1.000   1.203   1.143   0.991   0.990   1.238   1.191   1.125   1.277   1.214   1.271   1.235   1.011   0.988   0.718   0.843   0.757   0.997   0.692
+               costs: P 60.0 b 60.0 a 0.0 (plain step + 5 bursts) D 144.0 H1 83.1 H2 120.2 H3 122.8 H4 134.1 | full: D24 H[1:8/2:3/3:3/4:7] P5 sw30 | pred: D15 H[1:102] P0 sw14
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.37 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.06 / 0.15 / 0.12, mtp0+q 0.28 / 0.12 / 0.21, mtp2+q 0.08 / 0.07 / 0.14
+en-2k-0       mtp0+q    21.8   0.928   1.000   1.289   1.252   1.206   1.205   1.354   1.336   1.151   1.452   1.329   1.431   1.414   1.074   1.010   0.834   0.917   0.943   0.968   0.901
+               costs: P 60.2 b 60.2 a 0.0 (plain step + 5 bursts) D 141.8 H1 87.7 H2 118.2 H3 128.9 H4 124.9 | full: D16 H[1:21/2:10/4:18] P11 sw44 | pred: D25 H[1:51/3:1/4:29] P31 sw19
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 180}; X / request: 0.24 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.04 / 0.17 / 0.07, mtp0+q 0.17 / 0.19 / 0.12, mtp2+q -0.09 / 0.19 / 0.00
+ru-2k-0       mtp0+q    20.1   0.993   1.000   1.114   1.111   1.156   1.156   1.170   1.169   0.927   1.155   1.045   1.197   1.191   1.019   1.004   0.916   0.970   0.970   1.001   0.960
+               costs: P 60.3 b 60.3 a 0.0 (plain step + 5 bursts) D 142.6 H1 87.5 H2 119.9 H3 124.0 H4 128.1 | full: D8 H[1:45/2:20/3:8/4:4] P20 sw44 | pred: D7 H[1:120/3:2/4:5] P29 sw16
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.22 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.12 / 0.41 / 0.49, mtp0+q -0.07 / 0.22 / 0.17, mtp2+q -0.26 / 0.25 / 0.17
+short-en      mtp0+q    19.3   0.987   1.000   1.232   1.216   1.189   1.189   1.282   1.277   1.090   1.393   1.270   1.358   1.357   1.026   0.998   0.838   0.991   0.842   1.013   0.909
+               costs: P 60.7 b 60.7 a 0.0 (plain step + 5 bursts) D 138.7 H1 86.9 H2 120.0 H3 125.2 H4 122.0 | full: D21 H[1:39/2:22] P22 sw45 | pred: D39 H[1:10/2:2] P152 sw26
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.22 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.04 / 0.28 / 0.29, mtp0+q -0.04 / 0.29 / 0.26, mtp2+q 0.04 / 0.29 / 0.34
+short-ru      mtp0+q    19.5   0.952   1.000   1.131   1.124   1.146   1.146   1.168   1.166   0.920   1.109   1.034   1.208   1.205   0.996   0.998   0.895   0.973   0.953   0.996   0.937
+               costs: P 60.8 b 60.8 a 0.0 (plain step + 5 bursts) D 142.8 H1 87.3 H2 121.4 H3 125.2 H4 124.5 | full: D11 H[1:68/2:18] P24 sw52 | pred: D8 H[1:89/2:30/4:1] P31 sw17
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.22 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.01 / 0.54 / 0.55, mtp0+q -0.00 / 0.29 / 0.33, mtp2+q -0.00 / 0.33 / 0.33
+
+### arms2/gate27/mtp/gate_auto_sampling.json (qwen38-27b-mlx-oq4e; shared state; fixed dflash, mtp0+q, mtp2+q)
+costs: X 29 ms, DFlash drafter block (shadow) 22.7 ms, the head's catch-up after DFlash 2.8 ms
+cell            best   tok/s    auto    ceil     arm    arm=   depth    dep=    full   full=    blkA    blkB    blkC    allC   allC=   win16   win64    pred   predP   predA   predC  pred64
+code-2k-0@s   dflash    29.3   0.835   1.000   1.221   1.157   1.031   1.031   1.237   1.204   1.136   1.310   1.211   1.264   1.236   1.035   1.025   0.869   0.887   0.799   0.991   0.909
+               costs: P 63.9 b 63.9 a 0.0 (plain step + 3 bursts) D 151.9 H1 98.0 H2 125.1 H3 132.4 H4 140.7 | full: D23 H[1:7/2:5/3:5/4:6] P9 sw37 | pred: D9 H[2:4/3:2/4:56] P0 sw16
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.33 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.19 / 0.17 / 0.26, mtp0+q 0.25 / 0.11 / 0.23, mtp2+q 0.20 / 0.10 / 0.26
+en-2k-0@s     mtp0+q    18.3   0.987   1.000   1.326   1.320   1.290   1.289   1.418   1.412   1.226   1.540   1.360   1.466   1.462   1.111   1.014   0.938   0.958   0.923   0.991   0.964
+               costs: P 63.3 b 63.3 a 0.0 (plain step + 3 bursts) D 150.0 H1 91.3 H2 124.8 H3 131.8 H4 140.0 | full: D19 H[1:26/2:9/3:10/4:4] P17 sw46 | pred: D8 H[1:115/3:3/4:4] P31 sw17
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.21 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.04 / 0.29 / 0.28, mtp0+q 0.06 / 0.27 / 0.25, mtp2+q -0.07 / 0.26 / 0.23
+ru-2k-0@s     mtp0+q    19.0   0.979   1.000   1.141   1.137   1.170   1.170   1.195   1.193   0.938   1.152   1.056   1.221   1.217   1.019   1.003   0.957   0.955   0.955   1.000   0.958
+               costs: P 63.6 b 63.6 a 0.0 (plain step + 3 bursts) D 152.9 H1 90.6 H2 125.1 H3 132.7 H4 133.8 | full: D5 H[1:38/2:21/3:13/4:4] P19 sw45 | pred: D8 H[1:86/2:2/3:18/4:16] P0 sw16
+               texts part from dflash's at: {'mtp0+q': 152, 'mtp2+q': 255, 'auto': 152}; X / request: 0.21 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.03 / 0.45 / 0.48, mtp0+q 0.21 / 0.24 / 0.24, mtp2+q -0.07 / 0.25 / 0.19
+short-en@s    mtp0+q    18.5   0.980   1.000   1.263   1.248   1.174   1.174   1.303   1.294   1.124   1.422   1.304   1.392   1.387   1.040   1.005   0.926   0.989   0.962   1.007   0.985
+               costs: P 62.7 b 62.7 a 0.0 (plain step + 3 bursts) D 148.4 H1 89.9 H2 124.6 H3 122.8 H4 127.8 | full: D28 H[1:33/2:10/3:2] P29 sw68 | pred: D49 H[1:45/2:8] P44 sw20
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.21 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash -0.00 / 0.31 / 0.27, mtp0+q 0.05 / 0.32 / 0.32, mtp2+q -0.04 / 0.33 / 0.29
+short-ru@s    mtp0+q    18.3   0.980   1.000   1.165   1.160   1.189   1.189   1.222   1.216   0.960   1.145   1.062   1.244   1.242   1.006   0.998   0.932   0.982   0.955   1.009   0.966
+               costs: P 63.4 b 63.4 a 0.0 (plain step + 3 bursts) D 148.1 H1 90.5 H2 125.1 H3 132.1 H4 132.2 | full: D8 H[1:52/2:25/3:1] P41 sw56 | pred: D8 H[1:87/2:32/4:1] P31 sw17
+               texts part from dflash's at: {'mtp0+q': 255, 'mtp2+q': 255, 'auto': 255}; X / request: 0.20 %
+               kept drafts, lag-1 autocorrelation / P(0) / P(0 | 0): dflash 0.02 / 0.56 / 0.55, mtp0+q 0.03 / 0.33 / 0.34, mtp2+q -0.02 / 0.34 / 0.34
+
+## formula check: S = tau / c (c = mean steady round / plain step) against the measured speed-up
+run                                    cell         variant           depth   tau tok/r     c   V/P  S_tb   S_f  S_st  S_tr  meas  first  burst   outs
+arms/gate9b/gate9b_arms_1k.json        code-2k-0@s  dflash                7  4.12  4.12  2.20  1.67  2.70  1.87  1.87  1.86  1.84   0.7%   0.0%   1.0%
+arms/gate9b/gate9b_arms_1k.json        code-2k-0@s  mtp0+q   mix 1:25/2:8/3:766/4:231  2.96  2.97  1.77     -     -  1.68  1.67  1.67  1.65   0.3%   0.5%   1.1%
+arms/gate9b/gate9b_arms_1k.json        code-2k-0@s  mtp1+q                1  1.85  1.85  1.28  1.10  1.57  1.44  1.44  1.44  1.42   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k.json        code-2k-0@s  mtp3+q                3  2.94  2.94  1.72  1.18  1.91  1.71  1.71  1.71  1.69   0.3%   0.0%   1.0%
+arms/gate9b/gate9b_arms_1k.json        code-2k-0@s  auto     shadows 4 = 0.2 % of the time, first 0.9 %, bursts 0.0 %, outside rounds 1.6 %, DFlash 79 % of tokens, lookup 2.1 %, meas 1.750
+arms/gate9b/gate9b_arms_1k.json        en-2k-0@s    dflash                7  2.04  2.05  2.21  1.68  1.34  0.92  0.92  0.92  0.92   0.4%   0.0%   0.6%
+arms/gate9b/gate9b_arms_1k.json        en-2k-0@s    mtp0+q   mix 1:996/2:580/3:59/4:82  1.76  1.76  1.39     -     -  1.27  1.27  1.26  1.25   0.2%   1.7%   0.8%
+arms/gate9b/gate9b_arms_1k.json        en-2k-0@s    mtp1+q                1  1.63  1.63  1.29  1.11  1.38  1.26  1.26  1.26  1.25   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k.json        en-2k-0@s    mtp3+q                3  2.11  2.11  1.74  1.19  1.37  1.22  1.22  1.21  1.21   0.2%   0.0%   0.8%
+arms/gate9b/gate9b_arms_1k.json        en-2k-0@s    auto     shadows 8 = 0.4 % of the time, first 0.7 %, bursts 3.3 %, outside rounds 0.9 %, DFlash 1 % of tokens, lookup 0.1 %, meas 1.236
+arms/gate9b/gate9b_arms_1k.json        ru-2k-0@s    dflash                7  1.62  1.62  2.23  1.70  1.06  0.73  0.73  0.72  0.72   0.3%   0.0%   0.5%
+arms/gate9b/gate9b_arms_1k.json        ru-2k-0@s    mtp0+q   mix 1:1309/2:301/3:35/4:73  1.76  1.75  1.38     -     -  1.27  1.26  1.26  1.25   0.2%   2.3%   0.8%
+arms/gate9b/gate9b_arms_1k.json        ru-2k-0@s    mtp1+q                1  1.65  1.65  1.29  1.11  1.40  1.28  1.28  1.28  1.27   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k.json        ru-2k-0@s    mtp3+q                3  2.14  2.14  1.78  1.25  1.39  1.20  1.20  1.20  1.19   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k.json        ru-2k-0@s    auto     shadows 12 = 0.5 % of the time, first 0.7 %, bursts 2.0 %, outside rounds 1.0 %, DFlash 1 % of tokens, lookup 0.1 %, meas 1.233
+arms/gate9b/gate9b_arms_1k.json        code-2k-0    dflash                7  4.01  4.00  2.22  1.68  2.60  1.81  1.80  1.79  1.77   0.7%   0.0%   1.0%
+arms/gate9b/gate9b_arms_1k.json        code-2k-0    mtp0+q   mix 1:5/2:10/3:411/4:559  3.09  3.10  1.87     -     -  1.65  1.65  1.65  1.63   0.3%   0.9%   1.0%
+arms/gate9b/gate9b_arms_1k.json        code-2k-0    mtp1+q                1  1.85  1.85  1.28  1.09  1.56  1.44  1.44  1.44  1.43   0.2%   0.0%   0.8%
+arms/gate9b/gate9b_arms_1k.json        code-2k-0    mtp3+q                3  2.98  2.99  1.79  1.24  1.92  1.66  1.66  1.66  1.64   0.3%   0.0%   1.0%
+arms/gate9b/gate9b_arms_1k.json        code-2k-0    auto     shadows 2 = 0.1 % of the time, first 0.9 %, bursts 0.5 %, outside rounds 1.6 %, DFlash 77 % of tokens, lookup 1.5 %, meas 1.659
+arms/gate9b/gate9b_arms_1k.json        en-2k-0      dflash                7  2.12  2.12  2.22  1.68  1.38  0.96  0.96  0.95  0.95   0.4%   0.0%   0.6%
+arms/gate9b/gate9b_arms_1k.json        en-2k-0      mtp0+q   mix 1:1330/2:121/3:9/4:195  1.78  1.78  1.39     -     -  1.28  1.27  1.27  1.26   0.2%   4.7%   0.8%
+arms/gate9b/gate9b_arms_1k.json        en-2k-0      mtp1+q                1  1.63  1.64  1.28  1.09  1.38  1.28  1.28  1.28  1.27   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k.json        en-2k-0      mtp3+q                3  2.18  2.18  1.79  1.24  1.41  1.22  1.22  1.21  1.21   0.2%   0.0%   0.8%
+arms/gate9b/gate9b_arms_1k.json        en-2k-0      auto     shadows 12 = 0.6 % of the time, first 0.7 %, bursts 3.9 %, outside rounds 0.9 %, DFlash 1 % of tokens, lookup 0.1 %, meas 1.219
+arms/gate9b/gate9b_arms_1k.json        ru-2k-0      dflash                7  1.63  1.63  2.23  1.70  1.06  0.73  0.73  0.73  0.72   0.3%   0.0%   0.5%
+arms/gate9b/gate9b_arms_1k.json        ru-2k-0      mtp0+q   mix 1:1047/2:361/3:118/4:51  1.85  1.85  1.43     -     -  1.29  1.28  1.27  1.26   0.2%   6.3%   0.8%
+arms/gate9b/gate9b_arms_1k.json        ru-2k-0      mtp1+q                1  1.70  1.70  1.28  1.09  1.44  1.33  1.33  1.33  1.32   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k.json        ru-2k-0      mtp3+q                3  2.19  2.18  1.82  1.27  1.41  1.20  1.20  1.20  1.19   0.2%   0.0%   0.8%
+arms/gate9b/gate9b_arms_1k.json        ru-2k-0      auto     shadows 8 = 0.4 % of the time, first 0.7 %, bursts 3.3 %, outside rounds 0.9 %, DFlash 2 % of tokens, lookup 0.1 %, meas 1.244
+arms/gate9b/gate9b_arms_1k_own.json    code-2k-0@s  dflash                7  4.12  4.12  2.32  1.47  2.22  1.78  1.77  1.76  1.74   0.7%   0.0%   1.0%
+arms/gate9b/gate9b_arms_1k_own.json    code-2k-0@s  mtp0+q   mix 1:13/2:7/3:610/4:357  3.10  3.11  1.91     -     -  1.63  1.62  1.62  1.60   0.3%   0.0%   1.1%
+arms/gate9b/gate9b_arms_1k_own.json    code-2k-0@s  mtp1+q                1  1.85  1.85  1.29  1.12  1.58  1.43  1.43  1.42  1.41   0.2%   0.0%   0.8%
+arms/gate9b/gate9b_arms_1k_own.json    code-2k-0@s  mtp3+q                3  2.94  2.94  1.85  1.33  1.95  1.59  1.59  1.59  1.57   0.2%   0.0%   1.0%
+arms/gate9b/gate9b_arms_1k_own.json    code-2k-0@s  auto     shadows 0 = 0.0 % of the time, first 0.8 %, bursts 0.0 %, outside rounds 1.5 %, DFlash 75 % of tokens, lookup 2.2 %, meas 1.643
+arms/gate9b/gate9b_arms_1k_own.json    en-2k-0@s    dflash                7  2.04  2.05  2.33  1.49  1.11  0.88  0.88  0.88  0.87   0.3%   0.0%   0.6%
+arms/gate9b/gate9b_arms_1k_own.json    en-2k-0@s    mtp0+q   mix 1:1129/2:100/3:390/4:81  1.75  1.75  1.46     -     -  1.20  1.20  1.20  1.19   0.2%   3.0%   0.8%
+arms/gate9b/gate9b_arms_1k_own.json    en-2k-0@s    mtp1+q                1  1.63  1.63  1.29  1.12  1.39  1.26  1.26  1.26  1.25   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k_own.json    en-2k-0@s    mtp3+q                3  2.11  2.11  1.82  1.32  1.40  1.16  1.16  1.16  1.15   0.2%   0.0%   0.8%
+arms/gate9b/gate9b_arms_1k_own.json    en-2k-0@s    auto     shadows 9 = 0.5 % of the time, first 0.6 %, bursts 3.0 %, outside rounds 0.9 %, DFlash 2 % of tokens, lookup 0.1 %, meas 1.187
+arms/gate9b/gate9b_arms_1k_own.json    ru-2k-0@s    dflash                7  1.62  1.62  2.33  1.49  0.88  0.69  0.69  0.69  0.69   0.3%   0.0%   0.5%
+arms/gate9b/gate9b_arms_1k_own.json    ru-2k-0@s    mtp0+q   mix 1:1152/2:9/3:487/4:26  1.80  1.81  1.46     -     -  1.24  1.23  1.23  1.22   0.2%   1.6%   0.8%
+arms/gate9b/gate9b_arms_1k_own.json    ru-2k-0@s    mtp1+q                1  1.65  1.65  1.29  1.12  1.41  1.28  1.28  1.27  1.26   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k_own.json    ru-2k-0@s    mtp3+q                3  2.14  2.14  1.85  1.35  1.42  1.16  1.16  1.15  1.15   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k_own.json    ru-2k-0@s    auto     shadows 6 = 0.4 % of the time, first 0.7 %, bursts 1.8 %, outside rounds 0.9 %, DFlash 1 % of tokens, lookup 0.1 %, meas 1.210
+arms/gate9b/gate9b_arms_1k_own.json    code-2k-0    dflash                7  4.01  4.00  2.28  1.42  2.16  1.76  1.76  1.74  1.73   0.7%   0.0%   1.0%
+arms/gate9b/gate9b_arms_1k_own.json    code-2k-0    mtp0+q   mix 1:24/2:81/3:101/4:778  3.11  3.10  1.94     -     -  1.60  1.59  1.59  1.57   0.2%   0.8%   1.0%
+arms/gate9b/gate9b_arms_1k_own.json    code-2k-0    mtp1+q                1  1.85  1.85  1.29  1.12  1.58  1.43  1.43  1.43  1.42   0.2%   0.0%   0.8%
+arms/gate9b/gate9b_arms_1k_own.json    code-2k-0    mtp3+q                3  2.98  2.99  1.87  1.36  1.97  1.60  1.60  1.59  1.58   0.2%   0.0%   0.9%
+arms/gate9b/gate9b_arms_1k_own.json    code-2k-0    auto     shadows 6 = 0.5 % of the time, first 0.8 %, bursts 0.8 %, outside rounds 1.4 %, DFlash 23 % of tokens, lookup 1.3 %, meas 1.579
+arms/gate9b/gate9b_arms_1k_own.json    en-2k-0      dflash                7  2.12  2.12  2.25  1.39  1.14  0.94  0.94  0.94  0.93   0.4%   0.0%   0.6%
+arms/gate9b/gate9b_arms_1k_own.json    en-2k-0      mtp0+q   mix 1:1099/2:502/3:8/4:43  1.82  1.81  1.43     -     -  1.27  1.25  1.25  1.24   0.2%   2.9%   0.8%
+arms/gate9b/gate9b_arms_1k_own.json    en-2k-0      mtp1+q                1  1.63  1.64  1.28  1.11  1.40  1.27  1.27  1.27  1.26   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k_own.json    en-2k-0      mtp3+q                3  2.18  2.18  1.88  1.37  1.44  1.16  1.16  1.16  1.15   0.2%   0.0%   0.8%
+arms/gate9b/gate9b_arms_1k_own.json    en-2k-0      auto     shadows 6 = 0.4 % of the time, first 0.7 %, bursts 3.2 %, outside rounds 0.9 %, DFlash 3 % of tokens, lookup 0.2 %, meas 1.244
+arms/gate9b/gate9b_arms_1k_own.json    ru-2k-0      dflash                7  1.63  1.63  2.28  1.42  0.88  0.72  0.72  0.72  0.71   0.3%   0.0%   0.5%
+arms/gate9b/gate9b_arms_1k_own.json    ru-2k-0      mtp0+q   mix 1:930/2:201/3:288/4:134  1.91  1.90  1.51     -     -  1.27  1.25  1.25  1.24   0.2%   4.1%   0.8%
+arms/gate9b/gate9b_arms_1k_own.json    ru-2k-0      mtp1+q                1  1.70  1.70  1.29  1.12  1.45  1.32  1.32  1.32  1.31   0.2%   0.0%   0.7%
+arms/gate9b/gate9b_arms_1k_own.json    ru-2k-0      mtp3+q                3  2.19  2.18  1.88  1.36  1.44  1.16  1.16  1.16  1.15   0.2%   0.0%   0.8%
+arms/gate9b/gate9b_arms_1k_own.json    ru-2k-0      auto     shadows 6 = 0.4 % of the time, first 0.6 %, bursts 0.3 %, outside rounds 1.0 %, DFlash 1 % of tokens, lookup 0.2 %, meas 1.186
+arms2/gate9b/gate9b_arms_1k_own.json   code-2k-0@s  dflash                7  4.12  4.12  2.34  1.52  2.27  1.76  1.76  1.75  1.73   0.7%   0.0%   1.0%
+arms2/gate9b/gate9b_arms_1k_own.json   code-2k-0@s  mtp0+q   mix 1:20/2:38/3:127/4:764  3.20  3.20  1.99     -     -  1.61  1.60  1.60  1.58   0.2%   1.2%   1.0%
+arms2/gate9b/gate9b_arms_1k_own.json   code-2k-0@s  mtp1+q                1  1.85  1.85  1.29  1.13  1.59  1.43  1.43  1.42  1.41   0.2%   0.0%   0.8%
+arms2/gate9b/gate9b_arms_1k_own.json   code-2k-0@s  mtp3+q                3  2.94  2.94  1.85  1.35  1.97  1.59  1.59  1.58  1.57   0.2%   0.0%   0.9%
+arms2/gate9b/gate9b_arms_1k_own.json   code-2k-0@s  auto     shadows 2 = 0.2 % of the time, first 0.8 %, bursts 0.0 %, outside rounds 1.5 %, DFlash 57 % of tokens, lookup 2.3 %, meas 1.619
+arms2/gate9b/gate9b_arms_1k_own.json   en-2k-0@s    dflash                7  2.04  2.05  2.33  1.53  1.13  0.88  0.88  0.87  0.87   0.3%   0.0%   0.6%
+arms2/gate9b/gate9b_arms_1k_own.json   en-2k-0@s    mtp0+q   mix 1:1621/2:39/3:19/4:110  1.66  1.66  1.34     -     -  1.24  1.23  1.23  1.22   0.2%   3.3%   0.7%
+arms2/gate9b/gate9b_arms_1k_own.json   en-2k-0@s    mtp1+q                1  1.63  1.63  1.29  1.12  1.40  1.26  1.26  1.26  1.25   0.2%   0.0%   0.7%
+arms2/gate9b/gate9b_arms_1k_own.json   en-2k-0@s    mtp3+q                3  2.11  2.11  1.84  1.35  1.42  1.15  1.15  1.15  1.14   0.2%   0.0%   0.7%
+arms2/gate9b/gate9b_arms_1k_own.json   en-2k-0@s    auto     shadows 6 = 0.4 % of the time, first 0.6 %, bursts 3.3 %, outside rounds 0.9 %, DFlash 2 % of tokens, lookup 0.1 %, meas 1.203
+arms2/gate9b/gate9b_arms_1k_own.json   ru-2k-0@s    dflash                7  1.62  1.62  2.32  1.52  0.90  0.70  0.70  0.70  0.69   0.3%   0.0%   0.5%
+arms2/gate9b/gate9b_arms_1k_own.json   ru-2k-0@s    mtp0+q   mix 1:1761/2:12/3:9/4:31  1.66  1.66  1.30     -     -  1.27  1.27  1.27  1.26   0.2%   1.9%   0.8%
+arms2/gate9b/gate9b_arms_1k_own.json   ru-2k-0@s    mtp1+q                1  1.65  1.65  1.29  1.13  1.42  1.28  1.28  1.28  1.27   0.2%   0.0%   0.7%
+arms2/gate9b/gate9b_arms_1k_own.json   ru-2k-0@s    mtp3+q                3  2.14  2.14  1.85  1.37  1.44  1.15  1.15  1.15  1.14   0.2%   0.0%   0.8%
+arms2/gate9b/gate9b_arms_1k_own.json   ru-2k-0@s    auto     shadows 4 = 0.3 % of the time, first 0.7 %, bursts 1.3 %, outside rounds 0.9 %, DFlash 1 % of tokens, lookup 0.1 %, meas 1.247
+arms2/gate9b/gate9b_arms_1k_own.json   code-2k-0    dflash                7  4.01  4.00  2.27  1.45  2.21  1.77  1.76  1.75  1.74   0.7%   0.0%   1.0%
+arms2/gate9b/gate9b_arms_1k_own.json   code-2k-0    mtp0+q   mix 1:11/2:20/3:242/4:666  3.24  3.24  1.94     -     -  1.67  1.66  1.65  1.64   0.3%   1.2%   1.0%
+arms2/gate9b/gate9b_arms_1k_own.json   code-2k-0    mtp1+q                1  1.85  1.85  1.29  1.12  1.59  1.44  1.44  1.43  1.42   0.2%   0.0%   0.8%
+arms2/gate9b/gate9b_arms_1k_own.json   code-2k-0    mtp3+q                3  2.98  2.99  1.88  1.39  2.00  1.58  1.58  1.58  1.57   0.2%   0.0%   1.0%
+arms2/gate9b/gate9b_arms_1k_own.json   code-2k-0    auto     shadows 4 = 0.3 % of the time, first 0.8 %, bursts 0.8 %, outside rounds 1.5 %, DFlash 39 % of tokens, lookup 0.9 %, meas 1.656
+arms2/gate9b/gate9b_arms_1k_own.json   en-2k-0      dflash                7  2.12  2.12  2.26  1.45  1.17  0.94  0.94  0.93  0.93   0.3%   0.0%   0.7%
+arms2/gate9b/gate9b_arms_1k_own.json   en-2k-0      mtp0+q   mix 1:116/2:1243/3:128/4:26  1.97  1.97  1.70     -     -  1.16  1.16  1.15  1.15   0.2%   3.0%   0.8%
+arms2/gate9b/gate9b_arms_1k_own.json   en-2k-0      mtp1+q                1  1.63  1.64  1.28  1.11  1.40  1.28  1.28  1.27  1.27   0.2%   0.0%   0.7%
+arms2/gate9b/gate9b_arms_1k_own.json   en-2k-0      mtp3+q                3  2.18  2.18  1.90  1.40  1.46  1.15  1.15  1.15  1.14   0.1%   0.0%   0.8%
+arms2/gate9b/gate9b_arms_1k_own.json   en-2k-0      auto     shadows 6 = 0.5 % of the time, first 0.7 %, bursts 3.5 %, outside rounds 0.9 %, DFlash 1 % of tokens, lookup 0.2 %, meas 1.274
+arms2/gate9b/gate9b_arms_1k_own.json   ru-2k-0      dflash                7  1.63  1.63  2.28  1.46  0.90  0.72  0.72  0.71  0.71   0.3%   0.0%   0.6%
+arms2/gate9b/gate9b_arms_1k_own.json   ru-2k-0      mtp0+q   mix 1:571/2:540/3:380/4:31  1.97  1.97  1.60     -     -  1.23  1.22  1.22  1.21   0.2%   2.4%   0.8%
+arms2/gate9b/gate9b_arms_1k_own.json   ru-2k-0      mtp1+q                1  1.70  1.70  1.28  1.12  1.46  1.33  1.33  1.33  1.32   0.2%   0.0%   0.7%
+arms2/gate9b/gate9b_arms_1k_own.json   ru-2k-0      mtp3+q                3  2.19  2.18  1.90  1.41  1.46  1.15  1.15  1.15  1.14   0.2%   0.0%   0.8%
+arms2/gate9b/gate9b_arms_1k_own.json   ru-2k-0      auto     shadows 5 = 0.4 % of the time, first 0.7 %, bursts 5.5 %, outside rounds 0.9 %, DFlash 2 % of tokens, lookup 0.1 %, meas 1.265
+arms/short9b/short9b_arms.json         short-en@s   dflash                7  1.84  1.83  2.25  1.57  1.09  0.82  0.82  0.82  0.81   0.1%   0.0%   0.5%
+arms/short9b/short9b_arms.json         short-en@s   mtp0+q   mix 1:466/2:9/3:3/4:7  1.52  1.52  1.33     -     -  1.14  1.13  1.13  1.13   0.0%   3.6%   0.3%
+arms/short9b/short9b_arms.json         short-en@s   mtp1+q                1  1.52  1.52  1.29  1.11  1.29  1.18  1.18  1.18  1.18   0.1%   0.0%   0.2%
+arms/short9b/short9b_arms.json         short-en@s   auto     shadows 3 = 0.4 % of the time, first 0.2 %, bursts 2.4 %, outside rounds 0.4 %, DFlash 2 % of tokens, lookup 0.3 %, meas 1.112
+arms/short9b/short9b_arms.json         short-ru@s   dflash                7  1.43  1.44  2.21  1.53  0.85  0.65  0.65  0.65  0.65   0.0%   0.0%   0.5%
+arms/short9b/short9b_arms.json         short-ru@s   mtp0+q   mix 1:447/2:5/3:3/4:6  1.56  1.56  1.32     -     -  1.19  1.17  1.17  1.17   0.0%   6.2%   0.3%
+arms/short9b/short9b_arms.json         short-ru@s   mtp1+q                1  1.57  1.57  1.28  1.10  1.33  1.22  1.22  1.22  1.22   0.0%   0.0%   0.3%
+arms/short9b/short9b_arms.json         short-ru@s   auto     shadows 4 = 0.6 % of the time, first 0.2 %, bursts 7.2 %, outside rounds 0.4 %, DFlash 1 % of tokens, lookup 0.0 %, meas 1.136
+arms/short9b/short9b_arms.json         code-2k-0@s  dflash                7  3.89  3.82  2.20  1.54  2.33  1.77  1.73  1.69  1.67   2.7%   0.0%   1.0%
+arms/short9b/short9b_arms.json         code-2k-0@s  mtp0+q   mix 1:52/2:77/3:144/4:22  2.60  2.58  1.66     -     -  1.56  1.55  1.54  1.49   0.9%   0.0%   2.7%
+arms/short9b/short9b_arms.json         code-2k-0@s  mtp1+q                1  1.83  1.83  1.25  1.07  1.55  1.47  1.47  1.45  1.42   0.9%   0.0%   2.3%
+arms/short9b/short9b_arms.json         code-2k-0@s  auto     shadows 0 = 0.0 % of the time, first 3.2 %, bursts 0.0 %, outside rounds 3.3 %, DFlash 92 % of tokens, lookup 2.4 %, meas 1.565
+arms/short9b/short9b_arms.json         short-en     dflash                7  1.75  1.78  2.18  1.48  1.03  0.81  0.82  0.82  0.81   0.0%   0.0%   0.4%
+arms/short9b/short9b_arms.json         short-en     mtp0+q   mix 1:446/2:17/3:6/4:11  1.57  1.57  1.34     -     -  1.17  1.17  1.17  1.17   0.1%   1.3%   0.3%
+arms/short9b/short9b_arms.json         short-en     mtp1+q                1  1.55  1.55  1.28  1.09  1.30  1.21  1.21  1.21  1.21   0.1%   0.0%   0.2%
+arms/short9b/short9b_arms.json         short-en     auto     shadows 3 = 0.4 % of the time, first 0.2 %, bursts 1.2 %, outside rounds 0.4 %, DFlash 2 % of tokens, lookup 0.0 %, meas 1.156
+arms/short9b/short9b_arms.json         short-ru     dflash                7  1.42  1.43  2.19  1.49  0.84  0.65  0.65  0.65  0.65   0.0%   0.0%   0.4%
+arms/short9b/short9b_arms.json         short-ru     mtp0+q   mix 1:458/2:9/3:9/4:9  1.56  1.56  1.33     -     -  1.18  1.18  1.18  1.18   0.0%   0.0%   0.3%
+arms/short9b/short9b_arms.json         short-ru     mtp1+q                1  1.55  1.55  1.28  1.10  1.31  1.21  1.21  1.21  1.21   0.1%   0.0%   0.3%
+arms/short9b/short9b_arms.json         short-ru     auto     shadows 3 = 0.4 % of the time, first 0.2 %, bursts 0.0 %, outside rounds 0.4 %, DFlash 1 % of tokens, lookup 0.0 %, meas 1.146
+arms/short9b/short9b_arms.json         code-2k-0    dflash                7  3.74  3.71  2.06  1.40  2.25  1.82  1.80  1.75  1.73   2.8%   0.0%   1.2%
+arms/short9b/short9b_arms.json         code-2k-0    mtp0+q   mix 1:37/2:89/3:134/4:17  2.74  2.72  1.63     -     -  1.68  1.66  1.64  1.59   1.0%   1.6%   2.8%
+arms/short9b/short9b_arms.json         code-2k-0    mtp1+q                1  1.85  1.85  1.19  1.01  1.57  1.56  1.56  1.54  1.50   1.0%   0.0%   2.5%
+arms/short9b/short9b_arms.json         code-2k-0    auto     shadows 0 = 0.0 % of the time, first 3.5 %, bursts 0.0 %, outside rounds 3.6 %, DFlash 93 % of tokens, lookup 3.7 %, meas 1.660
+arms2/short9b/short9b_arms.json        short-en@s   dflash                7  1.84  1.83  2.24  1.69  1.19  0.82  0.82  0.82  0.82   0.1%   0.0%   0.4%
+arms2/short9b/short9b_arms.json        short-en@s   mtp0+q   mix 1:468/2:3/3:8/4:7  1.52  1.52  1.32     -     -  1.15  1.15  1.15  1.14   0.0%   3.4%   0.3%
+arms2/short9b/short9b_arms.json        short-en@s   mtp1+q                1  1.52  1.52  1.30  1.13  1.30  1.17  1.17  1.17  1.17   0.0%   0.0%   0.2%
+arms2/short9b/short9b_arms.json        short-en@s   auto     shadows 1 = 0.1 % of the time, first 0.2 %, bursts 2.3 %, outside rounds 0.4 %, DFlash 3 % of tokens, lookup 0.4 %, meas 1.120
+arms2/short9b/short9b_arms.json        short-ru@s   dflash                7  1.43  1.44  2.22  1.67  0.92  0.64  0.65  0.65  0.64   0.0%   0.0%   0.4%
+arms2/short9b/short9b_arms.json        short-ru@s   mtp0+q   mix 1:439/2:8/3:3/4:6  1.58  1.58  1.32     -     -  1.20  1.19  1.19  1.18   0.0%   5.8%   0.4%
+arms2/short9b/short9b_arms.json        short-ru@s   mtp1+q                1  1.57  1.57  1.29  1.12  1.35  1.22  1.22  1.21  1.21   0.1%   0.0%   0.2%
+arms2/short9b/short9b_arms.json        short-ru@s   auto     shadows 0 = 0.0 % of the time, first 0.2 %, bursts 7.9 %, outside rounds 0.4 %, DFlash 1 % of tokens, lookup 0.0 %, meas 1.151
+arms2/short9b/short9b_arms.json        code-2k-0@s  dflash                7  3.89  3.82  2.26  1.73  2.54  1.72  1.69  1.65  1.63   2.6%   0.0%   0.9%
+arms2/short9b/short9b_arms.json        code-2k-0@s  mtp0+q   mix 1:161/2:2/3:93/4:57  2.40  2.41  1.68     -     -  1.43  1.42  1.41  1.38   0.8%   1.4%   2.6%
+arms2/short9b/short9b_arms.json        code-2k-0@s  mtp1+q                1  1.83  1.83  1.29  1.13  1.58  1.42  1.42  1.40  1.37   0.9%   0.0%   2.3%
+arms2/short9b/short9b_arms.json        code-2k-0@s  auto     shadows 0 = 0.0 % of the time, first 2.9 %, bursts 0.0 %, outside rounds 3.0 %, DFlash 72 % of tokens, lookup 2.9 %, meas 1.439
+arms2/short9b/short9b_arms.json        short-en     dflash                7  1.75  1.78  2.20  1.64  1.13  0.80  0.81  0.81  0.80   0.0%   0.0%   0.3%
+arms2/short9b/short9b_arms.json        short-en     mtp0+q   mix 1:461/2:12/3:5/4:10  1.56  1.56  1.31     -     -  1.18  1.18  1.18  1.18   0.1%   0.0%   0.3%
+arms2/short9b/short9b_arms.json        short-en     mtp1+q                1  1.55  1.55  1.28  1.12  1.32  1.20  1.20  1.20  1.20   0.1%   0.0%   0.2%
+arms2/short9b/short9b_arms.json        short-en     auto     shadows 0 = 0.0 % of the time, first 0.2 %, bursts 0.0 %, outside rounds 0.4 %, DFlash 2 % of tokens, lookup 0.0 %, meas 1.161
+arms2/short9b/short9b_arms.json        short-ru     dflash                7  1.42  1.43  2.21  1.64  0.91  0.64  0.65  0.65  0.64   0.1%   0.0%   0.4%
+arms2/short9b/short9b_arms.json        short-ru     mtp0+q   mix 1:470/2:9/3:3/4:6  1.56  1.55  1.32     -     -  1.18  1.18  1.18  1.18   0.1%   0.0%   0.3%
+arms2/short9b/short9b_arms.json        short-ru     mtp1+q                1  1.55  1.55  1.30  1.13  1.33  1.19  1.19  1.19  1.19   0.0%   0.0%   0.2%
+arms2/short9b/short9b_arms.json        short-ru     auto     shadows 0 = 0.0 % of the time, first 0.2 %, bursts 0.0 %, outside rounds 0.4 %, DFlash 1 % of tokens, lookup 0.0 %, meas 1.160
+arms2/short9b/short9b_arms.json        code-2k-0    dflash                7  3.74  3.71  2.15  1.62  2.44  1.73  1.72  1.68  1.66   2.5%   0.0%   1.1%
+arms2/short9b/short9b_arms.json        code-2k-0    mtp0+q   mix 1:24/2:2/3:141/4:89  2.95  2.95  1.86     -     -  1.59  1.57  1.55  1.51   0.9%   1.5%   2.7%
+arms2/short9b/short9b_arms.json        code-2k-0    mtp1+q                1  1.85  1.85  1.28  1.12  1.59  1.45  1.45  1.43  1.40   0.9%   0.0%   2.3%
+arms2/short9b/short9b_arms.json        code-2k-0    auto     shadows 0 = 0.0 % of the time, first 3.6 %, bursts 0.0 %, outside rounds 3.3 %, DFlash 54 % of tokens, lookup 4.4 %, meas 1.579
+arms/gate27/mtp/gate_auto_greedy.json  code-2k-0    dflash                7  4.88  4.77  2.32  1.90  3.43  2.10  2.07  2.04  2.03   1.7%   0.0%   0.4%
+arms/gate27/mtp/gate_auto_greedy.json  code-2k-0    mtp0+q   mix 1:8/2:2/3:2/4:123  3.76  3.73  2.15     -     -  1.75  1.74  1.73  1.68   0.6%   0.0%   2.8%
+arms/gate27/mtp/gate_auto_greedy.json  code-2k-0    mtp2+q                2  2.72  2.71  1.93  1.70  2.21  1.41  1.41  1.40  1.37   0.4%   0.0%   2.2%
+arms/gate27/mtp/gate_auto_greedy.json  code-2k-0    auto     shadows 7 = 1.1 % of the time, first 1.8 %, bursts 0.0 %, outside rounds 3.4 %, DFlash 77 % of tokens, lookup 0.6 %, meas 1.825
+arms/gate27/mtp/gate_auto_greedy.json  en-2k-0      dflash                7  3.11  3.06  2.37  1.95  2.19  1.31  1.31  1.29  1.29   1.1%   0.0%   0.4%
+arms/gate27/mtp/gate_auto_greedy.json  en-2k-0      mtp0+q   mix 1:4/2:2/3:2/4:170  2.84  2.85  2.16     -     -  1.32  1.31  1.31  1.28   0.4%   0.0%   2.1%
+arms/gate27/mtp/gate_auto_greedy.json  en-2k-0      mtp2+q                2  2.33  2.33  1.96  1.72  1.89  1.19  1.19  1.18  1.16   0.4%   0.0%   1.8%
+arms/gate27/mtp/gate_auto_greedy.json  en-2k-0      auto     shadows 11 = 1.2 % of the time, first 1.2 %, bursts 0.0 %, outside rounds 2.4 %, DFlash 21 % of tokens, lookup 0.2 %, meas 1.230
+arms/gate27/mtp/gate_auto_greedy.json  ru-2k-0      dflash                7  1.89  1.85  2.36  1.94  1.33  0.80  0.80  0.80  0.80   0.7%   0.0%   0.3%
+arms/gate27/mtp/gate_auto_greedy.json  ru-2k-0      mtp0+q   mix 1:196/2:3/3:2/4:61  1.95  1.92  1.62     -     -  1.20  1.19  1.19  1.16   0.4%   0.0%   1.9%
+arms/gate27/mtp/gate_auto_greedy.json  ru-2k-0      mtp2+q                2  2.18  2.17  1.96  1.73  1.77  1.11  1.11  1.11  1.09   0.4%   0.0%   1.8%
+arms/gate27/mtp/gate_auto_greedy.json  ru-2k-0      auto     shadows 4 = 0.5 % of the time, first 1.2 %, bursts 0.0 %, outside rounds 2.3 %, DFlash 5 % of tokens, lookup 0.4 %, meas 1.196
+arms/gate27/mtp/gate_auto_greedy.json  short-en     dflash                7  2.35  2.35  2.26  1.84  1.65  1.04  1.04  1.03  1.03   0.1%   0.0%   0.3%
+arms/gate27/mtp/gate_auto_greedy.json  short-en     mtp0+q   mix 1:280/2:2/3:2/4:4  1.71  1.71  1.44     -     -  1.18  1.18  1.18  1.17   0.0%   3.4%   0.3%
+arms/gate27/mtp/gate_auto_greedy.json  short-en     mtp2+q                2  2.14  2.13  1.96  1.72  1.73  1.09  1.09  1.09  1.09   0.0%   0.0%   0.2%
+arms/gate27/mtp/gate_auto_greedy.json  short-en     auto     shadows 11 = 1.2 % of the time, first 0.0 %, bursts 3.4 %, outside rounds 0.4 %, DFlash 3 % of tokens, lookup 0.0 %, meas 1.161
+arms/gate27/mtp/gate_auto_greedy.json  short-ru     dflash                7  1.65  1.66  2.36  1.93  1.16  0.70  0.70  0.70  0.70   0.0%   0.0%   0.2%
+arms/gate27/mtp/gate_auto_greedy.json  short-ru     mtp0+q   mix 1:286/2:2/3:2/4:4  1.72  1.73  1.47     -     -  1.17  1.17  1.17  1.17   0.0%   0.0%   0.3%
+arms/gate27/mtp/gate_auto_greedy.json  short-ru     mtp2+q                2  1.98  1.98  2.01  1.78  1.60  0.98  0.98  0.98  0.98   0.0%   0.0%   0.2%
+arms/gate27/mtp/gate_auto_greedy.json  short-ru     auto     shadows 2 = 0.3 % of the time, first 0.0 %, bursts 9.8 %, outside rounds 0.4 %, DFlash 1 % of tokens, lookup 0.0 %, meas 1.122
+arms/gate27/mtp/gate_auto_sampling.json code-2k-0@s  dflash                7  4.37  4.30  2.37  2.03  3.26  1.85  1.85  1.82  1.81   1.5%   0.0%   0.5%
+arms/gate27/mtp/gate_auto_sampling.json code-2k-0@s  mtp0+q   mix 1:16/2:3/3:3/4:125  3.45  3.42  2.11     -     -  1.64  1.63  1.62  1.57   0.5%   0.0%   2.6%
+arms/gate27/mtp/gate_auto_sampling.json code-2k-0@s  mtp2+q                2  2.64  2.62  1.94  1.71  2.15  1.36  1.36  1.35  1.32   0.4%   0.0%   2.1%
+arms/gate27/mtp/gate_auto_sampling.json code-2k-0@s  auto     shadows 5 = 0.6 % of the time, first 1.5 %, bursts 0.0 %, outside rounds 3.0 %, DFlash 78 % of tokens, lookup 1.4 %, meas 1.559
+arms/gate27/mtp/gate_auto_sampling.json en-2k-0@s    dflash                7  2.69  2.63  2.33  1.99  2.01  1.16  1.15  1.14  1.14   1.0%   0.0%   0.3%
+arms/gate27/mtp/gate_auto_sampling.json en-2k-0@s    mtp0+q   mix 1:165/2:4/3:36/4:44  2.01  2.01  1.66     -     -  1.21  1.20  1.20  1.18   0.4%   1.8%   1.9%
+arms/gate27/mtp/gate_auto_sampling.json en-2k-0@s    mtp2+q                2  2.21  2.21  1.95  1.72  1.80  1.13  1.13  1.12  1.10   0.4%   0.0%   1.8%
+arms/gate27/mtp/gate_auto_sampling.json en-2k-0@s    auto     shadows 13 = 1.1 % of the time, first 1.2 %, bursts 1.9 %, outside rounds 2.2 %, DFlash 23 % of tokens, lookup 0.0 %, meas 1.173
+arms/gate27/mtp/gate_auto_sampling.json ru-2k-0@s    dflash                7  1.93  1.88  2.40  2.06  1.43  0.80  0.80  0.80  0.79   0.7%   0.0%   0.3%
+arms/gate27/mtp/gate_auto_sampling.json ru-2k-0@s    mtp0+q   mix 1:248/2:3/3:23/4:5  1.82  1.81  1.51     -     -  1.21  1.20  1.20  1.17   0.4%   0.0%   2.0%
+arms/gate27/mtp/gate_auto_sampling.json ru-2k-0@s    mtp2+q                2  2.20  2.18  1.98  1.75  1.79  1.11  1.11  1.10  1.08   0.4%   0.0%   1.8%
+arms/gate27/mtp/gate_auto_sampling.json ru-2k-0@s    auto     shadows 6 = 0.6 % of the time, first 1.1 %, bursts 0.0 %, outside rounds 2.2 %, DFlash 9 % of tokens, lookup 0.2 %, meas 1.126
+arms/gate27/mtp/gate_auto_sampling.json short-en@s   dflash                7  2.58  2.55  2.36  2.02  1.92  1.09  1.08  1.08  1.08   0.0%   0.0%   0.2%
+arms/gate27/mtp/gate_auto_sampling.json short-en@s   mtp0+q   mix 1:288/2:2/3:3/4:6  1.69  1.70  1.46     -     -  1.16  1.16  1.16  1.15   0.0%   0.0%   0.3%
+arms/gate27/mtp/gate_auto_sampling.json short-en@s   mtp2+q                2  2.00  2.00  1.98  1.75  1.62  1.01  1.01  1.01  1.01   0.0%   0.0%   0.2%
+arms/gate27/mtp/gate_auto_sampling.json short-en@s   auto     shadows 11 = 1.0 % of the time, first 0.0 %, bursts 0.0 %, outside rounds 0.4 %, DFlash 9 % of tokens, lookup 0.0 %, meas 1.131
+arms/gate27/mtp/gate_auto_sampling.json short-ru@s   dflash                7  1.63  1.64  2.38  2.03  1.21  0.68  0.69  0.69  0.69   0.0%   0.0%   0.2%
+arms/gate27/mtp/gate_auto_sampling.json short-ru@s   mtp0+q   mix 1:286/2:2/3:7/4:5  1.70  1.69  1.49     -     -  1.14  1.13  1.13  1.13   0.0%   0.0%   0.3%
+arms/gate27/mtp/gate_auto_sampling.json short-ru@s   mtp2+q                2  1.97  1.97  2.01  1.78  1.60  0.98  0.98  0.98  0.97   0.0%   0.0%   0.2%
+arms/gate27/mtp/gate_auto_sampling.json short-ru@s   auto     shadows 3 = 0.4 % of the time, first 0.0 %, bursts 4.8 %, outside rounds 0.4 %, DFlash 1 % of tokens, lookup 0.0 %, meas 1.101
+arms2/gate27/mtp/gate_auto_greedy.json code-2k-0    dflash                7  4.88  4.77  2.39  2.04  3.61  2.04  2.01  1.98  1.97   1.7%   0.0%   0.5%
+arms2/gate27/mtp/gate_auto_greedy.json code-2k-0    mtp0+q   mix 1:10/2:4/3:13/4:241  3.78  3.75  2.12     -     -  1.78  1.77  1.76  1.71   0.6%   0.0%   2.9%
+arms2/gate27/mtp/gate_auto_greedy.json code-2k-0    mtp2+q                2  2.72  2.71  1.94  1.71  2.21  1.40  1.40  1.39  1.36   0.4%   0.0%   2.2%
+arms2/gate27/mtp/gate_auto_greedy.json code-2k-0    auto     shadows 9 = 0.7 % of the time, first 1.8 %, bursts 0.0 %, outside rounds 3.3 %, DFlash 43 % of tokens, lookup 0.5 %, meas 1.744
+arms2/gate27/mtp/gate_auto_greedy.json en-2k-0      dflash                7  3.11  3.06  2.35  2.00  2.31  1.32  1.31  1.30  1.30   1.1%   0.0%   0.4%
+arms2/gate27/mtp/gate_auto_greedy.json en-2k-0      mtp0+q   mix 1:189/2:5/3:49/4:183  2.37  2.37  1.80     -     -  1.32  1.30  1.30  1.27   0.4%   1.0%   2.1%
+arms2/gate27/mtp/gate_auto_greedy.json en-2k-0      mtp2+q                2  2.33  2.33  1.93  1.70  1.90  1.21  1.20  1.20  1.18   0.4%   0.0%   1.8%
+arms2/gate27/mtp/gate_auto_greedy.json en-2k-0      auto     shadows 16 = 0.8 % of the time, first 1.3 %, bursts 0.9 %, outside rounds 2.3 %, DFlash 16 % of tokens, lookup 0.3 %, meas 1.197
+arms2/gate27/mtp/gate_auto_greedy.json ru-2k-0      dflash                7  1.89  1.85  2.34  2.00  1.41  0.81  0.81  0.80  0.80   0.7%   0.0%   0.3%
+arms2/gate27/mtp/gate_auto_greedy.json ru-2k-0      mtp0+q   mix 1:405/2:5/3:63/4:57  1.92  1.90  1.59     -     -  1.21  1.20  1.20  1.17   0.4%   0.0%   1.9%
+arms2/gate27/mtp/gate_auto_greedy.json ru-2k-0      mtp2+q                2  2.18  2.17  1.96  1.73  1.77  1.11  1.11  1.11  1.09   0.4%   0.0%   1.8%
+arms2/gate27/mtp/gate_auto_greedy.json ru-2k-0      auto     shadows 9 = 0.5 % of the time, first 1.3 %, bursts 0.0 %, outside rounds 2.4 %, DFlash 6 % of tokens, lookup 0.4 %, meas 1.178
+arms2/gate27/mtp/gate_auto_greedy.json short-en     dflash                7  2.35  2.35  2.29  1.94  1.74  1.02  1.02  1.02  1.02   0.1%   0.0%   0.3%
+arms2/gate27/mtp/gate_auto_greedy.json short-en     mtp0+q   mix 1:560/2:4/3:4/4:8  1.71  1.71  1.45     -     -  1.18  1.17  1.17  1.17   0.0%   3.4%   0.3%
+arms2/gate27/mtp/gate_auto_greedy.json short-en     mtp2+q                2  2.14  2.13  1.97  1.74  1.74  1.08  1.08  1.08  1.08   0.0%   0.0%   0.2%
+arms2/gate27/mtp/gate_auto_greedy.json short-en     auto     shadows 17 = 0.8 % of the time, first 0.0 %, bursts 2.5 %, outside rounds 0.4 %, DFlash 6 % of tokens, lookup 0.0 %, meas 1.151
+arms2/gate27/mtp/gate_auto_greedy.json short-ru     dflash                7  1.65  1.66  2.32  1.98  1.22  0.71  0.71  0.71  0.71   0.0%   0.0%   0.2%
+arms2/gate27/mtp/gate_auto_greedy.json short-ru     mtp0+q   mix 1:572/2:4/3:4/4:8  1.72  1.73  1.45     -     -  1.19  1.19  1.19  1.19   0.0%   0.0%   0.3%
+arms2/gate27/mtp/gate_auto_greedy.json short-ru     mtp2+q                2  1.98  1.98  1.98  1.75  1.61  1.00  1.00  1.00  1.00   0.0%   0.0%   0.2%
+arms2/gate27/mtp/gate_auto_greedy.json short-ru     auto     shadows 5 = 0.3 % of the time, first 0.0 %, bursts 9.7 %, outside rounds 0.4 %, DFlash 1 % of tokens, lookup 0.0 %, meas 1.134
+arms2/gate27/mtp/gate_auto_sampling.json code-2k-0@s  dflash                7  4.53  4.51  2.36  2.01  3.35  1.92  1.92  1.89  1.88   1.6%   0.0%   0.6%
+arms2/gate27/mtp/gate_auto_sampling.json code-2k-0@s  mtp0+q   mix 1:6/2:5/3:10/4:249  3.74  3.71  2.17     -     -  1.73  1.72  1.71  1.66   0.5%   0.0%   2.7%
+arms2/gate27/mtp/gate_auto_sampling.json code-2k-0@s  mtp2+q                2  2.67  2.65  1.93  1.72  2.19  1.38  1.37  1.37  1.34   0.4%   0.0%   2.1%
+arms2/gate27/mtp/gate_auto_sampling.json code-2k-0@s  auto     shadows 3 = 0.2 % of the time, first 1.5 %, bursts 0.0 %, outside rounds 2.9 %, DFlash 40 % of tokens, lookup 1.2 %, meas 1.550
+arms2/gate27/mtp/gate_auto_sampling.json en-2k-0@s    dflash                7  2.73  2.68  2.36  2.01  2.02  1.16  1.15  1.14  1.13   1.0%   0.0%   0.3%
+arms2/gate27/mtp/gate_auto_sampling.json en-2k-0@s    mtp0+q   mix 1:182/2:7/3:62/4:204  2.22  2.22  1.86     -     -  1.19  1.18  1.18  1.15   0.4%   0.9%   1.9%
+arms2/gate27/mtp/gate_auto_sampling.json en-2k-0@s    mtp2+q                2  2.21  2.21  1.94  1.72  1.81  1.14  1.13  1.13  1.11   0.4%   0.0%   1.8%
+arms2/gate27/mtp/gate_auto_sampling.json en-2k-0@s    auto     shadows 16 = 0.7 % of the time, first 1.2 %, bursts 0.9 %, outside rounds 2.2 %, DFlash 37 % of tokens, lookup 0.0 %, meas 1.143
+arms2/gate27/mtp/gate_auto_sampling.json ru-2k-0@s    dflash                7  1.88  1.84  2.38  2.03  1.39  0.79  0.79  0.79  0.78   0.7%   0.0%   0.3%
+arms2/gate27/mtp/gate_auto_sampling.json ru-2k-0@s    mtp0+q   mix 1:415/2:4/3:76/4:38  1.91  1.89  1.57     -     -  1.22  1.21  1.21  1.18   0.4%   0.0%   1.9%
+arms2/gate27/mtp/gate_auto_sampling.json ru-2k-0@s    mtp2+q                2  2.15  2.14  1.95  1.73  1.77  1.10  1.10  1.10  1.08   0.3%   0.0%   1.7%
+arms2/gate27/mtp/gate_auto_sampling.json ru-2k-0@s    auto     shadows 10 = 0.5 % of the time, first 1.2 %, bursts 0.9 %, outside rounds 2.2 %, DFlash 7 % of tokens, lookup 0.1 %, meas 1.145
+arms2/gate27/mtp/gate_auto_sampling.json short-en@s   dflash                7  2.41  2.38  2.36  2.00  1.77  1.02  1.01  1.01  1.01   0.0%   0.0%   0.3%
+arms2/gate27/mtp/gate_auto_sampling.json short-en@s   mtp0+q   mix 1:572/2:4/3:10/4:9  1.69  1.69  1.46     -     -  1.16  1.16  1.16  1.16   0.0%   0.8%   0.3%
+arms2/gate27/mtp/gate_auto_sampling.json short-en@s   mtp2+q                2  2.00  2.00  1.98  1.75  1.63  1.01  1.01  1.01  1.01   0.0%   0.0%   0.2%
+arms2/gate27/mtp/gate_auto_sampling.json short-en@s   auto     shadows 9 = 0.5 % of the time, first 0.0 %, bursts 0.8 %, outside rounds 0.4 %, DFlash 6 % of tokens, lookup 0.0 %, meas 1.138
+arms2/gate27/mtp/gate_auto_sampling.json short-ru@s   dflash                7  1.66  1.67  2.34  1.98  1.22  0.71  0.71  0.71  0.71   0.1%   0.0%   0.2%
+arms2/gate27/mtp/gate_auto_sampling.json short-ru@s   mtp0+q   mix 1:578/2:4/3:4/4:12  1.68  1.68  1.45     -     -  1.16  1.16  1.16  1.15   0.0%   0.8%   0.3%
+arms2/gate27/mtp/gate_auto_sampling.json short-ru@s   mtp2+q                2  2.00  2.00  1.98  1.75  1.64  1.01  1.01  1.01  1.01   0.0%   0.0%   0.2%
+arms2/gate27/mtp/gate_auto_sampling.json short-ru@s   auto     shadows 4 = 0.3 % of the time, first 0.0 %, bursts 3.1 %, outside rounds 0.4 %, DFlash 1 % of tokens, lookup 0.0 %, meas 1.124
+
+## all cells: oracle / best fixed variant (replayed); auto as measured
+auto_measured  median 0.969  min 0.835  max 1.032  >= 0.97: 24 of 50  > 1.03: 1
+ceiling        median 1.000  min 0.876  max 1.000  >= 0.97: 43 of 50  > 1.03: 0
+arm            median 1.151  min 1.002  max 1.349  >= 0.97: 50 of 50  > 1.03: 49
+arm_exact      median 1.136  min 0.991  max 1.320  >= 0.97: 50 of 50  > 1.03: 48
+depth          median 1.155  min 0.961  max 1.291  >= 0.97: 49 of 50  > 1.03: 46
+depth_exact    median 1.155  min 0.961  max 1.290  >= 0.97: 49 of 50  > 1.03: 46
+full           median 1.238  min 1.061  max 1.418  >= 0.97: 50 of 50  > 1.03: 50
+full_exact     median 1.221  min 1.061  max 1.412  >= 0.97: 50 of 50  > 1.03: 50
+blockA         median 0.987  min 0.827  max 1.242  >= 0.97: 28 of 50  > 1.03: 24
+blockA_exact   median 0.987  min 0.827  max 1.242  >= 0.97: 28 of 50  > 1.03: 24
+blockB         median 1.162  min 0.894  max 1.540  >= 0.97: 43 of 50  > 1.03: 40
+blockB_exact   median 1.162  min 0.894  max 1.540  >= 0.97: 43 of 50  > 1.03: 40
+blockC         median 1.117  min 0.882  max 1.373  >= 0.97: 43 of 50  > 1.03: 37
+blockC_exact   median 1.116  min 0.882  max 1.373  >= 0.97: 43 of 50  > 1.03: 37
+allB           median 1.289  min 1.084  max 1.588  >= 0.97: 50 of 50  > 1.03: 50
+allB_exact     median 1.285  min 1.084  max 1.585  >= 0.97: 50 of 50  > 1.03: 50
+allC           median 1.255  min 1.087  max 1.466  >= 0.97: 50 of 50  > 1.03: 50
+allC_exact     median 1.241  min 1.086  max 1.462  >= 0.97: 50 of 50  > 1.03: 50
+win16          median 1.037  min 0.996  max 1.179  >= 0.97: 50 of 50  > 1.03: 29
+win64          median 1.008  min 0.984  max 1.086  >= 0.97: 50 of 50  > 1.03: 9
+pred           median 0.925  min 0.718  max 1.026  >= 0.97: 3 of 50  > 1.03: 0
+pred_prior     median 0.952  min 0.843  max 1.027  >= 0.97: 10 of 50  > 1.03: 0
+pred_arm       median 0.937  min 0.757  max 0.996  >= 0.97: 3 of 50  > 1.03: 0
+pred_class     median 0.998  min 0.942  max 1.067  >= 0.97: 47 of 50  > 1.03: 1
+pred_commit    median 0.962  min 0.692  max 1.056  >= 0.97: 16 of 50  > 1.03: 1
+
+## per model and cell: medians over the runs (each run's cell / its best fixed variant)
+model cell             runs           best auto_meas   ceiling       arm arm_exact     depth      full full_exac    blockA    blockB    blockC      allC     win16     win64      pred pred_prio  pred_arm pred_clas pred_comm
+9B    code-2k-0@s/1024    3         dflash     0.984     1.000     1.298     1.250     1.144     1.356     1.340     1.182     1.275     1.235     1.380     1.099     1.049     0.879     0.945     0.877     0.999     0.993
+9B    en-2k-0@s/1024      3  mtp0+q/mtp1+q     0.980     0.984     1.125     1.113     1.254     1.266     1.264     0.968     1.069     1.058     1.289     1.067     1.024     0.943     0.961     0.951     0.994     0.976
+9B    ru-2k-0@s/1024      3         mtp1+q     0.969     0.990     1.061     1.060     1.222     1.220     1.219     0.866     0.939     0.924     1.246     1.064     1.016     0.941     0.950     0.952     1.005     0.986
+9B    code-2k-0/1024      3         dflash     0.967     1.000     1.248     1.220     1.143     1.346     1.322     1.159     1.281     1.251     1.395     1.114     1.045     0.904     0.929     0.844     0.999     0.837
+9B    en-2k-0/1024        3  mtp0+q/mtp1+q     0.987     0.983     1.127     1.096     1.190     1.227     1.221     0.975     1.118     1.071     1.242     1.038     1.013     0.946     0.980     0.976     1.012     0.992
+9B    ru-2k-0/1024        3         mtp1+q     0.953     0.934     1.034     1.024     1.160     1.167     1.160     0.867     0.937     0.920     1.176     1.047     1.007     0.924     0.934     0.932     0.982     0.966
+9B    short-en@s/256      2         mtp1+q     0.957     0.967     1.142     1.125     1.081     1.143     1.136     1.020     1.142     1.117     1.212     1.019     1.000     0.924     0.941     0.926     0.995     0.954
+9B    short-ru@s/256      2         mtp1+q     0.948     0.986     1.073     1.062     1.063     1.079     1.076     0.901     0.977     0.959     1.102     1.004     1.001     0.907     0.957     0.909     0.998     0.925
+9B    code-2k-0@s/256     2         dflash     0.936     1.000     1.303     1.291     1.064     1.329     1.321     1.213     1.341     1.302     1.379     1.093     1.016     0.944     0.942     0.922     1.012     0.922
+9B    short-en/256        2         mtp1+q     0.973     0.985     1.079     1.078     1.045     1.089     1.087     0.961     1.080     1.067     1.151     1.004     1.003     0.968     0.953     0.965     0.991     0.960
+9B    short-ru/256        2         mtp1+q     0.962     0.989     1.060     1.060     1.055     1.069     1.069     0.893     0.966     0.960     1.097     0.998     0.998     0.950     0.953     0.953     0.998     0.966
+9B    code-2k-0/256       2         dflash     0.981     1.000     1.272     1.237     1.117     1.325     1.300     1.172     1.300     1.288     1.372     1.044     1.047     0.930     0.885     0.896     1.003     0.945
+27B   code-2k-0/256       2         dflash     0.931     1.000     1.194     1.142     0.976     1.228     1.185     1.122     1.265     1.193     1.253     1.009     0.986     0.786     0.857     0.819     0.997     0.745
+27B   en-2k-0/256         2         mtp0+q     0.946     1.000     1.293     1.255     1.239     1.368     1.353     1.156     1.443     1.298     1.423     1.069     1.013     0.865     0.935     0.946     0.967     0.910
+27B   ru-2k-0/256         2         mtp0+q     1.012     1.000     1.127     1.123     1.184     1.197     1.195     0.940     1.157     1.047     1.221     1.021     1.006     0.941     0.980     0.943     1.013     0.972
+27B   short-en/256        2         mtp0+q     0.990     1.000     1.234     1.218     1.192     1.284     1.280     1.095     1.380     1.236     1.338     1.028     0.998     0.857     0.979     0.871     1.013     0.961
+27B   short-ru/256        2         mtp0+q     0.956     1.000     1.132     1.126     1.148     1.169     1.168     0.925     1.104     1.021     1.201     0.996     0.998     0.897     0.973     0.954     0.996     0.948
+27B   code-2k-0@s/256     2         dflash     0.870     1.000     1.218     1.163     1.030     1.250     1.216     1.140     1.317     1.225     1.277     1.029     1.015     0.834     0.875     0.798     0.990     0.888
+27B   en-2k-0@s/256       2         mtp0+q     0.994     1.000     1.321     1.313     1.258     1.398     1.392     1.213     1.518     1.353     1.451     1.095     1.008     0.920     0.945     0.908     0.967     0.945
+27B   ru-2k-0@s/256       2         mtp0+q     0.970     1.000     1.140     1.136     1.174     1.197     1.195     0.950     1.176     1.072     1.223     1.019     1.001     0.935     0.948     0.924     0.995     0.957
+27B   short-en@s/256      2         mtp0+q     0.980     1.000     1.274     1.261     1.177     1.311     1.304     1.150     1.459     1.339     1.413     1.042     1.008     0.921     0.970     0.972     1.007     0.987
+27B   short-ru@s/256      2         mtp0+q     0.979     1.000     1.161     1.157     1.186     1.216     1.212     0.967     1.155     1.071     1.239     1.007     0.998     0.923     0.976     0.955     1.007     0.966
+
+## formula check, medians over the runs
+model cell             variant   n      tau tok_roun        c   verify S_textbo S_formul S_steady  S_trace     meas first_sh burst_ms  outside shadow_s
+27B   code-2k-0/256    auto      2        -        -        -        -        -        -        -        -    1.784    0.018    0.000    0.033    0.009
+27B   code-2k-0/256    dflash    2    4.882    4.769    2.358    1.972    3.523    2.071    2.043    2.008    1.998    0.017    0.000    0.005        -
+27B   code-2k-0/256    mtp0+q    2    3.767    3.738    2.134        -        -    1.766    1.755    1.745    1.695    0.006    0.000    0.028        -
+27B   code-2k-0/256    mtp2+q    2    2.723    2.710    1.935    1.703    2.209    1.407    1.402    1.395    1.365    0.004    0.000    0.022        -
+27B   code-2k-0@s/256  auto      2        -        -        -        -        -        -        -        -    1.554    0.015    0.000    0.030    0.004
+27B   code-2k-0@s/256  dflash    2    4.454    4.408    2.364    2.018    3.308    1.884    1.886    1.856    1.847    0.016    0.000    0.005        -
+27B   code-2k-0@s/256  mtp0+q    2    3.593    3.566    2.138        -        -    1.680    1.673    1.663    1.619    0.005    0.000    0.027        -
+27B   code-2k-0@s/256  mtp2+q    2    2.656    2.639    1.937    1.714    2.173    1.372    1.366    1.360    1.331    0.004    0.000    0.021        -
+27B   en-2k-0/256      auto      2        -        -        -        -        -        -        -        -    1.214    0.012    0.004    0.024    0.010
+27B   en-2k-0/256      dflash    2    3.112    3.061    2.359    1.975    2.249    1.319    1.310    1.296    1.291    0.011    0.000    0.004        -
+27B   en-2k-0/256      mtp0+q    2    2.605    2.610    1.979        -        -    1.316    1.308    1.302    1.275    0.004    0.005    0.021        -
+27B   en-2k-0/256      mtp2+q    2    2.333    2.330    1.944    1.712    1.895    1.200    1.195    1.190    1.168    0.004    0.000    0.018        -
+27B   en-2k-0@s/256    auto      2        -        -        -        -        -        -        -        -    1.158    0.012    0.014    0.022    0.009
+27B   en-2k-0@s/256    dflash    2    2.711    2.658    2.345    1.998    2.012    1.156    1.150    1.139    1.135    0.010    0.000    0.003        -
+27B   en-2k-0@s/256    mtp0+q    2    2.112    2.112    1.759        -        -    1.202    1.193    1.188    1.165    0.004    0.013    0.019        -
+27B   en-2k-0@s/256    mtp2+q    2    2.209    2.209    1.947    1.724    1.805    1.134    1.130    1.126    1.106    0.004    0.000    0.018        -
+27B   ru-2k-0/256      auto      2        -        -        -        -        -        -        -        -    1.187    0.012    0.000    0.024    0.005
+27B   ru-2k-0/256      dflash    2    1.895    1.851    2.352    1.967    1.369    0.806    0.806    0.800    0.797    0.007    0.000    0.003        -
+27B   ru-2k-0/256      mtp0+q    2    1.935    1.909    1.604        -        -    1.206    1.196    1.192    1.168    0.004    0.000    0.019        -
+27B   ru-2k-0/256      mtp2+q    2    2.179    2.172    1.962    1.731    1.770    1.111    1.111    1.107    1.087    0.004    0.000    0.018        -
+27B   ru-2k-0@s/256    auto      2        -        -        -        -        -        -        -        -    1.135    0.011    0.005    0.022    0.005
+27B   ru-2k-0@s/256    dflash    2    1.901    1.855    2.390    2.042    1.410    0.795    0.796    0.790    0.788    0.007    0.000    0.003        -
+27B   ru-2k-0@s/256    mtp0+q    2    1.865    1.854    1.538        -        -    1.212    1.208    1.203    1.179    0.004    0.000    0.019        -
+27B   ru-2k-0@s/256    mtp2+q    2    2.174    2.159    1.964    1.740    1.776    1.107    1.104    1.100    1.081    0.003    0.000    0.017        -
+27B   short-en/256     auto      2        -        -        -        -        -        -        -        -    1.156    0.000    0.030    0.004    0.010
+27B   short-en/256     dflash    2    2.346    2.352    2.276    1.889    1.692    1.031    1.030    1.030    1.026    0.001    0.000    0.003        -
+27B   short-en/256     mtp0+q    2    1.710    1.708    1.448        -        -    1.181    1.173    1.173    1.170    0.000    0.034    0.003        -
+27B   short-en/256     mtp2+q    2    2.138    2.134    1.965    1.732    1.734    1.088    1.084    1.084    1.082    0.000    0.000    0.002        -
+27B   short-en@s/256   auto      2        -        -        -        -        -        -        -        -    1.134    0.000    0.004    0.004    0.008
+27B   short-en@s/256   dflash    2    2.494    2.463    2.361    2.008    1.843    1.056    1.048    1.048    1.046    0.000    0.000    0.003        -
+27B   short-en@s/256   mtp0+q    2    1.693    1.693    1.460        -        -    1.160    1.159    1.159    1.156    0.000    0.004    0.003        -
+27B   short-en@s/256   mtp2+q    2    1.998    1.996    1.977    1.750    1.628    1.010    1.009    1.009    1.007    0.000    0.000    0.002        -
+27B   short-ru/256     auto      2        -        -        -        -        -        -        -        -    1.128    0.000    0.097    0.004    0.003
+27B   short-ru/256     dflash    2    1.649    1.660    2.342    1.955    1.190    0.704    0.709    0.708    0.707    0.000    0.000    0.002        -
+27B   short-ru/256     mtp0+q    2    1.722    1.728    1.458        -        -    1.181    1.182    1.182    1.179    0.000    0.000    0.003        -
+27B   short-ru/256     mtp2+q    2    1.977    1.984    1.998    1.765    1.604    0.989    0.990    0.990    0.988    0.000    0.000    0.002        -
+27B   short-ru@s/256   auto      2        -        -        -        -        -        -        -        -    1.112    0.000    0.040    0.004    0.003
+27B   short-ru@s/256   dflash    2    1.643    1.656    2.359    2.006    1.215    0.697    0.702    0.701    0.700    0.001    0.000    0.002        -
+27B   short-ru@s/256   mtp0+q    2    1.690    1.686    1.472        -        -    1.148    1.144    1.144    1.141    0.000    0.004    0.003        -
+27B   short-ru@s/256   mtp2+q    2    1.983    1.981    1.993    1.766    1.616    0.995    0.994    0.994    0.991    0.000    0.000    0.002        -
+9B    code-2k-0/1024   auto      3        -        -        -        -        -        -        -        -    1.656    0.008    0.008    0.015    0.003
+9B    code-2k-0/1024   dflash    3    4.008    4.000    2.267    1.454    2.211    1.768    1.765    1.753    1.736    0.007    0.000    0.010        -
+9B    code-2k-0/1024   mtp0+q    3    3.110    3.100    1.939        -        -    1.654    1.649    1.645    1.628    0.003    0.009    0.010        -
+9B    code-2k-0/1024   mtp1+q    3    1.847    1.848    1.286    1.120    1.577    1.435    1.436    1.432    1.421    0.002    0.000    0.008        -
+9B    code-2k-0/1024   mtp3+q    3    2.983    2.988    1.869    1.355    1.970    1.596    1.596    1.592    1.577    0.002    0.000    0.010        -
+9B    code-2k-0/256    auto      2        -        -        -        -        -        -        -        -    1.620    0.035    0.000    0.034    0.000
+9B    code-2k-0/256    dflash    2    3.735    3.706    2.106    1.509    2.342    1.775    1.761    1.713    1.693    0.027    0.000    0.012        -
+9B    code-2k-0/256    mtp0+q    2    2.843    2.834    1.741        -        -    1.636    1.612    1.597    1.552    0.010    0.016    0.028        -
+9B    code-2k-0/256    mtp1+q    2    1.848    1.854    1.233    1.065    1.583    1.501    1.501    1.487    1.452    0.009    0.000    0.024        -
+9B    code-2k-0@s/1024 auto      3        -        -        -        -        -        -        -        -    1.643    0.008    0.000    0.015    0.002
+9B    code-2k-0@s/1024 dflash    3    4.117    4.116    2.319    1.523    2.268    1.775    1.772    1.760    1.742    0.007    0.000    0.010        -
+9B    code-2k-0@s/1024 mtp0+q    3    3.104    3.105    1.910        -        -    1.625    1.624    1.619    1.602    0.003    0.005    0.011        -
+9B    code-2k-0@s/1024 mtp1+q    3    1.847    1.846    1.294    1.124    1.579    1.428    1.427    1.423    1.413    0.002    0.000    0.008        -
+9B    code-2k-0@s/1024 mtp3+q    3    2.939    2.941    1.846    1.335    1.946    1.593    1.591    1.588    1.573    0.002    0.000    0.010        -
+9B    code-2k-0@s/256  auto      2        -        -        -        -        -        -        -        -    1.502    0.031    0.000    0.032    0.000
+9B    code-2k-0@s/256  dflash    2    3.886    3.818    2.228    1.631    2.438    1.744    1.713    1.667    1.651    0.026    0.000    0.010        -
+9B    code-2k-0@s/256  mtp0+q    2    2.499    2.496    1.668        -        -    1.499    1.487    1.474    1.436    0.008    0.007    0.026        -
+9B    code-2k-0@s/256  mtp1+q    2    1.828    1.832    1.267    1.100    1.566    1.443    1.442    1.428    1.395    0.009    0.000    0.023        -
+9B    en-2k-0/1024     auto      3        -        -        -        -        -        -        -        -    1.244    0.007    0.035    0.009    0.005
+9B    en-2k-0/1024     dflash    3    2.119    2.118    2.250    1.447    1.169    0.941    0.942    0.938    0.932    0.004    0.000    0.006        -
+9B    en-2k-0/1024     mtp0+q    3    1.825    1.812    1.434        -        -    1.272    1.254    1.252    1.242    0.002    0.030    0.008        -
+9B    en-2k-0/1024     mtp1+q    3    1.634    1.635    1.279    1.112    1.396    1.277    1.278    1.275    1.266    0.002    0.000    0.007        -
+9B    en-2k-0/1024     mtp3+q    3    2.181    2.184    1.885    1.372    1.442    1.157    1.157    1.155    1.146    0.002    0.000    0.008        -
+9B    en-2k-0@s/1024   auto      3        -        -        -        -        -        -        -        -    1.203    0.006    0.033    0.009    0.004
+9B    en-2k-0@s/1024   dflash    3    2.045    2.047    2.330    1.530    1.133    0.877    0.878    0.875    0.870    0.003    0.000    0.006        -
+9B    en-2k-0@s/1024   mtp0+q    3    1.752    1.754    1.385        -        -    1.240    1.233    1.231    1.221    0.002    0.030    0.008        -
+9B    en-2k-0@s/1024   mtp1+q    3    1.626    1.625    1.291    1.122    1.392    1.260    1.259    1.256    1.248    0.002    0.000    0.007        -
+9B    en-2k-0@s/1024   mtp3+q    3    2.114    2.112    1.822    1.317    1.405    1.161    1.159    1.158    1.149    0.002    0.000    0.008        -
+9B    ru-2k-0/1024     auto      3        -        -        -        -        -        -        -        -    1.244    0.007    0.033    0.009    0.004
+9B    ru-2k-0/1024     dflash    3    1.630    1.633    2.275    1.464    0.899    0.716    0.717    0.715    0.711    0.003    0.000    0.005        -
+9B    ru-2k-0/1024     mtp0+q    3    1.915    1.905    1.508        -        -    1.269    1.254    1.252    1.241    0.002    0.041    0.008        -
+9B    ru-2k-0/1024     mtp1+q    3    1.702    1.702    1.280    1.115    1.453    1.330    1.330    1.327    1.318    0.002    0.000    0.007        -
+9B    ru-2k-0/1024     mtp3+q    3    2.186    2.184    1.878    1.364    1.444    1.164    1.164    1.162    1.153    0.002    0.000    0.008        -
+9B    ru-2k-0@s/1024   auto      3        -        -        -        -        -        -        -        -    1.233    0.007    0.018    0.009    0.004
+9B    ru-2k-0@s/1024   dflash    3    1.617    1.618    2.317    1.515    0.897    0.698    0.698    0.696    0.693    0.003    0.000    0.005        -
+9B    ru-2k-0@s/1024   mtp0+q    3    1.757    1.750    1.382        -        -    1.271    1.260    1.257    1.247    0.002    0.019    0.008        -
+9B    ru-2k-0@s/1024   mtp1+q    3    1.651    1.650    1.290    1.125    1.412    1.279    1.279    1.276    1.268    0.002    0.000    0.007        -
+9B    ru-2k-0@s/1024   mtp3+q    3    2.140    2.140    1.852    1.345    1.421    1.156    1.156    1.154    1.145    0.002    0.000    0.007        -
+9B    short-en/256     auto      2        -        -        -        -        -        -        -        -    1.158    0.002    0.006    0.004    0.002
+9B    short-en/256     dflash    2    1.754    1.776    2.187    1.558    1.078    0.802    0.811    0.811    0.808    0.000    0.000    0.004        -
+9B    short-en/256     mtp0+q    2    1.562    1.566    1.325        -        -    1.179    1.177    1.177    1.173    0.001    0.006    0.003        -
+9B    short-en/256     mtp1+q    2    1.545    1.549    1.280    1.103    1.314    1.208    1.208    1.207    1.204    0.001    0.000    0.002        -
+9B    short-en@s/256   auto      2        -        -        -        -        -        -        -        -    1.116    0.002    0.023    0.004    0.002
+9B    short-en@s/256   dflash    2    1.838    1.831    2.243    1.628    1.140    0.819    0.819    0.819    0.815    0.001    0.000    0.005        -
+9B    short-en@s/256   mtp0+q    2    1.520    1.520    1.325        -        -    1.147    1.140    1.140    1.136    0.000    0.035    0.003        -
+9B    short-en@s/256   mtp1+q    2    1.520    1.521    1.292    1.119    1.296    1.177    1.175    1.174    1.172    0.000    0.000    0.002        -
+9B    short-ru/256     auto      2        -        -        -        -        -        -        -        -    1.153    0.002    0.000    0.004    0.002
+9B    short-ru/256     dflash    2    1.423    1.427    2.202    1.567    0.872    0.646    0.649    0.649    0.646    0.001    0.000    0.004        -
+9B    short-ru/256     mtp0+q    2    1.561    1.558    1.324        -        -    1.180    1.180    1.179    1.176    0.001    0.000    0.003        -
+9B    short-ru/256     mtp1+q    2    1.555    1.552    1.292    1.114    1.320    1.203    1.203    1.203    1.200    0.001    0.000    0.002        -
+9B    short-ru@s/256   auto      2        -        -        -        -        -        -        -        -    1.143    0.002    0.076    0.004    0.003
+9B    short-ru@s/256   dflash    2    1.431    1.435    2.215    1.599    0.887    0.646    0.649    0.649    0.646    0.000    0.000    0.004        -
+9B    short-ru@s/256   mtp0+q    2    1.571    1.571    1.319        -        -    1.191    1.180    1.180    1.176    0.000    0.060    0.003        -
+9B    short-ru@s/256   mtp1+q    2    1.568    1.569    1.287    1.115    1.337    1.218    1.218    1.217    1.214    0.000    0.000    0.003        -
+
+## the head's confidence (accept.json; costs of arms/gate9b/gate9b_arms_1k.json; a wasted draft 5.22 ms): tok/ms / the best fixed depth of the text
+text       mode     best       k1       k2       k3       k4  conf0.2  conf0.3  conf0.4  conf0.5  conf0.6  conf0.7  conf0.8 costrule   oracle
+code-2k-0  greedy     k3    0.877    0.925    1.000    0.932    0.980    0.963    0.959    0.933    0.882    0.845    0.813    1.032    1.217
+en-2k-0    greedy     k1    1.000    0.943    0.865    0.813    0.893    0.888    0.860    0.829    0.807    0.770    0.744    0.998    1.214
+ru-2k-0    greedy     k1    1.000    0.908    0.877    0.877    0.917    0.883    0.868    0.843    0.833    0.802    0.777    0.983    1.210
+en_prose   greedy     k1    1.000    0.873    0.861    0.771    0.876    0.876    0.838    0.800    0.785    0.762    0.744    1.002    1.184
+ru_prose   greedy     k1    1.000    0.905    0.906    0.811    0.894    0.866    0.854    0.860    0.834    0.817    0.800    0.983    1.219
+code-2k-0  sampled    k3    0.871    0.916    1.000    0.950    0.998    0.982    0.945    0.948    0.924    0.881    0.843    1.053    1.249
+en-2k-0    sampled    k2    0.906    1.000    0.885    0.858    0.902    0.870    0.844    0.787    0.767    0.732    0.700    1.000    1.195
+ru-2k-0    sampled    k1    1.000    0.957    0.897    0.875    0.919    0.905    0.903    0.875    0.870    0.854    0.822    1.005    1.243
+en_prose   sampled    k1    1.000    0.884    0.866    0.756    0.875    0.858    0.831    0.813    0.791    0.760    0.741    0.977    1.181
+ru_prose   sampled    k1    1.000    0.861    0.861    0.764    0.870    0.874    0.879    0.865    0.851    0.842    0.821    0.974    1.205
+calibration (mode, draft, conf bin: kept / reached):
+  greedy   draft 1: 0.0:0.13(38) 0.1:0.20(163) 0.2:0.33(171) 0.3:0.47(174) 0.4:0.54(150) 0.5:0.67(120) 0.6:0.78(116) 0.7:0.82(103) 0.8:0.92(122) 0.9:0.98(443)
+  greedy   draft 2: 0.0:0.04(71) 0.1:0.25(154) 0.2:0.31(154) 0.3:0.36(115) 0.4:0.49(73) 0.5:0.66(76) 0.6:0.66(64) 0.7:0.80(71) 0.8:0.88(72) 0.9:0.96(209)
+  greedy   draft 3: 0.0:0.10(50) 0.1:0.21(73) 0.2:0.20(69) 0.3:0.42(69) 0.4:0.36(39) 0.5:0.57(44) 0.6:0.56(36) 0.7:0.74(34) 0.8:0.84(38) 0.9:0.92(126)
+  greedy   draft 4: 0.0:0.07(14) 0.1:0.12(43) 0.2:0.28(32) 0.3:0.21(38) 0.4:0.33(27) 0.5:0.50(18) 0.6:0.54(13) 0.7:0.75(16) 0.8:0.73(22) 0.9:0.92(72)
+  sampled  draft 1: 0.0:0.12(43) 0.1:0.18(161) 0.2:0.30(172) 0.3:0.46(141) 0.4:0.55(144) 0.5:0.58(139) 0.6:0.68(116) 0.7:0.79(121) 0.8:0.86(112) 0.9:0.98(451)
+  sampled  draft 2: 0.0:0.05(76) 0.1:0.11(141) 0.2:0.27(130) 0.3:0.39(113) 0.4:0.53(109) 0.5:0.64(81) 0.6:0.67(61) 0.7:0.71(45) 0.8:0.89(72) 0.9:0.97(194)
+  sampled  draft 3: 0.0:0.09(46) 0.1:0.24(70) 0.2:0.22(59) 0.3:0.46(56) 0.4:0.48(46) 0.5:0.74(43) 0.6:0.53(32) 0.7:0.77(26) 0.8:0.82(34) 0.9:0.97(122)
+  sampled  draft 4: 0.0:0.05(20) 0.1:0.14(35) 0.2:0.21(38) 0.3:0.43(23) 0.4:0.65(20) 0.5:0.59(29) 0.6:0.62(21) 0.7:0.71(17) 0.8:0.85(20) 0.9:0.96(74)
+
+## several rows: a head round at depth g per row vs B plain rows (ESTIMATE from step costs)
+in plain steps of a lone row (the curves scaled to 1 at one row); the lone row's head rounds used for the calibration: g1 1.298, g2 1.636, g3 1.892
+curve models.md, the head's own work shared:
+  class         g B=1     B=2     B=3     B=4    
+  code-2k-0@s   1   1.398   1.484   1.435   1.394
+  code-2k-0@s   2   1.499   1.564   1.472   1.366
+  code-2k-0@s   3   1.554   1.595   1.438   1.321
+  en-2k-0@s     1   1.254   1.331   1.287   1.250
+  en-2k-0@s     2   1.199   1.251   1.177   1.093
+  en-2k-0@s     3   1.118   1.147   1.034   0.950
+  ru-2k-0@s     1   1.278   1.357   1.313   1.275
+  ru-2k-0@s     2   1.220   1.273   1.198   1.112
+  ru-2k-0@s     3   1.132   1.161   1.047   0.963
+  code-2k-0     1   1.423   1.511   1.461   1.419
+  code-2k-0     2   1.545   1.611   1.517   1.408
+  code-2k-0     3   1.577   1.618   1.459   1.341
+  en-2k-0       1   1.278   1.356   1.312   1.274
+  en-2k-0       2   1.233   1.286   1.211   1.124
+  en-2k-0       3   1.153   1.184   1.067   0.981
+  ru-2k-0       1   1.282   1.361   1.316   1.279
+  ru-2k-0       2   1.237   1.291   1.215   1.128
+  ru-2k-0       3   1.156   1.186   1.070   0.983
+curve models.md, the head's own work per row:
+  class         g B=1     B=2     B=3     B=4    
+  code-2k-0@s   1   1.398   1.362   1.233   1.136
+  code-2k-0@s   2   1.499   1.284   1.060   0.903
+  code-2k-0@s   3   1.554   1.252   0.981   0.821
+  en-2k-0@s     1   1.254   1.221   1.106   1.019
+  en-2k-0@s     2   1.199   1.027   0.848   0.722
+  en-2k-0@s     3   1.118   0.901   0.705   0.590
+  ru-2k-0@s     1   1.278   1.245   1.127   1.039
+  ru-2k-0@s     2   1.220   1.045   0.863   0.735
+  ru-2k-0@s     3   1.132   0.912   0.714   0.598
+  code-2k-0     1   1.423   1.386   1.255   1.156
+  code-2k-0     2   1.545   1.323   1.092   0.931
+  code-2k-0     3   1.577   1.271   0.995   0.833
+  en-2k-0       1   1.278   1.245   1.127   1.038
+  en-2k-0       2   1.233   1.056   0.872   0.743
+  en-2k-0       3   1.153   0.930   0.728   0.609
+  ru-2k-0       1   1.282   1.249   1.131   1.042
+  ru-2k-0       2   1.237   1.060   0.875   0.745
+  ru-2k-0       3   1.156   0.932   0.730   0.611
+curve kernels.md, the head's own work shared:
+  class         g B=1     B=2     B=3     B=4    
+  code-2k-0@s   1   1.398   1.641   1.570   1.504
+  code-2k-0@s   2   1.499   1.697   1.564   1.371
+  code-2k-0@s   3   1.554   1.716   1.465   1.278
+  en-2k-0@s     1   1.254   1.472   1.408   1.349
+  en-2k-0@s     2   1.199   1.358   1.251   1.097
+  en-2k-0@s     3   1.118   1.234   1.054   0.919
+  ru-2k-0@s     1   1.278   1.501   1.436   1.375
+  ru-2k-0@s     2   1.220   1.382   1.273   1.116
+  ru-2k-0@s     3   1.132   1.250   1.067   0.931
+  code-2k-0     1   1.423   1.671   1.598   1.531
+  code-2k-0     2   1.545   1.749   1.612   1.413
+  code-2k-0     3   1.577   1.741   1.487   1.296
+  en-2k-0       1   1.278   1.500   1.435   1.374
+  en-2k-0       2   1.233   1.397   1.286   1.128
+  en-2k-0       3   1.153   1.274   1.087   0.948
+  ru-2k-0       1   1.282   1.506   1.440   1.379
+  ru-2k-0       2   1.237   1.401   1.291   1.131
+  ru-2k-0       3   1.156   1.276   1.090   0.950
+curve kernels.md, the head's own work per row:
+  class         g B=1     B=2     B=3     B=4    
+  code-2k-0@s   1   1.398   1.493   1.319   1.180
+  code-2k-0@s   2   1.499   1.329   1.034   0.819
+  code-2k-0@s   3   1.554   1.259   0.904   0.705
+  en-2k-0@s     1   1.254   1.339   1.183   1.059
+  en-2k-0@s     2   1.199   1.063   0.828   0.655
+  en-2k-0@s     3   1.118   0.906   0.651   0.507
+  ru-2k-0@s     1   1.278   1.365   1.206   1.080
+  ru-2k-0@s     2   1.220   1.082   0.842   0.667
+  ru-2k-0@s     3   1.132   0.917   0.659   0.513
+  code-2k-0     1   1.423   1.520   1.343   1.202
+  code-2k-0     2   1.545   1.370   1.066   0.844
+  code-2k-0     3   1.577   1.278   0.918   0.715
+  en-2k-0       1   1.278   1.365   1.205   1.079
+  en-2k-0       2   1.233   1.093   0.851   0.674
+  en-2k-0       3   1.153   0.935   0.671   0.523
+  ru-2k-0       1   1.282   1.370   1.210   1.083
+  ru-2k-0       2   1.237   1.097   0.854   0.676
+  ru-2k-0       3   1.156   0.937   0.673   0.524

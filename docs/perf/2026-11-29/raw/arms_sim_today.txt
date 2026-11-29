@@ -1,0 +1,91 @@
+
+### gate9b_arms_1k.json (shared state; head arm mtp0+q; fixed: dflash, mtp0+q, mtp1+q, mtp3+q)
+costs: X 32 ms, shadow draft 15.0 ms + 0.076 ms per position fed, the head's catch-up after DFlash 3.9 ms
+cell          ceiling  measured   today   (auto / best fixed; per request with --requests)
+code-2k-0@s     1.000     0.996   0.946
+en-2k-0@s       0.991     0.986   0.949
+ru-2k-0@s       0.987     0.967   0.961
+code-2k-0       1.000     0.999   0.911
+en-2k-0         0.995     0.969   0.946
+ru-2k-0         0.969     0.953   0.948
+
+### gate9b_arms_1k_own.json (own state; head arm mtp0+q; fixed: dflash, mtp0+q, mtp1+q, mtp3+q)
+costs: X 39 ms, shadow draft 25.6 ms + 0.070 ms per position fed, the head's catch-up after DFlash 3.4 ms
+cell          ceiling  measured   today   (auto / best fixed; per request with --requests)
+code-2k-0@s     1.000     0.984   0.988
+en-2k-0@s       0.945     0.965   0.904
+ru-2k-0@s       0.980     0.969   0.955
+code-2k-0       1.000     0.893   0.942
+en-2k-0         1.000     0.987   0.972
+ru-2k-0         0.926     0.901   0.903
+
+### gate9b_arms_1k_own.json (own state; head arm mtp0+q; fixed: dflash, mtp0+q, mtp1+q, mtp3+q)
+costs: X 38 ms, shadow draft 25.2 ms + 0.086 ms per position fed, the head's catch-up after DFlash 4.1 ms
+cell          ceiling  measured   today   (auto / best fixed; per request with --requests)
+code-2k-0@s     1.000     0.924   0.961
+en-2k-0@s       0.962     0.980   0.919
+ru-2k-0@s       0.969     0.981   0.936
+code-2k-0       1.000     0.967   0.955
+en-2k-0         0.890     1.006   0.852
+ru-2k-0         0.898     0.971   0.874
+
+### short9b_arms.json (shared state; head arm mtp0+q; fixed: dflash, mtp0+q, mtp1+q)
+costs: X 17 ms, shadow draft 19.3 ms + 0.045 ms per position fed, the head's catch-up after DFlash 5.5 ms
+cell          ceiling  measured   today   (auto / best fixed; per request with --requests)
+short-en@s      0.949     0.942   0.891
+short-ru@s      0.963     0.935   0.911
+code-2k-0@s     1.000     0.964   0.976
+short-en        0.968     0.964   0.945
+short-ru        0.972     0.958   0.932
+code-2k-0       1.000     0.981   0.974
+
+### short9b_arms.json (shared state; head arm mtp0+q; fixed: dflash, mtp0+q, mtp1+q)
+costs: X 13 ms, shadow draft 17.0 ms + 0.000 ms per position fed, the head's catch-up after DFlash 3.5 ms
+cell          ceiling  measured   today   (auto / best fixed; per request with --requests)
+short-en@s      0.952     0.972   0.929
+short-ru@s      0.974     0.961   0.934
+code-2k-0@s     1.000     0.908   0.978
+short-en        0.967     0.981   0.943
+short-ru        0.974     0.966   0.938
+code-2k-0       1.000     0.980   0.916
+
+### gate_auto_greedy.json (shared state; head arm mtp0+q; fixed: dflash, mtp0+q, mtp2+q)
+costs: X 25 ms, shadow draft 25.3 ms + 0.070 ms per position fed, the head's catch-up after DFlash 3.9 ms
+cell          ceiling  measured   today   (auto / best fixed; per request with --requests)
+code-2k-0       1.000     0.928   0.991
+en-2k-0         1.000     0.965   0.924
+ru-2k-0         1.000     1.032   0.973
+short-en        1.000     0.992   0.874
+short-ru        1.000     0.960   0.976
+
+### gate_auto_sampling.json (shared state; head arm mtp0+q; fixed: dflash, mtp0+q, mtp2+q)
+costs: X 27 ms, shadow draft 20.9 ms + 0.139 ms per position fed, the head's catch-up after DFlash 1.8 ms
+cell          ceiling  measured   today   (auto / best fixed; per request with --requests)
+code-2k-0@s     1.000     0.905   0.936
+en-2k-0@s       1.000     1.000   0.973
+ru-2k-0@s       1.000     0.961   0.968
+short-en@s      1.000     0.980   0.952
+short-ru@s      1.000     0.978   0.975
+
+### gate_auto_greedy.json (shared state; head arm mtp0+q; fixed: dflash, mtp0+q, mtp2+q)
+costs: X 28 ms, shadow draft 21.2 ms + 0.115 ms per position fed, the head's catch-up after DFlash 1.4 ms
+cell          ceiling  measured   today   (auto / best fixed; per request with --requests)
+code-2k-0       1.000     0.935   0.986
+en-2k-0         1.000     0.928   0.965
+ru-2k-0         1.000     0.993   0.972
+short-en        1.000     0.987   0.878
+short-ru        1.000     0.952   0.977
+
+### gate_auto_sampling.json (shared state; head arm mtp0+q; fixed: dflash, mtp0+q, mtp2+q)
+costs: X 29 ms, shadow draft 22.7 ms + 0.121 ms per position fed, the head's catch-up after DFlash 2.8 ms
+cell          ceiling  measured   today   (auto / best fixed; per request with --requests)
+code-2k-0@s     1.000     0.835   0.909
+en-2k-0@s       1.000     0.987   0.977
+ru-2k-0@s       1.000     0.979   0.957
+short-en@s      1.000     0.980   0.927
+short-ru@s      1.000     0.980   0.965
+
+cells >= 0.97: ceiling 38 of 50, measured 24 of 50, today 14 of 50
+median cell:   ceiling 1.000, measured 0.969, today 0.947
+worst cell:    ceiling 0.890, measured 0.835, today 0.852
+requests:      today 150: geomean 0.935, < 0.90 26

@@ -1,0 +1,289 @@
+cls,curve,g,B,head,tau,o,speedup
+code-2k-0@s,models.md,1,1,shared,1.815,0.1285,1.3978
+code-2k-0@s,models.md,1,1,per row,1.815,0.1285,1.3978
+code-2k-0@s,models.md,1,2,shared,1.815,0.1285,1.4839
+code-2k-0@s,models.md,1,2,per row,1.815,0.1285,1.3617
+code-2k-0@s,models.md,1,3,shared,1.815,0.1285,1.4351
+code-2k-0@s,models.md,1,3,per row,1.815,0.1285,1.2325
+code-2k-0@s,models.md,1,4,shared,1.815,0.1285,1.3938
+code-2k-0@s,models.md,1,4,per row,1.815,0.1285,1.1358
+code-2k-0@s,models.md,2,1,shared,2.4523,0.1999,1.4988
+code-2k-0@s,models.md,2,1,per row,2.4523,0.1999,1.4988
+code-2k-0@s,models.md,2,2,shared,2.4523,0.1999,1.5636
+code-2k-0@s,models.md,2,2,per row,2.4523,0.1999,1.2838
+code-2k-0@s,models.md,2,3,shared,2.4523,0.1999,1.4716
+code-2k-0@s,models.md,2,3,per row,2.4523,0.1999,1.0601
+code-2k-0@s,models.md,2,4,shared,2.4523,0.1999,1.3663
+code-2k-0@s,models.md,2,4,per row,2.4523,0.1999,0.903
+code-2k-0@s,models.md,3,1,shared,2.9393,0.1963,1.5539
+code-2k-0@s,models.md,3,1,per row,2.9393,0.1963,1.5539
+code-2k-0@s,models.md,3,2,shared,2.9393,0.1963,1.5945
+code-2k-0@s,models.md,3,2,per row,2.9393,0.1963,1.2525
+code-2k-0@s,models.md,3,3,shared,2.9393,0.1963,1.438
+code-2k-0@s,models.md,3,3,per row,2.9393,0.1963,0.9808
+code-2k-0@s,models.md,3,4,shared,2.9393,0.1963,1.3214
+code-2k-0@s,models.md,3,4,per row,2.9393,0.1963,0.8208
+code-2k-0@s,kernels.md,1,1,shared,1.815,0.1285,1.3978
+code-2k-0@s,kernels.md,1,1,per row,1.815,0.1285,1.3978
+code-2k-0@s,kernels.md,1,2,shared,1.815,0.1285,1.6412
+code-2k-0@s,kernels.md,1,2,per row,1.815,0.1285,1.493
+code-2k-0@s,kernels.md,1,3,shared,1.815,0.1285,1.5696
+code-2k-0@s,kernels.md,1,3,per row,1.815,0.1285,1.3187
+code-2k-0@s,kernels.md,1,4,shared,1.815,0.1285,1.5037
+code-2k-0@s,kernels.md,1,4,per row,1.815,0.1285,1.1803
+code-2k-0@s,kernels.md,2,1,shared,2.4523,0.2342,1.4988
+code-2k-0@s,kernels.md,2,1,per row,2.4523,0.2342,1.4988
+code-2k-0@s,kernels.md,2,2,shared,2.4523,0.2342,1.6975
+code-2k-0@s,kernels.md,2,2,per row,2.4523,0.2342,1.3291
+code-2k-0@s,kernels.md,2,3,shared,2.4523,0.2342,1.5637
+code-2k-0@s,kernels.md,2,3,per row,2.4523,0.2342,1.0345
+code-2k-0@s,kernels.md,2,4,shared,2.4523,0.2342,1.3707
+code-2k-0@s,kernels.md,2,4,per row,2.4523,0.2342,0.8188
+code-2k-0@s,kernels.md,3,1,shared,2.9393,0.242,1.5539
+code-2k-0@s,kernels.md,3,1,per row,2.9393,0.242,1.5539
+code-2k-0@s,kernels.md,3,2,shared,2.9393,0.242,1.7157
+code-2k-0@s,kernels.md,3,2,per row,2.9393,0.242,1.2595
+code-2k-0@s,kernels.md,3,3,shared,2.9393,0.242,1.4651
+code-2k-0@s,kernels.md,3,3,per row,2.9393,0.242,0.9044
+code-2k-0@s,kernels.md,3,4,shared,2.9393,0.242,1.2777
+code-2k-0@s,kernels.md,3,4,per row,2.9393,0.242,0.7049
+en-2k-0@s,models.md,1,1,shared,1.628,0.1285,1.2538
+en-2k-0@s,models.md,1,1,per row,1.628,0.1285,1.2538
+en-2k-0@s,models.md,1,2,shared,1.628,0.1285,1.331
+en-2k-0@s,models.md,1,2,per row,1.628,0.1285,1.2214
+en-2k-0@s,models.md,1,3,shared,1.628,0.1285,1.2872
+en-2k-0@s,models.md,1,3,per row,1.628,0.1285,1.1055
+en-2k-0@s,models.md,1,4,shared,1.628,0.1285,1.2502
+en-2k-0@s,models.md,1,4,per row,1.628,0.1285,1.0188
+en-2k-0@s,models.md,2,1,shared,1.9621,0.1999,1.1992
+en-2k-0@s,models.md,2,1,per row,1.9621,0.1999,1.1992
+en-2k-0@s,models.md,2,2,shared,1.9621,0.1999,1.251
+en-2k-0@s,models.md,2,2,per row,1.9621,0.1999,1.0272
+en-2k-0@s,models.md,2,3,shared,1.9621,0.1999,1.1774
+en-2k-0@s,models.md,2,3,per row,1.9621,0.1999,0.8482
+en-2k-0@s,models.md,2,4,shared,1.9621,0.1999,1.0932
+en-2k-0@s,models.md,2,4,per row,1.9621,0.1999,0.7225
+en-2k-0@s,models.md,3,1,shared,2.1141,0.1963,1.1177
+en-2k-0@s,models.md,3,1,per row,2.1141,0.1963,1.1177
+en-2k-0@s,models.md,3,2,shared,2.1141,0.1963,1.1469
+en-2k-0@s,models.md,3,2,per row,2.1141,0.1963,0.9009
+en-2k-0@s,models.md,3,3,shared,2.1141,0.1963,1.0343
+en-2k-0@s,models.md,3,3,per row,2.1141,0.1963,0.7054
+en-2k-0@s,models.md,3,4,shared,2.1141,0.1963,0.9505
+en-2k-0@s,models.md,3,4,per row,2.1141,0.1963,0.5904
+en-2k-0@s,kernels.md,1,1,shared,1.628,0.1285,1.2538
+en-2k-0@s,kernels.md,1,1,per row,1.628,0.1285,1.2538
+en-2k-0@s,kernels.md,1,2,shared,1.628,0.1285,1.4721
+en-2k-0@s,kernels.md,1,2,per row,1.628,0.1285,1.3392
+en-2k-0@s,kernels.md,1,3,shared,1.628,0.1285,1.4079
+en-2k-0@s,kernels.md,1,3,per row,1.628,0.1285,1.1828
+en-2k-0@s,kernels.md,1,4,shared,1.628,0.1285,1.3488
+en-2k-0@s,kernels.md,1,4,per row,1.628,0.1285,1.0587
+en-2k-0@s,kernels.md,2,1,shared,1.9621,0.2342,1.1992
+en-2k-0@s,kernels.md,2,1,per row,1.9621,0.2342,1.1992
+en-2k-0@s,kernels.md,2,2,shared,1.9621,0.2342,1.3582
+en-2k-0@s,kernels.md,2,2,per row,1.9621,0.2342,1.0634
+en-2k-0@s,kernels.md,2,3,shared,1.9621,0.2342,1.2511
+en-2k-0@s,kernels.md,2,3,per row,1.9621,0.2342,0.8277
+en-2k-0@s,kernels.md,2,4,shared,1.9621,0.2342,1.0967
+en-2k-0@s,kernels.md,2,4,per row,1.9621,0.2342,0.6551
+en-2k-0@s,kernels.md,3,1,shared,2.1141,0.242,1.1177
+en-2k-0@s,kernels.md,3,1,per row,2.1141,0.242,1.1177
+en-2k-0@s,kernels.md,3,2,shared,2.1141,0.242,1.2341
+en-2k-0@s,kernels.md,3,2,per row,2.1141,0.242,0.9059
+en-2k-0@s,kernels.md,3,3,shared,2.1141,0.242,1.0538
+en-2k-0@s,kernels.md,3,3,per row,2.1141,0.242,0.6505
+en-2k-0@s,kernels.md,3,4,shared,2.1141,0.242,0.919
+en-2k-0@s,kernels.md,3,4,per row,2.1141,0.242,0.507
+ru-2k-0@s,models.md,1,1,shared,1.66,0.1285,1.2784
+ru-2k-0@s,models.md,1,1,per row,1.66,0.1285,1.2784
+ru-2k-0@s,models.md,1,2,shared,1.66,0.1285,1.3572
+ru-2k-0@s,models.md,1,2,per row,1.66,0.1285,1.2454
+ru-2k-0@s,models.md,1,3,shared,1.66,0.1285,1.3125
+ru-2k-0@s,models.md,1,3,per row,1.66,0.1285,1.1273
+ru-2k-0@s,models.md,1,4,shared,1.66,0.1285,1.2748
+ru-2k-0@s,models.md,1,4,per row,1.66,0.1285,1.0388
+ru-2k-0@s,models.md,2,1,shared,1.9966,0.1999,1.2203
+ru-2k-0@s,models.md,2,1,per row,1.9966,0.1999,1.2203
+ru-2k-0@s,models.md,2,2,shared,1.9966,0.1999,1.273
+ru-2k-0@s,models.md,2,2,per row,1.9966,0.1999,1.0452
+ru-2k-0@s,models.md,2,3,shared,1.9966,0.1999,1.1982
+ru-2k-0@s,models.md,2,3,per row,1.9966,0.1999,0.8631
+ru-2k-0@s,models.md,2,4,shared,1.9966,0.1999,1.1124
+ru-2k-0@s,models.md,2,4,per row,1.9966,0.1999,0.7352
+ru-2k-0@s,models.md,3,1,shared,2.141,0.1963,1.1319
+ru-2k-0@s,models.md,3,1,per row,2.141,0.1963,1.1319
+ru-2k-0@s,models.md,3,2,shared,2.141,0.1963,1.1615
+ru-2k-0@s,models.md,3,2,per row,2.141,0.1963,0.9123
+ru-2k-0@s,models.md,3,3,shared,2.141,0.1963,1.0474
+ru-2k-0@s,models.md,3,3,per row,2.141,0.1963,0.7144
+ru-2k-0@s,models.md,3,4,shared,2.141,0.1963,0.9626
+ru-2k-0@s,models.md,3,4,per row,2.141,0.1963,0.5979
+ru-2k-0@s,kernels.md,1,1,shared,1.66,0.1285,1.2784
+ru-2k-0@s,kernels.md,1,1,per row,1.66,0.1285,1.2784
+ru-2k-0@s,kernels.md,1,2,shared,1.66,0.1285,1.5011
+ru-2k-0@s,kernels.md,1,2,per row,1.66,0.1285,1.3655
+ru-2k-0@s,kernels.md,1,3,shared,1.66,0.1285,1.4356
+ru-2k-0@s,kernels.md,1,3,per row,1.66,0.1285,1.2061
+ru-2k-0@s,kernels.md,1,4,shared,1.66,0.1285,1.3753
+ru-2k-0@s,kernels.md,1,4,per row,1.66,0.1285,1.0795
+ru-2k-0@s,kernels.md,2,1,shared,1.9966,0.2342,1.2203
+ru-2k-0@s,kernels.md,2,1,per row,1.9966,0.2342,1.2203
+ru-2k-0@s,kernels.md,2,2,shared,1.9966,0.2342,1.382
+ru-2k-0@s,kernels.md,2,2,per row,1.9966,0.2342,1.0821
+ru-2k-0@s,kernels.md,2,3,shared,1.9966,0.2342,1.2731
+ru-2k-0@s,kernels.md,2,3,per row,1.9966,0.2342,0.8422
+ru-2k-0@s,kernels.md,2,4,shared,1.9966,0.2342,1.116
+ru-2k-0@s,kernels.md,2,4,per row,1.9966,0.2342,0.6666
+ru-2k-0@s,kernels.md,3,1,shared,2.141,0.242,1.1319
+ru-2k-0@s,kernels.md,3,1,per row,2.141,0.242,1.1319
+ru-2k-0@s,kernels.md,3,2,shared,2.141,0.242,1.2498
+ru-2k-0@s,kernels.md,3,2,per row,2.141,0.242,0.9174
+ru-2k-0@s,kernels.md,3,3,shared,2.141,0.242,1.0672
+ru-2k-0@s,kernels.md,3,3,per row,2.141,0.242,0.6588
+ru-2k-0@s,kernels.md,3,4,shared,2.141,0.242,0.9307
+ru-2k-0@s,kernels.md,3,4,per row,2.141,0.242,0.5135
+code-2k-0,models.md,1,1,shared,1.848,0.1285,1.4232
+code-2k-0,models.md,1,1,per row,1.848,0.1285,1.4232
+code-2k-0,models.md,1,2,shared,1.848,0.1285,1.5109
+code-2k-0,models.md,1,2,per row,1.848,0.1285,1.3865
+code-2k-0,models.md,1,3,shared,1.848,0.1285,1.4612
+code-2k-0,models.md,1,3,per row,1.848,0.1285,1.2549
+code-2k-0,models.md,1,4,shared,1.848,0.1285,1.4192
+code-2k-0,models.md,1,4,per row,1.848,0.1285,1.1564
+code-2k-0,models.md,2,1,shared,2.5272,0.1999,1.5446
+code-2k-0,models.md,2,1,per row,2.5272,0.1999,1.5446
+code-2k-0,models.md,2,2,shared,2.5272,0.1999,1.6114
+code-2k-0,models.md,2,2,per row,2.5272,0.1999,1.3231
+code-2k-0,models.md,2,3,shared,2.5272,0.1999,1.5166
+code-2k-0,models.md,2,3,per row,2.5272,0.1999,1.0925
+code-2k-0,models.md,2,4,shared,2.5272,0.1999,1.4081
+code-2k-0,models.md,2,4,per row,2.5272,0.1999,0.9306
+code-2k-0,models.md,3,1,shared,2.9823,0.1963,1.5767
+code-2k-0,models.md,3,1,per row,2.9823,0.1963,1.5767
+code-2k-0,models.md,3,2,shared,2.9823,0.1963,1.6179
+code-2k-0,models.md,3,2,per row,2.9823,0.1963,1.2708
+code-2k-0,models.md,3,3,shared,2.9823,0.1963,1.4591
+code-2k-0,models.md,3,3,per row,2.9823,0.1963,0.9951
+code-2k-0,models.md,3,4,shared,2.9823,0.1963,1.3408
+code-2k-0,models.md,3,4,per row,2.9823,0.1963,0.8329
+code-2k-0,kernels.md,1,1,shared,1.848,0.1285,1.4232
+code-2k-0,kernels.md,1,1,per row,1.848,0.1285,1.4232
+code-2k-0,kernels.md,1,2,shared,1.848,0.1285,1.6711
+code-2k-0,kernels.md,1,2,per row,1.848,0.1285,1.5201
+code-2k-0,kernels.md,1,3,shared,1.848,0.1285,1.5981
+code-2k-0,kernels.md,1,3,per row,1.848,0.1285,1.3427
+code-2k-0,kernels.md,1,4,shared,1.848,0.1285,1.5311
+code-2k-0,kernels.md,1,4,per row,1.848,0.1285,1.2018
+code-2k-0,kernels.md,2,1,shared,2.5272,0.2342,1.5446
+code-2k-0,kernels.md,2,1,per row,2.5272,0.2342,1.5446
+code-2k-0,kernels.md,2,2,shared,2.5272,0.2342,1.7494
+code-2k-0,kernels.md,2,2,per row,2.5272,0.2342,1.3697
+code-2k-0,kernels.md,2,3,shared,2.5272,0.2342,1.6115
+code-2k-0,kernels.md,2,3,per row,2.5272,0.2342,1.0661
+code-2k-0,kernels.md,2,4,shared,2.5272,0.2342,1.4126
+code-2k-0,kernels.md,2,4,per row,2.5272,0.2342,0.8438
+code-2k-0,kernels.md,3,1,shared,2.9823,0.242,1.5767
+code-2k-0,kernels.md,3,1,per row,2.9823,0.242,1.5767
+code-2k-0,kernels.md,3,2,shared,2.9823,0.242,1.7409
+code-2k-0,kernels.md,3,2,per row,2.9823,0.242,1.2779
+code-2k-0,kernels.md,3,3,shared,2.9823,0.242,1.4865
+code-2k-0,kernels.md,3,3,per row,2.9823,0.242,0.9177
+code-2k-0,kernels.md,3,4,shared,2.9823,0.242,1.2964
+code-2k-0,kernels.md,3,4,per row,2.9823,0.242,0.7152
+en-2k-0,models.md,1,1,shared,1.659,0.1285,1.2777
+en-2k-0,models.md,1,1,per row,1.659,0.1285,1.2777
+en-2k-0,models.md,1,2,shared,1.659,0.1285,1.3564
+en-2k-0,models.md,1,2,per row,1.659,0.1285,1.2447
+en-2k-0,models.md,1,3,shared,1.659,0.1285,1.3117
+en-2k-0,models.md,1,3,per row,1.659,0.1285,1.1266
+en-2k-0,models.md,1,4,shared,1.659,0.1285,1.274
+en-2k-0,models.md,1,4,per row,1.659,0.1285,1.0381
+en-2k-0,models.md,2,1,shared,2.0175,0.1999,1.2331
+en-2k-0,models.md,2,1,per row,2.0175,0.1999,1.2331
+en-2k-0,models.md,2,2,shared,2.0175,0.1999,1.2864
+en-2k-0,models.md,2,2,per row,2.0175,0.1999,1.0562
+en-2k-0,models.md,2,3,shared,2.0175,0.1999,1.2107
+en-2k-0,models.md,2,3,per row,2.0175,0.1999,0.8721
+en-2k-0,models.md,2,4,shared,2.0175,0.1999,1.1241
+en-2k-0,models.md,2,4,per row,2.0175,0.1999,0.7429
+en-2k-0,models.md,3,1,shared,2.1817,0.1963,1.1534
+en-2k-0,models.md,3,1,per row,2.1817,0.1963,1.1534
+en-2k-0,models.md,3,2,shared,2.1817,0.1963,1.1836
+en-2k-0,models.md,3,2,per row,2.1817,0.1963,0.9297
+en-2k-0,models.md,3,3,shared,2.1817,0.1963,1.0674
+en-2k-0,models.md,3,3,per row,2.1817,0.1963,0.728
+en-2k-0,models.md,3,4,shared,2.1817,0.1963,0.9808
+en-2k-0,models.md,3,4,per row,2.1817,0.1963,0.6093
+en-2k-0,kernels.md,1,1,shared,1.659,0.1285,1.2777
+en-2k-0,kernels.md,1,1,per row,1.659,0.1285,1.2777
+en-2k-0,kernels.md,1,2,shared,1.659,0.1285,1.5002
+en-2k-0,kernels.md,1,2,per row,1.659,0.1285,1.3647
+en-2k-0,kernels.md,1,3,shared,1.659,0.1285,1.4347
+en-2k-0,kernels.md,1,3,per row,1.659,0.1285,1.2053
+en-2k-0,kernels.md,1,4,shared,1.659,0.1285,1.3745
+en-2k-0,kernels.md,1,4,per row,1.659,0.1285,1.0789
+en-2k-0,kernels.md,2,1,shared,2.0175,0.2342,1.2331
+en-2k-0,kernels.md,2,1,per row,2.0175,0.2342,1.2331
+en-2k-0,kernels.md,2,2,shared,2.0175,0.2342,1.3965
+en-2k-0,kernels.md,2,2,per row,2.0175,0.2342,1.0935
+en-2k-0,kernels.md,2,3,shared,2.0175,0.2342,1.2865
+en-2k-0,kernels.md,2,3,per row,2.0175,0.2342,0.851
+en-2k-0,kernels.md,2,4,shared,2.0175,0.2342,1.1277
+en-2k-0,kernels.md,2,4,per row,2.0175,0.2342,0.6736
+en-2k-0,kernels.md,3,1,shared,2.1817,0.242,1.1534
+en-2k-0,kernels.md,3,1,per row,2.1817,0.242,1.1534
+en-2k-0,kernels.md,3,2,shared,2.1817,0.242,1.2735
+en-2k-0,kernels.md,3,2,per row,2.1817,0.242,0.9348
+en-2k-0,kernels.md,3,3,shared,2.1817,0.242,1.0875
+en-2k-0,kernels.md,3,3,per row,2.1817,0.242,0.6713
+en-2k-0,kernels.md,3,4,shared,2.1817,0.242,0.9484
+en-2k-0,kernels.md,3,4,per row,2.1817,0.242,0.5232
+ru-2k-0,models.md,1,1,shared,1.665,0.1285,1.2823
+ru-2k-0,models.md,1,1,per row,1.665,0.1285,1.2823
+ru-2k-0,models.md,1,2,shared,1.665,0.1285,1.3613
+ru-2k-0,models.md,1,2,per row,1.665,0.1285,1.2492
+ru-2k-0,models.md,1,3,shared,1.665,0.1285,1.3165
+ru-2k-0,models.md,1,3,per row,1.665,0.1285,1.1307
+ru-2k-0,models.md,1,4,shared,1.665,0.1285,1.2786
+ru-2k-0,models.md,1,4,per row,1.665,0.1285,1.0419
+ru-2k-0,models.md,2,1,shared,2.0241,0.1999,1.2371
+ru-2k-0,models.md,2,1,per row,2.0241,0.1999,1.2371
+ru-2k-0,models.md,2,2,shared,2.0241,0.1999,1.2906
+ru-2k-0,models.md,2,2,per row,2.0241,0.1999,1.0596
+ru-2k-0,models.md,2,3,shared,2.0241,0.1999,1.2147
+ru-2k-0,models.md,2,3,per row,2.0241,0.1999,0.875
+ru-2k-0,models.md,2,4,shared,2.0241,0.1999,1.1277
+ru-2k-0,models.md,2,4,per row,2.0241,0.1999,0.7453
+ru-2k-0,models.md,3,1,shared,2.1864,0.1963,1.1559
+ru-2k-0,models.md,3,1,per row,2.1864,0.1963,1.1559
+ru-2k-0,models.md,3,2,shared,2.1864,0.1963,1.1861
+ru-2k-0,models.md,3,2,per row,2.1864,0.1963,0.9317
+ru-2k-0,models.md,3,3,shared,2.1864,0.1963,1.0697
+ru-2k-0,models.md,3,3,per row,2.1864,0.1963,0.7296
+ru-2k-0,models.md,3,4,shared,2.1864,0.1963,0.983
+ru-2k-0,models.md,3,4,per row,2.1864,0.1963,0.6106
+ru-2k-0,kernels.md,1,1,shared,1.665,0.1285,1.2823
+ru-2k-0,kernels.md,1,1,per row,1.665,0.1285,1.2823
+ru-2k-0,kernels.md,1,2,shared,1.665,0.1285,1.5056
+ru-2k-0,kernels.md,1,2,per row,1.665,0.1285,1.3696
+ru-2k-0,kernels.md,1,3,shared,1.665,0.1285,1.4399
+ru-2k-0,kernels.md,1,3,per row,1.665,0.1285,1.2097
+ru-2k-0,kernels.md,1,4,shared,1.665,0.1285,1.3794
+ru-2k-0,kernels.md,1,4,per row,1.665,0.1285,1.0828
+ru-2k-0,kernels.md,2,1,shared,2.0241,0.2342,1.2371
+ru-2k-0,kernels.md,2,1,per row,2.0241,0.2342,1.2371
+ru-2k-0,kernels.md,2,2,shared,2.0241,0.2342,1.4011
+ru-2k-0,kernels.md,2,2,per row,2.0241,0.2342,1.097
+ru-2k-0,kernels.md,2,3,shared,2.0241,0.2342,1.2907
+ru-2k-0,kernels.md,2,3,per row,2.0241,0.2342,0.8538
+ru-2k-0,kernels.md,2,4,shared,2.0241,0.2342,1.1314
+ru-2k-0,kernels.md,2,4,per row,2.0241,0.2342,0.6758
+ru-2k-0,kernels.md,3,1,shared,2.1864,0.242,1.1559
+ru-2k-0,kernels.md,3,1,per row,2.1864,0.242,1.1559
+ru-2k-0,kernels.md,3,2,shared,2.1864,0.242,1.2763
+ru-2k-0,kernels.md,3,2,per row,2.1864,0.242,0.9369
+ru-2k-0,kernels.md,3,3,shared,2.1864,0.242,1.0898
+ru-2k-0,kernels.md,3,3,per row,2.1864,0.242,0.6728
+ru-2k-0,kernels.md,3,4,shared,2.1864,0.242,0.9504
+ru-2k-0,kernels.md,3,4,per row,2.1864,0.242,0.5244
