@@ -23,6 +23,10 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
   auto-arms d2101ed, not on this branch yet): the same rule read 4 of 6 cells with the shared state
   and 3 of 6 per variant, greedy code 0.985 against 0.895 (separate runs)
   ([perf/2026-11-19/auto_arms.md](perf/2026-11-19/auto_arms.md#the-gate)).
+- In `ab_mtp.py`'s greedy cells the 2–4 requests of a cell are one text, token for token: medians over
+  them measure timing noise, not text variety, and a class state carried across requests learns from a
+  repeat of the same text. Sampled cells have one text per request, the same texts in every run
+  ([perf/2026-11-29/spec_ceiling.md](perf/2026-11-29/spec_ceiling.md#found-inconsistent-with-the-traces)).
 - Reports and raw data go to `docs/perf/<date>/`; conclusions to the topic file.
 
 ## Measuring performance on this machine (lessons from 2026-10-11/12)

@@ -41,8 +41,9 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
 - **`qwen38-27b-mlx-oq4e`** — the same 27B, Jundot's oQ4e (oQ/oMLX mixed precision, MTP weights
   dropped at load): affine g64, base 4 bits with per-module overrides in `config.json` (lm_head 6,
   embed 5, attention 5 (last layer's k/v 6), GDN out 5, z / b / a 5 in layers 0–18, b / a 8 or 6 in
-  three late layers, MLP down 5 in layers 0–17, the rest 4). LM ~14.85 GiB vs ~14.09 for the uniform
-  4-bit (from the headers, MTP excluded); teacher-forced KL vs the 5-bit (`kl_models.py`, 3 × 3072
+  three late layers, MLP down 5 in layers 0–17, the rest 4). LM ~15.16 GiB vs ~14.09 for the uniform
+  4-bit (from the headers, MTP and vision excluded; the 14.85 written here before took the MTP head's
+  0.30 GiB off twice: [perf/2026-11-29/roofs.md](perf/2026-11-29/roofs.md)); teacher-forced KL vs the 5-bit (`kl_models.py`, 3 × 3072
   tokens) 0.0236 / top-1 93.6 % vs 0.0534 / 90.1 % for the uniform 4-bit. Fast paths for it:
   `QWEN_MRQMM4/5/6=1` + the width-grouped GDN fusion (see "oQ4e" below).
 
@@ -66,7 +67,8 @@ Download over a slow, throttled link — hard-won recipe:
   @ 128K; the balanced match for 3-bit weights, and the 35B is the tightest fit);
   **9B (8-bit, ~10 GB) → fp16** (`QWEN_KV_BITS=0`, 32 KiB/token, ~4 GiB @ 128K:
   faster than q8 here, see README; q8 would be 17 KiB/token, ~2.1 GiB); **27B
-  (5-bit, ~18 GB) → q8** (34 KiB/token, ~4.25 GiB @128K, ~24 GB total). Only
+  (5-bit, ~18 GB) → q8** (34 KiB/token past the fp16 start of the cache, which is 64 KiB/token;
+  ~4.25 GiB @128K, ~24 GB total). Only
   full-attention layers (every 4th) hold KV (`_kv_token_bytes`: bits/8 + an fp16
   scale and bias per 64 elements). Env sets sampler defaults;
   requests may override temperature/top_p/top_k/min_p/presence_penalty (proto

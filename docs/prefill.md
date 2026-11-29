@@ -24,7 +24,8 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
   in bf16, and an 8-bit `quantized_matmul` with ≥512 rows runs 4.5 TFLOPS in bf16
   vs 7.8 in fp16. `QWEN_FP16=1` (default) casts the language model to fp16 after
   load: prefill 8K 26.5→15.5 s, 32K 118→82 s (with the 2048 slab); decode
-  unchanged (bandwidth-bound, ~28 ms/token ≈ 9.5 GB / 400 GB/s). Verified
+  unchanged (bandwidth-bound: a 9B step reads 8.4 GB, a roof of 24.5 ms at the 352 GB/s our kernels
+  reach, 26.7 ms measured: [perf/2026-11-29/roofs.md](perf/2026-11-29/roofs.md)). Verified
   teacher-forced on 3.4K tokens: KL(bf16‖fp16)=0.0003, top-1 agreement 99.4%
   (9B); 0.0004 / 99.2% on the 27B; 0.0019 / 98.8% on the 35B (3-bit MoE
   amplifies the noise — still under a Q6 quant's 0.004; set `QWEN_FP16=0` if

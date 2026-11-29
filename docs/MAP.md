@@ -25,7 +25,8 @@ the 9B at 32K (emulated, 2026-11-18); q8 + an fp16 tail is better than q8 but no
 Compute-bound: 2048-token slabs, pfqmm GEMMs (bit-identical), fused SDPA from 32K keys,
 fp16 cast (the M1 has no fast bf16). Headline: 120K prefill ×1.27 with the fixed slab +
 pfqmm; 9B cold 2K ×1.09–1.11 of llama.cpp. Measured. Open: long-context attention is the next
-lever. `auto`'s 6–10 % on the first token (the drafters' prefill, main) is down to 0.98–1.04 × plain
+lever (roofs, 2026-11-29: a cold 2K prefill is at 79–87 % of the compute roof on both models, the 27B's at
+32K / 78K at 62 / 50 %, its attention at an inferred half of the 9B's rate: [perf/2026-11-29/roofs.md](perf/2026-11-29/roofs.md)). `auto`'s 6–10 % on the first token (the drafters' prefill, main) is down to 0.98–1.04 × plain
 cold and 0.93–1.07 on a hit with spec-prefill (in this branch since integ3, 9B, exact).
 
 ## Decode and batching performance — [decode.md](decode.md)
@@ -33,7 +34,8 @@ cold and 0.93–1.07 on a hit with spec-prefill (in this branch since integ3, 9B
 Bandwidth-bound step; mrqmm makes 3..16 rows cheap, so the 9B batches well to 16 rows
 (aggregate ~3.5–5× a single stream through the gateway). The step-ahead must stay intact.
 Under agentic load prefill, not the decode step, sets throughput. Measured on the 9B; the
-27B's batched decode (B ≥ 3) is not gated.
+27B's batched decode (B ≥ 3) is not gated. One-row decode is at the roof: 92 % (9B), 85 % cool / 70 %
+warm (27B) of the bandwidth our kernels reach ([perf/2026-11-29/roofs.md](perf/2026-11-29/roofs.md)).
 
 ## Metal kernels — [kernels.md](kernels.md)
 
@@ -44,7 +46,7 @@ kernel and end to end; numerics within the batched-decode class.
 
 ## Speculative decoding — [drafters.md](drafters.md)
 
-DFlash (9B) and DFlash2 (27B) for a lone greedy text row: ×1.4–2 on code / English, a loss
+DFlash (9B) and DFlash2 (27B) for a lone greedy text row: ×1.7–2 on code (English: ×1.13–1.30 on the 27B at 2K, below plain on the 9B), a loss
 on Russian prose, where the target's MTP head wins (×1.2–1.3). `QWEN_DRAFT=auto` loads both
 and picks per round: 27B greedy code ×1.94, English ×1.33, Russian ×1.20, short prose ×1.09–1.13
 of plain (T 0.6: ×1.78 / ×1.23 / ×1.20 / ×1.07–1.09), above plain in every cell and

@@ -216,7 +216,22 @@ message Ack {} message Empty {}
   - `auto` on Russian prose at long context: ×0.99 of our own plain decode at 32K on the 9B
     ([docs/perf/2026-11-18/decode_9b_bench.md](docs/perf/2026-11-18/decode_9b_bench.md)).
   - Speculation runs only for a lone row: a load with 3 concurrent requests gets nothing from the
-    drafters ([docs/drafters.md](docs/drafters.md)).
+    drafters ([docs/drafters.md](docs/drafters.md)). Paper estimate of 2026-11-29: a head round at depth 1
+    per row beats plain batched steps at B = 2–4 in every class (×1.04–1.67), deeper only on code. The one
+    GPU job that settles it: in one process, interleaved, a 9B head round for B = 2, 3, 4 rows at depth
+    1 and 2 against a B-row plain step at 2K
+    ([docs/perf/2026-11-29/spec_ceiling.md](docs/perf/2026-11-29/spec_ceiling.md#4-several-rows-paper-estimate-e)).
+  - The arm rule, after the replay of 2026-11-29: do not build a per-round predictor for a lone row (a
+    perfect one is worth ×1.24 median, a causal one gets 0–5 % of that). If `auto` is revisited: one
+    static choice per content class from a cost table, and the work goes into telling code from prose
+    early (detection over the first 64 tokens replays at 0.69–0.81 on code); code first, where every
+    rule misses on the 27B (0.85–0.94 measured).
+  - Roofs ([docs/perf/2026-11-29/roofs.md](docs/perf/2026-11-29/roofs.md)): one-row decode and short
+    prefill are at the hardware limit. What is left, by size: the 27B's long-context prefill attention
+    (inferred at half the 9B's rate: profile it on the stand's settings first), the cause of the 27B's
+    slowdown within a session (a long plain decode with the GPU clock and power logged), 16-row batched
+    decode on the 9B, long-context attention in the 9B's prefill and the 27B's q8 decode. The report
+    lists seven "not measured" items, each with the GPU job that settles it.
   - Memory of the 27B at long context: the prompt cache fills the whole budget, so the process peaks at
     the wired limit whatever one dialogue needs (stand note of 2026-11-20: limit 22 → peak 21.5–22.1 GB
     at 40K); a cap sized to the live dialogue, and a measured prefill reserve without drafters.

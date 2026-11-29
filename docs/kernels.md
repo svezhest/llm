@@ -21,7 +21,7 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
   (k permuted within each 64-group so x is one 16-byte load per row too), fp16
   dequant (0x6400 trick), fp32 accumulate, no threadgroup memory in the K loop.
   9B linears per step (all 8-bit shapes incl. lm_head): qmm 47 / 59 / 85 / 85 ms
-  → 32 / 32 / 33 / 46 ms at 3 / 4 / 8 / 16 rows (a 1-row qmv step is 30): weight
+  → 32 / 32 / 33 / 46 ms at 3 / 4 / 8 / 16 rows (a 1-row qmv step is 30 as a sum of separately timed ops; the whole step measures 27.0): weight
   streaming stays at qmv speed to 8 rows, 16 rows are MMA-bound (~5.8 TFLOPS).
   Whole decode step (same process A/B, ctx 1K): 56 / 86 / 93 → 31 / 34 / 52 ms at
   B = 4 / 8 / 16. Through the gateway (600-token prompts, 512-token answers):

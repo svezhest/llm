@@ -4,7 +4,9 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
 
 - Speculation runs only for a lone text row (greedy; sampling is opt-in); it is demoted to a
   batch row when another request would be admitted next to it.
-- DFlash (9B) and DFlash2 (27B) speed code and English up ×1.4–2; on Russian prose DFlash
+- DFlash (9B) and DFlash2 (27B) speed code up ×1.7–2. On English the 27B's DFlash2 gives ×1.13–1.30 at 2K
+  (×1.01–1.08 on short prompts) and the 9B's DFlash is below plain (×0.87–0.95, short ×0.80–0.82: the
+  gate runs of 2026-11-19, [perf/2026-11-29/spec_ceiling.md](perf/2026-11-29/spec_ceiling.md#found-inconsistent-with-the-traces)); on Russian prose DFlash
   loses to plain decoding (×0.74–0.83) and the target's own MTP head is the better drafter
   (×1.2–1.3 everywhere, ×1.8 on code).
 - `QWEN_DRAFT=auto` loads both and picks per round (`mtp.Chooser`): on the 27B oQ4e,
@@ -33,8 +35,18 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
   class's measured keep rate: 4 at the 27B's ~0.75, 7–8 at the 9B's 0.5–0.55, at most 8
   (a fixed 4 sent 9–59 % of the 9B's prose tokens to plain steps). A 2-row verify block
   costs ×1.17 of a step, 3–5 rows ×1.48–1.55 (the kernels' floor on this machine), which
-  caps the head at about (1 + keep rate) / 1.5.
+  caps the head at about (1 + keep rate) / 1.5 (the 27B microbench; in the loop the 9B's verify costs
+  1.01–1.13 steps for 2 rows and 1.18–1.41 for 4, a whole head round 1.19–1.30 steps at depth 1, and
+  the 27B's 3-row verify 1.70–1.78: [perf/2026-11-29/spec_ceiling.md](perf/2026-11-29/spec_ceiling.md#1-the-formula-check)).
 - Prompt lookup (`QWEN_LOOKUP=draft`) pays on turns that copy earlier text; default off.
+- What a better per-round decision could gain on a lone row (CPU replay of the 2026-11-19 traces):
+  with hindsight the arm + the head's depth is worth ×1.06–1.42 of the best fixed variant (median
+  ×1.24), but the keep rates of consecutive rounds are nearly uncorrelated, so a causal per-round
+  predictor gets 0–5 % of that (an EWMA cost-table policy replays at 0.925–0.952, below `auto`'s
+  measured 0.969). One static choice per content class replays at 0.998 (≥ 0.97 in 47 of 50 cells,
+  in-sample), but the server does not know the class and detecting it over the first 64 tokens fails
+  on code. For 2–4 rows a head round at depth 1 per row should beat plain batched steps (×1.04–1.67,
+  a paper estimate, not measured): [perf/2026-11-29/spec_ceiling.md](perf/2026-11-29/spec_ceiling.md).
 - Sampling: each token's noise is keyed by (seed, absolute position) ([api.md](api.md)), so a
   seeded request's speculative text is the plain loop's whatever the arm and block size (CPU
   tests; on the GPU within the verify's exactness class). Before (2026-11-17), the verify drew a

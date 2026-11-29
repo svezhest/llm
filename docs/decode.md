@@ -9,12 +9,17 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
 - Under agentic load prefill dominates the scheduler's busy time, so throughput moves with
   prompt-cache hits, not with the decode step.
 - The 35B MoE batches poorly with distinct prompts (each row reads its own experts).
+- Roofs (2026-11-29, computed, nothing re-measured): one-row plain decode runs at 92 % (9B) and at
+  85 % cool / 70 % warm (27B) of bytes-per-token / 352 GB/s, and stays at 88–90 % on the 9B to 80K;
+  16 batched rows are at 49–58 % (compute-bound linears). The 27B's slowdown within a session has no
+  known cause: [perf/2026-11-29/roofs.md](perf/2026-11-29/roofs.md).
 
 ## Continuous batching
 
 - **Continuous batching (measured 2026-10-11/12)**: 9B decode step 41 / 51 / 90 /
   127 / 133 ms at B = 1 / 2 / 4 / 8 / 16 (the design microbench and the worker agree
-  — no scheduler overhead). The ceiling is the M1 qmm row cost: MLX runs a per-row
+  — no scheduler overhead; the numbers of that date: with mrqmm and the later library the step is
+  26.6 / 34–42 / 52–61 ms at B = 1 / 8 / 16, every table side by side in [perf/2026-11-29/roofs.md](perf/2026-11-29/roofs.md)). The ceiling is the M1 qmm row cost: MLX runs a per-row
   qmv below 10 rows for 4096-wide projections (below 6 for wider), then a flat
   qmm_splitk, so 16 rows cost about 8 (hence `QWEN_MAX_BATCH=16`). 27B (5-bit)
   pays poorly: ×1.4 at B=2 … ×1.9 at B=8 (×3.7 at 16). 35B MoE: rows read ~B×8
