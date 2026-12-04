@@ -81,7 +81,7 @@ _ATTN_CALL = None
 
 def _rows_attention(self, x, mask=None, cache=None, position_ids=None,
                     position_embeddings=None, **kw):
-    """Qwen3_5Attention.__call__ (mlx-vlm 0.7.6, language.py 857-898) for a
+    """Qwen3_5Attention.__call__ (mlx-vlm 0.8.3, language.py 983-1024) for a
     RowsKV cache: projections, norms and RoPE batched (the library's
     _prepare_projected_qkv without a cache: positions are always explicit),
     cache update + SDPA per row with the same calls a lone row makes. Any
@@ -131,11 +131,20 @@ def _cascade_rows(attn, cache, queries, keys, values):
     return out if plan.inv is None else out[plan.inv]
 
 
+def _verify_qk_norm(layer, q, k):
+    """Qwen3_5BatchInvariantForward._normalize_gated_delta_qk (the verify
+    block's GDN q / k norm) as the layer's own _normalize_qk: the layer's eps
+    (1e-6 / head width) instead of the verifier's own 1e-6, so a verified
+    block computes what a plain prefill / decode step computes."""
+    return layer._normalize_qk(q, k)
+
+
 def _install_rows_attention(lm):
     """Patch Qwen3_5Attention (also the MoE model's attention: the same class)
-    once. -> False when `lm` is another architecture (no batching then)."""
+    and the verifier's GDN q / k norm (_verify_qk_norm) once. -> False when
+    `lm` is another architecture (no batching then)."""
     global _Q35, _ATTN_CALL
-    from mlx_vlm.models.qwen3_5 import language as q35
+    from mlx_vlm.models.qwen3_5 import language as q35, speculative_verifier
     layers = getattr(getattr(lm, "model", None), "layers", None) or []
     if not layers or not all(hasattr(x, "is_linear") and (x.is_linear or isinstance(
             x.self_attn, q35.Qwen3_5Attention)) for x in layers):
@@ -143,6 +152,8 @@ def _install_rows_attention(lm):
     if _ATTN_CALL is None:
         _Q35, _ATTN_CALL = q35, q35.Qwen3_5Attention.__call__
         q35.Qwen3_5Attention.__call__ = _rows_attention
+        speculative_verifier.Qwen3_5BatchInvariantForward._normalize_gated_delta_qk = (
+            staticmethod(_verify_qk_norm))
     return True
 
 

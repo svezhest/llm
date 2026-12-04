@@ -1,6 +1,8 @@
 """CPU-only fixtures: tiny RANDOM qwen3_5 / qwen3_5_moe language models (no
 weights, no GPU). The default device is the CPU before anything builds a
 stream, and the Metal-only RoPE kernels are off."""
+import contextlib
+import math
 import os
 import sys
 import types
@@ -52,15 +54,41 @@ def _one_prefill_scheduler(monkeypatch):
     monkeypatch.setattr(worker, "PREEMPT", 0)
 
 
+@contextlib.contextmanager
+def _conv_scale_by_in_channels():
+    """nn.Conv1d draws its weight from U(-s, s) with s = sqrt(1 / (in_channels
+    * kernel_size)) for any `groups` (MLX >= 0.32.4 divides in_channels by
+    groups): the depthwise GDN conv1d of the tiny models keeps the scale the
+    suite's prompts and seeds were chosen against. The same single draw from
+    the global key, so every later parameter is drawn as before too."""
+    init = nn.Conv1d.__init__
+
+    def conv_init(self, in_channels, out_channels, kernel_size, *a, **kw):
+        s = math.sqrt(1 / (in_channels * kernel_size))
+        uniform = mx.random.uniform
+        mx.random.uniform = lambda low, high, shape, **k: uniform(low=-s, high=s, shape=shape, **k)
+        try:
+            init(self, in_channels, out_channels, kernel_size, *a, **kw)
+        finally:
+            mx.random.uniform = uniform
+
+    nn.Conv1d.__init__ = conv_init
+    try:
+        yield
+    finally:
+        nn.Conv1d.__init__ = init
+
+
 def build_lm(kind="dense", wbits=None, dtype=mx.float16):
     mx.random.seed(0)
-    if kind == "dense":
-        lm = q35.LanguageModel(TextConfig(model_type="qwen3_5_text", intermediate_size=256,
-                                          **COMMON), VCFG)
-    else:
-        lm = q35moe.LanguageModel(MoeTextConfig(
-            model_type="qwen3_5_moe_text", num_experts=8, num_experts_per_tok=2,
-            shared_expert_intermediate_size=64, moe_intermediate_size=64, **COMMON), VCFG)
+    with _conv_scale_by_in_channels():
+        if kind == "dense":
+            lm = q35.LanguageModel(TextConfig(model_type="qwen3_5_text", intermediate_size=256,
+                                              **COMMON), VCFG)
+        else:
+            lm = q35moe.LanguageModel(MoeTextConfig(
+                model_type="qwen3_5_moe_text", num_experts=8, num_experts_per_tok=2,
+                shared_expert_intermediate_size=64, moe_intermediate_size=64, **COMMON), VCFG)
     if wbits:
         nn.quantize(lm, group_size=64, bits=wbits,
                     class_predicate=lambda p, m: hasattr(m, "to_quantized")

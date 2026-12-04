@@ -2,7 +2,7 @@
 the reasoning / answer split and the Done event."""
 
 import mlx.core as mx
-from mlx_vlm.tokenizer_utils import BPEStreamingDetokenizer, _remove_space
+from mlx_vlm.tokenizer_utils import BPEStreamingDetokenizer, StreamingDetokenizer, _remove_space
 
 import worker_pb2 as pb
 
@@ -23,7 +23,18 @@ class _BPEDetokenizer(BPEStreamingDetokenizer):
     """BPE-детокенизатор mlx-vlm 0.6.2, но байты, не складывающиеся в UTF-8,
     заменяются на U+FFFD (как tokenizer.decode в HF и детокенизатор mlx-lm),
     а не роняют генерацию. Недописанный символ по-прежнему ждёт следующих
-    байтов: слово сбрасывается только на токене, начинающемся с пробела."""
+    байтов: слово сбрасывается только на токене, начинающемся с пробела.
+    Своё состояние (`_unflushed`) и last_segment базового StreamingDetokenizer
+    (придерживает текст, кончающийся на U+FFFD); от класса mlx-vlm берутся
+    только tokenmap и байтовый декодер."""
+
+    last_segment = StreamingDetokenizer.last_segment
+
+    def reset(self):
+        self.offset = 0
+        self._unflushed = ""
+        self.text = ""
+        self.tokens = []
 
     def _flush(self):
         text = bytearray(self._byte_decoder[c] for c in self._unflushed).decode(
