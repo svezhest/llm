@@ -19,6 +19,9 @@ as 5-bit / 4-bit / oQ4e (oQ4e closest to the 5-bit). KV per model: 9B fp16, 27B 
 Long context on 32 GB needs the wired-limit dance. Measured; the mlx 0.32.3 / mlx-vlm 0.7.6
 stack is checked for exactness against the old one. No KV format below 8 bits passes the KL gate on
 the 9B at 32K (emulated, 2026-11-18); q8 + an fp16 tail is better than q8 but not built.
+Qwen4-35B-A3B: first run on branch `qwen4` (2026-12-04), equal to the library on the plain path, at the
+library's speed (2–3× slower than the Qwen3.6-35B); smoke only, not profiled
+([perf/2026-12-04/qwen4_first_run.md](perf/2026-12-04/qwen4_first_run.md)).
 
 ## Prefill — [prefill.md](prefill.md)
 

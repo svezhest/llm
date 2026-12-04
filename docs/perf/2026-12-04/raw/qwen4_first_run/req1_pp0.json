@@ -1,0 +1,1 @@
+{"model": "qwen4-35b-a3b-oq3e-ssd", "messages": [{"role": "user", "content": "Напиши на Python функцию, которая возвращает n-е число Фибоначчи итеративно, и объясни её в двух предложениях."}], "temperature": 0, "max_tokens": 400, "presence_penalty": 0}

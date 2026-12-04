@@ -12,6 +12,9 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
   rotation + fp16 tail passes at 8K and fails at 32K on code (×2.0 / ×2.4 of q8's KL); q8 with the
   newest 1024 tokens fp16 has 3–4× lower KL than q8, not built
   ([perf/2026-11-18/auto_gate_9b.md](perf/2026-11-18/auto_gate_9b.md#experiments-that-did-not-pay), `raw/kvq4/`).
+- Qwen4-35B-A3B (`qwen4_moe`, branch `qwen4`, mlx-vlm 0.8.3) runs through the worker at the
+  library's speed, 2–3× slower than the Qwen3.6-35B; fp16 KV (23.7 KB/token with the indexer state)
+  ([perf/2026-12-04/qwen4_first_run.md](perf/2026-12-04/qwen4_first_run.md)). Smoke only.
 - Model cards' benchmarks are not trusted: evaluate empirically.
 - Downloads: aria2c with per-file sha256, Xet off, never hard-killed (recipe below).
 
@@ -20,6 +23,12 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
 - **`qwen36-35b-a3b-mlx-ud3`** — Qwen3.6-35B-A3B, VL MoE (256 experts, ~3B active).
   MLX affine g64, 3-bit **Unsloth Dynamic** (mixed per-layer: embed 6b, attn/gates
   8b, shared-expert 4b, MoE experts 3b). ~16 GB. Needs the wired-limit dance on 32 GB.
+- **`qwen4-35b-a3b-oq3e-ssd`** (branch `qwen4` only) — Qwen4-35B-A3B, VL MoE on the `qwen4_moe`
+  architecture (Gated DeltaNet + Qwen Sparse Attention, gated residual, a 20B-parameter n-gram
+  embedding). MLX oQ3e (mixed 3 / 5 / 6 / 8-bit). The dir holds hard links to the shards of
+  `qwen4-35b-a3b-mlx-oq3e` and a manifest that leaves the n-gram table on SSD (mlx-vlm's
+  `prepare_external_ple_model`): **the source dir must stay**. ~16.8 GB resident text-only.
+  Tokenizer: the official `tokenizer-compat` files (no remote code). `QWEN_KV_BITS=0`.
 - **`ornith10-9b-mlx-8bit`** — Ornith-1.0-9B (deepreinforce-ai, agentic-coding RL
   finetune), dense VL, MLX 8-bit. ~10.4 GB. No wired-limit dance; 8-bit ≈ fp16 quality.
   Card benchmarks (SWE-bench 69%) are self-reported and implausibly high for the

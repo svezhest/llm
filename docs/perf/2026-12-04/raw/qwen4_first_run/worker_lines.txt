@@ -1,0 +1,87 @@
+## run1
+INFO  qwen.worker QWEN_TEXT_ONLY=1: vision tower not loaded (333 tensors, 0.83 GiB of checkpoint weights never read); image requests will be refused
+INFO  qwen.worker buffer pool limit 3.0 GB, clear after request: True, prompt cache: False
+INFO  qwen.worker prefill kernels: {'sdpa_fused': False, 'gdn_fast': False, 'verify_exact_max_t': 8}
+INFO  worker.pfqmm pfqmm: off (QWEN_PFQMM=0 or no Metal)
+INFO  qwen.worker GDN decode in-projections fused (QWEN_GDN_FUSE): 0 layers
+INFO  qwen.worker batching: max_batch 1, KV budget 3.08 GiB (cap 22.0 GiB, prefill reserve 2.4 GiB), KV 23720 B/token, recurrent state 61.5 MiB/row, reserve <= 4096 new tokens/row, prefill share 0.50, prompt cache off
+INFO  qwen.worker id=…e74bdb finish=stop gen_tokens=312 ttft_ms=8148 tps=26.5 cached=0 peak=16.94GB active=16.78GB pool=0.01GB queue_ms=2 batch=1.00
+INFO  qwen.worker id=…9a0def finish=stop gen_tokens=312 ttft_ms=594 tps=31.6 cached=0 peak=16.94GB active=16.78GB pool=0.01GB queue_ms=1 batch=1.00
+INFO  qwen.worker id=…514857 finish=length gen_tokens=250 ttft_ms=28881 tps=26.4 cached=0 peak=18.00GB active=16.87GB pool=0.13GB queue_ms=4 batch=1.00
+INFO  qwen.worker id=…526e11 finish=length gen_tokens=250 ttft_ms=73519 tps=25.0 cached=0 peak=18.29GB active=17.13GB pool=0.47GB queue_ms=14 batch=1.00
+## run1b
+INFO  qwen.worker QWEN_TEXT_ONLY=1: vision tower not loaded (333 tensors, 0.83 GiB of checkpoint weights never read); image requests will be refused
+INFO  qwen.worker buffer pool limit 3.0 GB, clear after request: True, prompt cache: False
+INFO  qwen.worker prefill kernels: {'sdpa_fused': False, 'gdn_fast': False, 'verify_exact_max_t': 8}
+INFO  worker.pfqmm pfqmm: off (QWEN_PFQMM=0 or no Metal)
+INFO  qwen.worker GDN decode in-projections fused (QWEN_GDN_FUSE): 0 layers
+INFO  qwen.worker batching: max_batch 1, KV budget 3.08 GiB (cap 22.0 GiB, prefill reserve 2.4 GiB), KV 23720 B/token, recurrent state 61.5 MiB/row, reserve <= 4096 new tokens/row, prefill share 0.50, prompt cache off
+INFO  qwen.worker id=…c73dac finish=length gen_tokens=400 ttft_ms=2389 tps=30.0 cached=0 peak=16.94GB active=16.78GB pool=0.01GB queue_ms=3 batch=1.00
+## run2
+INFO  qwen.worker QWEN_TEXT_ONLY=1: vision tower not loaded (333 tensors, 0.83 GiB of checkpoint weights never read); image requests will be refused
+INFO  qwen.worker language model cast to float16 (QWEN_FP16=1); rows of 1 lookup tables on SSD too
+INFO  qwen.worker buffer pool limit 3.0 GB, clear after request: True, prompt cache: False
+INFO  qwen.worker prefill kernels: {'sdpa_fused': True, 'gdn_fast': False, 'verify_exact_max_t': 8}
+INFO  worker.pfqmm pfqmm 5-bit g64: tested, 104 modules on (model.hyper_connection_mixer.input_mix_weight_up K=256 N=8192 M=256/264/288/296)
+INFO  worker.pfqmm pfqmm 6-bit g64: tested, 122 modules on (lm_head K=2048 N=248320 M=256/264/288/296)
+INFO  worker.pfqmm pfqmm 8-bit g64: tested, 139 modules on (model.layers.38.linear_attn.out_proj K=4096 N=2048 M=256/264/288/296)
+INFO  worker.pfqmm pfqmm: 365 modules on the 64-row prefill qmm, >= 64 rows (5-bit g64 tested, 6-bit g64 tested, 8-bit g64 tested)
+INFO  qwen.worker GDN in-projections fused by width: 23 x [z+b+a 8-bit, qkv alone]; 7 x [qkv+z+b+a 8-bit]
+INFO  qwen.worker GDN decode in-projections fused (QWEN_GDN_FUSE): 30 layers
+INFO  qwen.worker batching: max_batch 1, KV budget 3.08 GiB (cap 22.0 GiB, prefill reserve 2.4 GiB), KV 23720 B/token, recurrent state 61.5 MiB/row, reserve <= 4096 new tokens/row, prefill share 0.50, prompt cache off
+INFO  qwen.worker id=…9affd9 finish=stop gen_tokens=320 ttft_ms=4246 tps=29.3 cached=0 peak=16.94GB active=16.78GB pool=0.01GB queue_ms=1 batch=1.00
+INFO  qwen.worker id=…62b26d finish=stop gen_tokens=320 ttft_ms=258 tps=32.4 cached=0 peak=16.94GB active=16.78GB pool=0.01GB queue_ms=1 batch=1.00
+INFO  qwen.worker id=…0aea66 finish=length gen_tokens=250 ttft_ms=25095 tps=27.3 cached=0 peak=18.00GB active=16.86GB pool=0.13GB queue_ms=5 batch=1.00
+INFO  qwen.worker id=…f5b61b finish=length gen_tokens=250 ttft_ms=62444 tps=25.9 cached=0 peak=18.29GB active=17.13GB pool=0.47GB queue_ms=15 batch=1.00
+INFO  qwen.worker id=…17cde3 finish=length gen_tokens=250 ttft_ms=78012 tps=18.1 cached=0 peak=18.29GB active=17.13GB pool=0.47GB queue_ms=13 batch=1.00
+INFO  qwen.worker id=…9e15a9 finish=length gen_tokens=300 ttft_ms=2768 tps=19.2 cached=0 peak=17.52GB active=16.79GB pool=0.02GB queue_ms=2 batch=1.00
+INFO  qwen.worker id=…9d828b finish=length gen_tokens=250 ttft_ms=96230 tps=21.4 cached=0 peak=18.29GB active=17.11GB pool=0.49GB queue_ms=25 batch=1.00
+INFO  qwen.worker id=…a6070a finish=length gen_tokens=200 ttft_ms=499 tps=24.8 cached=0 peak=16.91GB active=16.77GB pool=0.01GB queue_ms=2 batch=1.00
+## run3
+INFO  qwen.worker QWEN_TEXT_ONLY=1: vision tower not loaded (333 tensors, 0.83 GiB of checkpoint weights never read); image requests will be refused
+INFO  qwen.worker language model cast to float16 (QWEN_FP16=1); rows of 1 lookup tables on SSD too
+INFO  qwen.worker buffer pool limit 3.0 GB, clear after request: True, prompt cache: True
+INFO  qwen.worker prefill kernels: {'sdpa_fused': True, 'gdn_fast': False, 'verify_exact_max_t': 8}
+INFO  worker.pfqmm pfqmm 5-bit g64: tested, 104 modules on (model.hyper_connection_mixer.input_mix_weight_up K=256 N=8192 M=256/264/288/296)
+INFO  worker.pfqmm pfqmm 6-bit g64: tested, 122 modules on (lm_head K=2048 N=248320 M=256/264/288/296)
+INFO  worker.pfqmm pfqmm 8-bit g64: tested, 139 modules on (model.layers.38.linear_attn.out_proj K=4096 N=2048 M=256/264/288/296)
+INFO  worker.pfqmm pfqmm: 365 modules on the 64-row prefill qmm, >= 64 rows (5-bit g64 tested, 6-bit g64 tested, 8-bit g64 tested)
+INFO  qwen.worker GDN in-projections fused by width: 23 x [z+b+a 8-bit, qkv alone]; 7 x [qkv+z+b+a 8-bit]
+INFO  qwen.worker GDN decode in-projections fused (QWEN_GDN_FUSE): 30 layers
+INFO  qwen.worker batching: max_batch 2, KV budget 3.08 GiB (cap 22.0 GiB, prefill reserve 2.4 GiB), KV 23720 B/token, recurrent state 61.5 MiB/row, reserve <= 4096 new tokens/row, prefill share 0.50, prompt cache 0.00 GiB live inside the budget (soft cap 3.0 GiB, evicted on demand)
+INFO  qwen.worker prompt cache: sparse-attention indexer state kept with the KV of prefill stores (fp16 KV only); reply KV, preemption stores, one KV copy, the disk tier and stores of quantized KV are off for this model (not built)
+INFO  qwen.worker id=…a55e9e prompt cache MISS (common prefix 0, 0 entries)
+INFO  qwen.worker id=…a55e9e prompt cache store: 53 tokens, 0 checkpoints, 65.8 MB (1 entries, 65.8 MB total) reused=0 gap=0 absorbed=0 pieces=1 states=64.5 MB
+INFO  qwen.worker id=…a55e9e finish=stop gen_tokens=320 ttft_ms=765 tps=25.6 cached=0 peak=16.94GB active=16.85GB pool=0.01GB queue_ms=1 batch=1.00
+INFO  qwen.worker id=…9469aa prompt cache MISS (common prefix 53, 1 entries)
+INFO  qwen.worker id=…9469aa prompt cache store: 333 tokens, 1 checkpoints, 136.8 MB (1 entries, 136.8 MB total) reused=0 gap=53 absorbed=1 pieces=1 states=129.1 MB
+INFO  qwen.worker id=…9469aa finish=length gen_tokens=300 ttft_ms=1091 tps=26.4 cached=0 peak=17.59GB active=16.92GB pool=0.01GB queue_ms=2 batch=1.00
+INFO  qwen.worker id=…3bec91 prompt cache MISS (common prefix 16, 1 entries)
+INFO  qwen.worker id=…3bec91 prompt cache store: 14441 tokens, 9 checkpoints, 978.7 MB (2 entries, 1115.4 MB total) reused=0 gap=16 absorbed=0 pieces=1 states=645.4 MB
+INFO  qwen.worker id=…3bec91 finish=length gen_tokens=250 ttft_ms=78131 tps=23.6 cached=0 peak=18.87GB active=18.24GB pool=0.48GB queue_ms=16 batch=1.00
+INFO  qwen.worker id=…f7ea53 prompt cache HIT: 14112/14448 tokens reused (common prefix 14425), prefilling 336
+INFO  qwen.worker id=…f7ea53 prompt cache store: 14447 tokens, 9 checkpoints, 986.4 MB (3 entries, 1252.2 MB total) reused=14112 gap=313 absorbed=0 pieces=2 states=645.4 MB
+INFO  qwen.worker id=…f7ea53 finish=length gen_tokens=250 ttft_ms=1172 tps=26.7 cached=14112 peak=19.04GB active=18.37GB pool=0.41GB queue_ms=16 batch=1.00
+INFO  qwen.worker id=…0cae87 prompt cache MISS (common prefix 16, 3 entries)
+INFO  qwen.worker id=…0cae87 prompt cache store: 32 tokens, 0 checkpoints, 65.3 MB (4 entries, 1317.5 MB total) reused=0 gap=16 absorbed=0 pieces=1 states=64.5 MB
+INFO  qwen.worker id=…2ad86f prompt cache MISS (common prefix 53, 4 entries)
+INFO  qwen.worker id=…2ad86f prompt cache store: 53 tokens, 0 checkpoints, 65.8 MB (5 entries, 1383.3 MB total) reused=0 gap=53 absorbed=0 pieces=1 states=64.5 MB
+INFO  qwen.worker id=…0cae87 finish=length gen_tokens=200 ttft_ms=4327 tps=22.0 cached=0 peak=18.34GB active=18.25GB pool=0.01GB queue_ms=2 batch=1.79
+INFO  qwen.worker id=…2ad86f finish=stop gen_tokens=337 ttft_ms=651 tps=25.2 cached=0 peak=18.34GB active=18.17GB pool=0.17GB queue_ms=5694 batch=1.47
+## run4
+INFO  qwen.worker QWEN_TEXT_ONLY=1: vision tower not loaded (333 tensors, 0.83 GiB of checkpoint weights never read); image requests will be refused
+INFO  qwen.worker language model cast to float16 (QWEN_FP16=1); rows of 1 lookup tables on SSD too
+INFO  qwen.worker buffer pool limit 3.0 GB, clear after request: True, prompt cache: False
+INFO  qwen.worker prefill kernels: {'sdpa_fused': True, 'gdn_fast': False, 'verify_exact_max_t': 8}
+INFO  worker.pfqmm pfqmm 5-bit g64: tested, 104 modules on (model.hyper_connection_mixer.input_mix_weight_up K=256 N=8192 M=256/264/288/296)
+INFO  worker.pfqmm pfqmm 6-bit g64: tested, 122 modules on (lm_head K=2048 N=248320 M=256/264/288/296)
+INFO  worker.pfqmm pfqmm 8-bit g64: tested, 139 modules on (model.layers.38.linear_attn.out_proj K=4096 N=2048 M=256/264/288/296)
+INFO  worker.pfqmm pfqmm: 365 modules on the 64-row prefill qmm, >= 64 rows (5-bit g64 tested, 6-bit g64 tested, 8-bit g64 tested)
+INFO  qwen.worker GDN in-projections fused by width: 23 x [z+b+a 8-bit, qkv alone]; 7 x [qkv+z+b+a 8-bit]
+INFO  qwen.worker GDN decode in-projections fused (QWEN_GDN_FUSE): 30 layers
+ERROR qwen.worker QWEN_BATCH_INVARIANT=1 refused: unquantized layers (Linear (unquantized) x40, QuantizedLinear 5-bit g64 x124, QuantizedLinear 6-bit g64 x182, QuantizedLinear 8-bit g128 x120, QuantizedLinear 8-bit g64 x42, QuantizedLinear 8-bit g64 N % 8 x40, QuantizedSwitchLinear (MoE experts) x120, fused GDN in-projection on quantized_matmul x30) are not row-exact at any B; the mode is off
+INFO  qwen.worker batching: max_batch 2, KV budget 3.08 GiB (cap 22.0 GiB, prefill reserve 2.4 GiB), KV 23720 B/token, recurrent state 61.5 MiB/row, reserve <= 4096 new tokens/row, prefill share 0.50, prompt cache off
+INFO  qwen.worker id=…20452d finish=stop gen_tokens=320 ttft_ms=445 tps=30.1 cached=0 peak=16.94GB active=16.78GB pool=0.01GB queue_ms=1 batch=1.00
+INFO  qwen.worker id=…0d3556 finish=length gen_tokens=200 ttft_ms=215 tps=29.6 cached=0 peak=16.91GB active=16.77GB pool=0.01GB queue_ms=1 batch=1.00
+INFO  qwen.worker id=…e7b256 finish=length gen_tokens=200 ttft_ms=199 tps=24.0 cached=0 peak=17.02GB active=16.86GB pool=0.17GB queue_ms=1 batch=1.99
+INFO  qwen.worker id=…901883 finish=stop gen_tokens=335 ttft_ms=281 tps=26.6 cached=0 peak=17.02GB active=16.79GB pool=0.01GB queue_ms=200 batch=1.59

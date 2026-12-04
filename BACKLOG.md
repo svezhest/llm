@@ -2,31 +2,30 @@
 
 ---
 
-# PRIORITY: Qwen4 (as soon as open weights exist)
+# PRIORITY: Qwen4
 
-State on 2026-11-19, from secondary coverage and posts on X (no primary Alibaba post was found):
-Qwen4-Max is out as a cloud model only (preview 2026-11-11, launch 2026-11-16, weights closed).
-Alibaba says smaller Qwen4 models will get open weights "soon", without a date; the sources disagree
-on whether a 27B is confirmed. Unsloth posted that Qwen4-27B will run on 16 GB of RAM (and that a
-12 GB variant is in work) with GGUFs on a new version of Unsloth Dynamic (3.1). No weights, model
-card or GGUF files exist yet. "16 GB" most likely means a 3-bit quant of a 27B (the Qwen3.8-27B
-`UD-Q3_K_XL` file is 13.4 GB), the same size class as our 27B stand, not a lighter model.
+**2026-12-04: `Qwen/Qwen4-35B-A3B` is out (Apache 2.0; no 27B yet) and runs through the worker** on
+branch `qwen4` (mlx-vlm 0.8.3): [docs/perf/2026-12-04/qwen4_first_run.md](docs/perf/2026-12-04/qwen4_first_run.md).
+Plain path equal to the library; prompt cache with the sparse-attention indexer state; two rows run.
+Speed is the library's: ~26–32 tok/s decode, ~200 tok/s prefill (the Qwen3.6-35B: 65–68 / ~600).
 
-Check for a release at most once a day. When a model card or weights appear:
-
-- [ ] Read the card and `config.json`: model type, layer pattern (GDN / full attention), hidden
-      size, vocabulary, whether the checkpoint keeps an MTP head, the chat template (thinking,
-      `reasoning_effort` levels). This decides how much of the worker carries over: the fast paths
-      (quantized-linear kernels, the fused GDN, the verify kernels) are written for `qwen3_5`.
-- [ ] Choose the checkpoint: an existing MLX conversion or our own quant; memory target as for
-      the 27B stand (a working limit of 24 GiB on the 32 GB machine, [docs/models.md](docs/models.md)).
-      A download needs the owner's OK.
-- [ ] Smoke on the plain MLX path, then the kernels' self-tests at load, the KV format check (KL
-      harness) and the greedy identity corpus.
-- [ ] Drafters: split the MTP head if the checkpoint has one (`scripts/perf/mtp/split_mtp.py`);
-      look for a DFlash drafter trained for the model; gate `auto` (`scripts/perf/mtp/gate_auto.sh`).
+- [x] Card and config read; checkpoint chosen (`oQ3e`, n-gram table on SSD); smoke on the plain
+      path; kernel self-tests at load.
+- [ ] Profile prefill and decode: where the time goes (MoE on `QuantizedSwitchLinear`, the
+      8192-wide mixers, n-gram rows from SSD + the host sync per forward, the indexer).
+- [ ] B = 2 is not equal to solo: compare logits (top-1, KL) to tell numerics from a defect.
+- [ ] fp16 vs bf16 quality (bf16 logits step 0.125–0.25); the default `presence_penalty` 1.5.
+- [ ] `reasoning_effort` → the template's `xhigh / high / low / off`; prompt-logprob spans for the
+      newline-free `<think>` format.
+- [ ] Reply KV / MOVE / disk tier / quantized-KV stores for the indexed cache (a conversation's
+      next turn misses without reply KV).
+- [ ] Drafters: the built-in MTP head (needs the 8192-wide state and a rollback of the indexer and
+      n-gram state), the third-party DFlash2 drafter (not downloaded, parked by the owner).
+- [ ] Before the library bump goes to `main`: A/B of the 9B and the 27B on the new stack, and the
+      13 CPU tests that fail on the library's new GDN epsilon.
 - [ ] The benchmark matrix against llama.cpp (Unsloth's GGUF) and stock mlx-vlm, as for the 27B and
       the 9B ([docs/perf/2026-11-17](docs/perf/2026-11-17/), [docs/perf/2026-11-18](docs/perf/2026-11-18/)).
+- [ ] Qwen4-27B when it appears (check at most once a day).
 
 ---
 

@@ -325,8 +325,20 @@ class Engine:
         tpl = getattr(self.processor, "chat_template", None) or getattr(_tok, "chat_template", "") or ""
         import jinja2
         import jinja2.meta
+        import jinja2.ext
+
+        class _Generation(jinja2.ext.Extension):
+            # transformers' {% generation %} … {% endgeneration %} (the assistant
+            # token mask): plain jinja2 does not know the tag (Qwen4's template)
+            tags = {"generation"}
+
+            def parse(self, parser):
+                next(parser.stream)
+                return parser.parse_statements(["name:endgeneration"], drop_needle=True)
+
         self._template_vars = jinja2.meta.find_undeclared_variables(
-            jinja2.Environment().parse(tpl)) - {"messages", "tools", "add_generation_prompt"}
+            jinja2.Environment(extensions=[_Generation]).parse(tpl)) \
+            - {"messages", "tools", "add_generation_prompt"}
         # vLLM: a template that never names "developer" gets it as system
         self._developer = '"developer"' in tpl or "'developer'" in tpl
         self._think = [_tok.convert_tokens_to_ids(t) for t in (THINK_OPEN, THINK_CLOSE)]
