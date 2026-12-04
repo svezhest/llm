@@ -10,7 +10,7 @@ import pcdisk
 
 from .config import (CLEAR_CACHE, GIB, log, PREFILL_STEP, PROMPT_CACHE, PROMPT_CACHE_GB,
                      PROMPT_CACHE_MOVE)
-from .pcache import _Inherit, _Seg
+from .pcache import _indexed, _Inherit, _Seg
 from .stream import _GenState
 
 
@@ -40,6 +40,11 @@ class _StoreMixin:
                 return None
             if any(not hasattr(row.cache[j], "keys") for j in self.fa_layers):
                 return None
+            if _indexed(row.cache):              # (Engine.load logs it once)
+                log.debug("id=%s prompt cache: the row's KV past its prompt is not stored (reply "
+                          "KV / preemption: not built for a sparse-attention indexer's cache)",
+                          row.req.id)
+                return None
             from mlx_vlm.models.cache import ArraysCache
             stacked = self.gdn is not None
             idx = mx.array([i if stacked else 0], dtype=mx.int32)
@@ -68,9 +73,10 @@ class _StoreMixin:
         is never moved, a row still fp16 at its prefill's end stores by copy:
         _prompt_cache). Not with the disk tier (QWEN_PROMPT_CACHE_DISK: an
         evicted entry's RAM stays held until written, and its pending write
-        may share a segment the move empties; not built)."""
+        may share a segment the move empties; not built). Not for a model
+        whose attention caches hold indexer state (`indexed`; not built)."""
         return bool(PROMPT_CACHE_MOVE and PROMPT_CACHE and self.max_batch == 1
-                    and self.eng._pcache.disk is None)
+                    and self.eng._pcache.disk is None and not self.indexed)
 
     def move_state(self):
         if self._move_on():
@@ -84,7 +90,8 @@ class _StoreMixin:
             x for x, ok in (("QWEN_PROMPT_CACHE=1", PROMPT_CACHE),
                             ("QWEN_MAX_BATCH=1 (max_batch is %d)" % self.max_batch,
                              self.max_batch == 1),
-                            ("no QWEN_PROMPT_CACHE_DISK", self.eng._pcache.disk is None))
+                            ("no QWEN_PROMPT_CACHE_DISK", self.eng._pcache.disk is None),
+                            ("attention caches without indexer state", not self.indexed))
             if not ok)
 
     def _lost(self, row):

@@ -119,20 +119,43 @@ def _act_dtype(lm):
 
 def _kv_token_bytes(lm, bits):
     """Full-attention KV bytes per token of one row: fp16, or `bits`-bit values
-    in uint32 words plus an fp16 scale and bias per 64-element group."""
+    in uint32 words plus an fp16 scale and bias per 64-element group; + the
+    sparse-attention indexer's state where a layer has one (_index_token_bytes)."""
     n_fa = sum(1 for x in lm.model.layers if not x.is_linear)
     elems = 2 * n_fa * lm.args.num_key_value_heads * lm.args.head_dim
-    return elems * 2 if not bits else int(elems * (bits / 8 + 4 / 64))
+    kv = elems * 2 if not bits else int(elems * (bits / 8 + 4 / 64))
+    return kv + _index_token_bytes(lm)
+
+
+def _index_token_bytes(lm):
+    """Indexer state per token of one row, summed over the attention layers
+    that have an indexer (mlx-vlm qwen4 QSA; QSAKVCache, kept unquantized
+    beside quantized KV): its raw keys (kv_heads x head_dim, fp16), the
+    position id (int32; text positions), and the block summaries (one key
+    per compress_ratio tokens)."""
+    n = 0
+    for x in lm.model.layers:
+        ix = None if x.is_linear else getattr(getattr(x, "self_attn", None), "indexer", None)
+        if ix is not None:
+            k = ix.kv_heads * ix.head_dim * 2
+            n += k + 4 + k // ix.compress_ratio
+    return n
 
 
 def _gdn_row_bytes(lm):
-    """Recurrent state of one row: conv state (fp16) + delta-rule state (fp32)."""
+    """Recurrent state of one row: conv state (fp16) + delta-rule state (fp32);
+    a layer with the n-gram embedding (qwen4 PLE) also holds its conv
+    window (fp16) and the previous token ids (int64)."""
     n = 0
     for layer in lm.model.layers:
         if layer.is_linear:
             la = layer.linear_attn
             n += (la.conv_kernel_size - 1) * la.conv_dim * 2 \
                 + la.num_v_heads * la.head_v_dim * la.head_k_dim * 4
+        ple = getattr(layer, "ple", None)
+        if ple is not None:
+            n += ple.short_conv_state_len * ple.hc_count * ple.hidden_size * 2 \
+                + ple.ple_embedding.context_len * 8
     return n
 
 

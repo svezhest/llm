@@ -133,9 +133,28 @@ def _cache_arrays(caches):
         if hasattr(c, "cache"):
             arrs += [a for a in c.cache if a is not None]
         else:
-            for x in (c.keys, c.values):
+            for x in _kv_of(c):
                 arrs += list(x) if isinstance(x, (tuple, list)) else [x]
     return arrs
+
+
+def _kv_of(c):
+    """The arrays of an attention layer's cache an entry keeps, each with
+    the tokens on axis -2: keys and values and, for a layer with a sparse
+    attention indexer (mlx-vlm qwen4 QSAKVCache), the indexer's raw keys
+    (B, L, D) and positions (B, L) as (B, L, 1). Its block summaries are
+    not kept: a cache without them gets them recomputed from these at its
+    next indexer call (qwen4_exp/language.py select_from_projected; the
+    library's own trim drops them so)."""
+    ik = getattr(c, "index_keys", None)
+    if ik is None:
+        return (c.keys, c.values)
+    return (c.keys, c.values, ik, c.index_position_ids[..., None])
+
+
+def _indexed(cache):
+    """A cache list with sparse-attention indexer state (_kv_of)."""
+    return any(getattr(c, "index_keys", None) is not None for c in cache)
 
 
 def _lcp(a, b):
@@ -199,9 +218,10 @@ class _Seg:
     """KV of tokens [a, b) of every full-attention layer, in buffers of its
     own (copied out of a row's cache, never a view of one). kv[j] = (k, v) of
     the j-th full-attention layer in cache order: (1, Hkv, b-a, D) arrays, or
-    for quantized KV (packed, scales, biases) tuples. Immutable; shared by
-    every entry whose chain covers it, freed when the last one goes (plain
-    object references)."""
+    for quantized KV (packed, scales, biases) tuples; a layer with a sparse
+    attention indexer has its indexer's keys and positions after them
+    (_kv_of). Immutable; shared by every entry whose chain covers it, freed
+    when the last one goes (plain object references)."""
     __slots__ = ("a", "b", "kv", "arrays", "nbytes", "__weakref__")
 
     def __init__(self, a, b, kv):
@@ -217,7 +237,7 @@ class _Seg:
         def own(x):
             return tuple(_own_slice(y, a, b) for y in x) if isinstance(x, (tuple, list)) \
                 else _own_slice(x, a, b)
-        seg = cls(a, b, [(own(c.keys), own(c.values)) for c in cache if not hasattr(c, "cache")])
+        seg = cls(a, b, [tuple(own(x) for x in _kv_of(c)) for c in cache if not hasattr(c, "cache")])
         if sync:
             mx.eval(seg.arrays)
         return seg
@@ -231,7 +251,7 @@ class _Seg:
         tail (< one 256-token KVCache step) that `nbytes` does not count."""
         def view(x):
             return tuple(y[..., a:b, :] for y in x) if isinstance(x, (tuple, list)) else x[..., a:b, :]
-        return cls(a, b, [(view(c.keys), view(c.values)) for c in cache if not hasattr(c, "cache")])
+        return cls(a, b, [tuple(view(x) for x in _kv_of(c)) for c in cache if not hasattr(c, "cache")])
 
     @classmethod
     def take(cls, cache, b, a=0):
@@ -256,12 +276,14 @@ class _Seg:
                 continue
             k0 = c.keys[0] if isinstance(c.keys, (tuple, list)) else c.keys
             if a == 0 and k0.shape[-2] - b < getattr(type(c), "step", 256):
-                kv.append((view(c.keys), view(c.values)))
+                kv.append(tuple(view(x) for x in _kv_of(c)))
                 continue
-            k, v = own(c.keys), own(c.values)
-            mx.eval(k, v)
+            parts = tuple(own(x) for x in _kv_of(c))
+            mx.eval(parts)
             c.keys = c.values = None            # the old buffer goes before the next layer's copy
-            kv.append((k, v))
+            if len(parts) > 2:
+                c.index_keys = c.index_position_ids = None
+            kv.append(parts)
         return cls(a, b, kv)
 
     def sub(self, a, b):
@@ -274,7 +296,7 @@ class _Seg:
         def view(x):
             return tuple(y[..., lo:hi, :] for y in x) if isinstance(x, (tuple, list)) \
                 else x[..., lo:hi, :]
-        return _Seg(a, b, [(view(k), view(v)) for k, v in self.kv])
+        return _Seg(a, b, [tuple(view(x) for x in kv) for kv in self.kv])
 
     @staticmethod
     def estimate(cache, a, b):
@@ -284,7 +306,7 @@ class _Seg:
         for c in cache:
             if hasattr(c, "cache"):
                 continue
-            for x in (c.keys, c.values):
+            for x in _kv_of(c):
                 for y in (x if isinstance(x, (tuple, list)) else (x,)):
                     n += y.nbytes // y.shape[-2] * (b - a)
         return n
@@ -511,6 +533,10 @@ class _PrefixCache:
                 n = cls()
                 n.keys = build([x[0][..., a:b, :] for x, a, b in sl], tail)
                 n.values = build([x[1][..., a:b, :] for x, a, b in sl], tail)
+                if len(sl[0][0]) > 2:                   # the indexer's keys and positions (_kv_of)
+                    n.index_keys = mx.concatenate([x[2][..., a:b, :] for x, a, b in sl], axis=-2)
+                    n.index_position_ids = mx.concatenate(
+                        [x[3][..., a:b, :] for x, a, b in sl], axis=-2)[..., 0]
             n.offset = at
             out.append(n)
             if move:
@@ -706,9 +732,21 @@ class _PrefixCache:
         at its deepest checkpoint instead)."""
         if kv_start is None:
             kv_start = KV_KWARGS["quantized_kv_start"]
+        quantized = _quantized(cache)
+        if _indexed(cache) or (seg is not None and any(len(kv) > 2 for kv in seg.kv)):
+            # Built for prefill stores of fp16 KV only: a quantized cache
+            # (QSAQuantizedKVCache), a reply, a preempted row's or a moved
+            # row's buffers are refused here, before anything changes
+            why = ("quantized KV" if quantized
+                   else "a row's own buffers (preemption, one KV copy)"
+                   if seg is not None or moved is not None
+                   else "reply KV" if reply is not None else None)
+            if why is not None:
+                log.info("prompt cache: entry of %d tokens not kept: %s is not supported for "
+                         "a sparse-attention indexer's cache", len(ids), why)
+                return None, []
         if tick:
             self.seq += 1
-        quantized = _quantized(cache)
         L = len(ids)
         ckpts = dict(ckpts)
         pieces, lo = [], 0

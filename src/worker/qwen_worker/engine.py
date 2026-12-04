@@ -162,6 +162,41 @@ def _load_model(model_path, text_only=False):
     return model, processor, skipped
 
 
+class _CastRows:
+    """A lookup table that is no nn.Module (mlx-vlm qwen4's n-gram table
+    left on SSD, ple_storage: QuantizedMMapNGramEmbedding dequantizes its
+    rows with bf16 scales) with its rows given back in `dtype`. A module
+    cast never reaches it, and bf16 rows beside fp16 activations would
+    promote the residual stream (and every cache written from it) to fp32."""
+
+    def __init__(self, table, dtype):
+        self.table, self.dtype = table, dtype
+
+    def __call__(self, ids):
+        return self.table(ids).astype(self.dtype)
+
+    lookup = __call__
+
+    def __getattr__(self, name):        # row_count, row_width, stats, ...
+        return getattr(self.table, name)
+
+
+def _fp16_cast(lm):
+    """QWEN_FP16: the language model's bf16 parameters to fp16, and the rows
+    of any lookup table outside the module tree (an `ngram_embedding` that
+    is no nn.Module) to fp16 too -> how many such tables were wrapped."""
+    import mlx.nn as nn
+    lm.apply(lambda a: a.astype(mx.float16) if a.dtype == mx.bfloat16 else a)
+    n = 0
+    for _, m in lm.named_modules():
+        t = getattr(m, "ngram_embedding", None)
+        if t is not None and not isinstance(t, (nn.Module, _CastRows)):
+            m.ngram_embedding = _CastRows(t, mx.float16)
+            n += 1
+    mx.eval(lm.parameters())
+    return n
+
+
 def _exit_soon(code=70):
     """The scheduler gave up: exit after the error events went out, so launchd
     (KeepAlive) restarts the worker instead of a live process refusing
@@ -217,10 +252,9 @@ class Engine:
                 log.warning("QWEN_TEXT_ONLY=1: %s has no vision tower to skip; image requests "
                             "will be refused", type(self.model).__module__)
         if FP16:
-            lm = self.model.language_model
-            lm.apply(lambda a: a.astype(mx.float16) if a.dtype == mx.bfloat16 else a)
-            mx.eval(lm.parameters())
-            log.info("language model cast to float16 (QWEN_FP16=1)")
+            n = _fp16_cast(self.model.language_model)
+            log.info("language model cast to float16 (QWEN_FP16=1)%s",
+                     f"; rows of {n} lookup tables on SSD too" if n else "")
         auto = DRAFT == "auto"
         draft_dir, mtp_path = DRAFT, DRAFT_MTP
         if auto and not cfg.BATCH_INVARIANT:
@@ -417,6 +451,10 @@ class Engine:
                  f"{PROMPT_CACHE_GB:.1f} GiB, evicted on demand)" if PROMPT_CACHE else "off")
         log.info("cascade attention (QWEN_CASCADE): %s", self.sched.cascade_state())
         log.info("prompt cache move (QWEN_PROMPT_CACHE_MOVE): %s", self.sched.move_state())
+        if PROMPT_CACHE and self.sched.indexed:
+            log.info("prompt cache: sparse-attention indexer state kept with the KV of prefill "
+                     "stores (fp16 KV only); reply KV, preemption stores, one KV copy, the disk "
+                     "tier and stores of quantized KV are off for this model (not built)")
         if self.sched.cascade_kernel:   # also when cascade is off now: set_cascade(True) later
             lm = self.model.language_model
             a = lm.args
@@ -425,6 +463,11 @@ class Engine:
         if PROMPT_CACHE and pcdisk.DIR and pcdisk.ENV_ERRORS:
             log.error("prompt cache disk: off (QWEN_PROMPT_CACHE_DISK=%s): unparsable %s",
                       pcdisk.DIR, ", ".join(pcdisk.ENV_ERRORS))
+        elif PROMPT_CACHE and pcdisk.DIR and self.sched.indexed:
+            # its files hold K/V per layer only (pcdisk's "struct"), not the indexer's state
+            log.warning("prompt cache disk: off (QWEN_PROMPT_CACHE_DISK=%s): not built for a "
+                        "model whose attention caches hold sparse-attention indexer state",
+                        pcdisk.DIR)
         elif PROMPT_CACHE and pcdisk.DIR:
             try:
                 disk = pcdisk.DiskTier(pcdisk.DIR, pcdisk.GB * GIB, self._disk_key(),

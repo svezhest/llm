@@ -123,6 +123,12 @@ class _Scheduler(_AdmitMixin, _PrefillMixin, _SpecMixin, _StoreMixin, _CascadeMi
         self.kv_fp16 = _kv_token_bytes(self.lm, 0) + head
         self.kv_q = _kv_token_bytes(self.lm, self.kv["kv_bits"]) + (head if self.kv["kv_bits"] else 0)
         self.gdn_row = _gdn_row_bytes(self.lm)
+        # attention caches with a sparse-attention indexer's state (mlx-vlm
+        # qwen4 QSAKVCache): the prompt cache keeps it for prefill stores of
+        # fp16 KV only (pcache._kv_of); reply KV, preemption stores, one KV
+        # copy and the disk tier are off for them
+        from mlx_vlm.models.cache import make_prompt_cache
+        self.indexed = any(hasattr(c, "update_indexer") for c in make_prompt_cache(self.lm))
         self.cv = threading.Condition()
         self.waiting = collections.deque()
         self.rows: list[_Row] = []

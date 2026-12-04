@@ -139,11 +139,54 @@ def _verify_qk_norm(layer, q, k):
     return layer._normalize_qk(q, k)
 
 
+_Q4_CALL = None                       # qwen4: Qwen4ExpAttention.__call__, once installed
+_Q4_QSA = None                        # qwen4: Qwen4ExpBatchInvariantForward._qsa_attention
+
+
+def _row_positions(position_ids, i):
+    """Row i's position ids of a batched step ((B, L) or mRoPE (3, B, L))."""
+    if position_ids is None:
+        return None
+    return position_ids[i:i + 1] if position_ids.ndim == 2 else position_ids[:, i:i + 1]
+
+
+def _rows_qsa(self, x, mask=None, cache=None, position_ids=None, position_embeddings=None):
+    """Qwen4ExpAttention.__call__ for a RowsKV cache: every row alone through
+    the library's call, with its own cache. A row's sparse attention depends
+    on its own state (the indexer's keys and block summaries, its block
+    selection, dense below the indexer's budget): what a lone row computes,
+    the same calls. Any other cache goes to the library method."""
+    if not isinstance(cache, RowsKV):
+        return _Q4_CALL(self, x, mask=mask, cache=cache, position_ids=position_ids,
+                        position_embeddings=position_embeddings)
+    if cache.plan is not None or mask is not None:
+        raise RuntimeError("a RowsKV step of a sparse-attention layer: no groups, no mask")
+    return mx.concatenate([
+        _Q4_CALL(self, x[i:i + 1], cache=c, position_ids=_row_positions(position_ids, i),
+                 position_embeddings=position_embeddings)
+        for i, c in enumerate(cache.caches)], axis=0)
+
+
+def _rows_qsa_invariant(self, attention, hidden_states, cache, position_ids, mask):
+    """Qwen4ExpBatchInvariantForward._qsa_attention (the library's decode
+    path) for a RowsKV cache: every row alone, as _rows_qsa."""
+    if not isinstance(cache, RowsKV):
+        return _Q4_QSA(self, attention, hidden_states, cache, position_ids, mask)
+    if cache.plan is not None or mask is not None:
+        raise RuntimeError("a RowsKV step of a sparse-attention layer: no groups, no mask")
+    return mx.concatenate([
+        _Q4_QSA(self, attention, hidden_states[i:i + 1], c, _row_positions(position_ids, i), None)
+        for i, c in enumerate(cache.caches)], axis=0)
+
+
 def _install_rows_attention(lm):
     """Patch Qwen3_5Attention (also the MoE model's attention: the same class)
-    and the verifier's GDN q / k norm (_verify_qk_norm) once. -> False when
-    `lm` is another architecture (no batching then)."""
-    global _Q35, _ATTN_CALL
+    and the verifier's GDN q / k norm (_verify_qk_norm) once; for a model
+    whose attention has a sparse-attention indexer (mlx-vlm qwen4: a
+    subclass), its attention and the library's decode path too (_rows_qsa,
+    _rows_qsa_invariant). -> False when `lm` is another architecture (no
+    batching then)."""
+    global _Q35, _ATTN_CALL, _Q4_CALL, _Q4_QSA
     from mlx_vlm.models.qwen3_5 import language as q35, speculative_verifier
     layers = getattr(getattr(lm, "model", None), "layers", None) or []
     if not layers or not all(hasattr(x, "is_linear") and (x.is_linear or isinstance(
@@ -154,14 +197,28 @@ def _install_rows_attention(lm):
         q35.Qwen3_5Attention.__call__ = _rows_attention
         speculative_verifier.Qwen3_5BatchInvariantForward._normalize_gated_delta_qk = (
             staticmethod(_verify_qk_norm))
+    if _Q4_CALL is None and any(hasattr(x.self_attn, "indexer") for x in layers if not x.is_linear):
+        from mlx_vlm.models.qwen4_exp import language as q4
+        _Q4_CALL, _Q4_QSA = q4.Qwen4ExpAttention.__call__, q4.Qwen4ExpBatchInvariantForward._qsa_attention
+        q4.Qwen4ExpAttention.__call__ = _rows_qsa
+        q4.Qwen4ExpBatchInvariantForward._qsa_attention = _rows_qsa_invariant
     return True
 
 
 def _gdn_zero(layer, dtype):
-    """The state Qwen3_5GatedDeltaNet starts from (a 1-token prompt has none yet)."""
+    """The state Qwen3_5GatedDeltaNet starts from (a 1-token prompt has none
+    yet); a layer with the n-gram embedding (qwen4 PLE) also starts from what
+    the library takes for none: a zero conv window and an all-EOS token
+    context (Qwen4ExpPLELayer._short_conv, Qwen4ExpNGramEmbedding.__call__)."""
     la = layer.linear_attn
-    return [mx.zeros((1, la.conv_kernel_size - 1, la.conv_dim), dtype=dtype),
-            mx.zeros((1, la.num_v_heads, la.head_v_dim, la.head_k_dim), dtype=mx.float32)]
+    out = [mx.zeros((1, la.conv_kernel_size - 1, la.conv_dim), dtype=dtype),
+           mx.zeros((1, la.num_v_heads, la.head_v_dim, la.head_k_dim), dtype=mx.float32)]
+    ple = getattr(layer, "ple", None)
+    if ple is not None:
+        e = ple.ple_embedding
+        out += [mx.zeros((1, ple.short_conv_state_len, ple.hc_count * ple.hidden_size), dtype=dtype),
+                mx.full((1, e.context_len), e.eos_token_id, dtype=mx.int64)]
+    return out
 
 
 def _gdn_stack(lm, row_caches, dtype):
@@ -175,8 +232,8 @@ def _gdn_stack(lm, row_caches, dtype):
             continue
         parts = [list(rc[i].cache) if rc[i].cache[0] is not None else _gdn_zero(layer, dtype)
                  for rc in row_caches]
-        b = ArraysCache(size=2)
-        b.cache = [mx.concatenate([p[j] for p in parts], axis=0) for j in range(2)]
+        b = ArraysCache(size=len(parts[0]))
+        b.cache = [mx.concatenate([p[j] for p in parts], axis=0) for j in range(len(parts[0]))]
         out[i] = b
     for i in out:
         for rc in row_caches:
@@ -189,7 +246,7 @@ def _gdn_take(gdn, keep):
     idx = mx.array(keep, dtype=mx.int32)
     out = {}
     for i, c in gdn.items():
-        out[i] = ArraysCache(size=2)
+        out[i] = ArraysCache(size=len(c.cache))
         out[i].cache = [a[idx] for a in c.cache]
     return out
 
@@ -198,7 +255,7 @@ def _gdn_concat(a, b):
     from mlx_vlm.models.cache import ArraysCache
     out = {}
     for i in a:
-        out[i] = ArraysCache(size=2)
+        out[i] = ArraysCache(size=len(a[i].cache))
         out[i].cache = [mx.concatenate([x, y], axis=0) for x, y in zip(a[i].cache, b[i].cache)]
     return out
 

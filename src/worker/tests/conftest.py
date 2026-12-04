@@ -99,6 +99,76 @@ def build_lm(kind="dense", wbits=None, dtype=mx.float16):
     return lm
 
 
+Q4 = dict(
+    model_type="qwen4_moe_text", hidden_size=128, num_hidden_layers=8, num_attention_heads=4,
+    num_key_value_heads=2, head_dim=64, linear_num_value_heads=4, linear_num_key_heads=2,
+    linear_key_head_dim=64, linear_value_head_dim=64, linear_conv_kernel_dim=4, num_experts=8,
+    num_experts_per_tok=2, shared_expert_intermediate_size=64, moe_intermediate_size=64,
+    rms_norm_eps=1e-6, vocab_size=V, max_position_embeddings=4096, full_attention_interval=4,
+    hc_count=4, hc_lowrank=32, ple_layer_ids=[2], ple_embed_dim=512, ple_conv_kernel_size=4,
+    ngram_size=3, heads_per_ngram=8, ngram_vocab_size_base=1000,
+    make_ngram_vocab_size_divisible_by=128, split_ngram_parts=4, indexer_n_heads=4,
+    indexer_kv_heads=1, indexer_head_dim=32, indexer_budget=16, indexer_compress_ratio=4,
+    eos_token_id=EOS,
+    rope_parameters={"type": "default", "mrope_section": [3, 3, 2], "rope_theta": 100000,
+                     "partial_rotary_factor": 0.25})
+
+
+def build_qwen4(dtype=mx.float32, head_bits=None):
+    """A tiny random qwen4_moe text model: (GDN, GDN, GDN, QSA) x 2, each with
+    a MoE, 4 hyper-connection streams, the n-gram embedding (PLE) on layer
+    index 1 (ple_layer_ids are 1-based), a QSA indexer that goes sparse past
+    16 keys (4 blocks of 4). `head_bits`: 4-bit group-64 weights (where the
+    input width allows) and the lm_head at that width, as the conversion
+    writes the real model (6-bit head); the parameters in `dtype` first."""
+    from mlx_vlm.models.qwen4_moe.config import TextConfig as Q4TextConfig
+    from mlx_vlm.models.qwen4_moe_text import qwen4_moe_text as q4t
+    mx.random.seed(0)
+    c = Q4TextConfig(**Q4)
+    lm = q4t.LanguageModel(c, c)
+    lm.apply(lambda a: a.astype(dtype) if a.dtype in (mx.float32, mx.bfloat16, mx.float16) else a)
+    if head_bits:
+        def pred(p, m):
+            if not hasattr(m, "to_quantized") or m.weight.shape[-1] % 64:
+                return False
+            return {"bits": head_bits, "group_size": 64, "mode": "affine"} \
+                if p.endswith("lm_head") else True
+        nn.quantize(lm, group_size=64, bits=4, class_predicate=pred)
+    mx.eval(lm.parameters())
+    return lm
+
+
+def library_greedy(lm, ids, n):
+    """mlx-vlm's own loop: ids[:-1] prefilled in one call, then greedy decode
+    from the last prompt token with the library's positions. The pick is the
+    argmax of the log-probabilities in the logits' dtype, as the library's
+    sampler and ours take it (a raw argmax of half-precision logits differs
+    at near-ties). -> the tokens before EOS (the scheduler sends no EOS)."""
+    cache = lm.make_cache()
+    lm._position_ids = lm._rope_deltas = None
+    lm(mx.array([ids[:-1]]), cache=cache)
+    y, out = ids[-1], []
+    for _ in range(n):
+        lg = lm(mx.array([[y]]), cache=cache).logits[:, -1, :]
+        y = mx.argmax(lg - mx.logsumexp(lg, axis=-1, keepdims=True), axis=-1).item()
+        if y == EOS:
+            break
+        out.append(y)
+    return out
+
+
+@pytest.fixture(scope="session")
+def qwen4():
+    return build_qwen4(mx.float32)
+
+
+@pytest.fixture(scope="session")
+def qwen4_q6():
+    """The real model's decode layout: 4-bit weights, 6-bit lm_head, fp16
+    (as after the QWEN_FP16 cast)."""
+    return build_qwen4(mx.float16, head_bits=6)
+
+
 IMAGE, VISION_START = VCFG.image_token_id, VCFG.vision_start_token_id
 
 
@@ -251,6 +321,8 @@ def view(caches):
             continue
         for x in (c.keys, c.values):
             out += [y[..., :c.offset, :] for y in (x if isinstance(x, (tuple, list)) else [x])]
+        if getattr(c, "index_keys", None) is not None:          # a qwen4 QSA indexer's state
+            out += [c.index_keys, c.index_position_ids]
     return out
 
 
