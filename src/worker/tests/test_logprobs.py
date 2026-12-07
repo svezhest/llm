@@ -524,6 +524,45 @@ def test_check_rejects(chat):
     assert check(logprobs=True, top_logprobs=20) == ("", False)
 
 
+@pytest.mark.parametrize("thinking", [False, True])
+def test_tokenize_is_the_generation_prompt(chat, thinking, monkeypatch):
+    """Engine.tokenize / the Tokenize RPC: the ids a generation of the same
+    request prefills (count == Usage.prompt_tokens), template kwargs and
+    add_generation_prompt included; a prompt past the context limit is counted
+    (Check refuses it); a request the template refuses is the request's error."""
+    kw = dict(chat_template_kwargs_json=json.dumps({"enable_thinking": thinking}))
+
+    def request(messages=MSGS, **params):
+        return pb.Request(id="t", messages=[pb.Message(**m) for m in messages],
+                          params=pb.Params(**params))
+    ids, err, internal = chat.tokenize(request(**kw))
+    assert (err, internal) == ("", False)
+    assert ids == chat.processor.tokenizer.encode(render(None, None, [dict(m) for m in MSGS],
+                                                         enable_thinking=thinking))
+    evs = generate(chat, MSGS, "g", max_tokens=2, temperature=0.0, **kw)
+    assert evs[-1].done.usage.prompt_tokens == len(ids)
+    other, _, _ = chat.tokenize(request(
+        chat_template_kwargs_json=json.dumps({"enable_thinking": not thinking})))
+    assert len(other) != len(ids)
+    bare, _, _ = chat.tokenize(request(add_generation_prompt=False, **kw))
+    assert bare == ids[:len(bare)] and len(bare) < len(ids)
+    # through the servicer: count, the limit, the model id
+    sv = worker.WorkerServicer(chat, threading.Event(), 1)
+    r = sv.Tokenize(request(**kw), None)
+    assert (r.count, list(r.tokens), r.max_model_len, r.error) == (
+        len(ids), ids, worker.MAX_CONTEXT, "")
+    assert r.model == chat.model_id
+    # past the limit: counted here, refused by Check
+    monkeypatch.setattr(worker, "MAX_CONTEXT", len(ids) - 1)
+    assert chat.tokenize(request(**kw)) == (ids, "", False)
+    assert "maximum context length" in chat.check(request(**kw))[0]
+    assert sv.Tokenize(request(**kw), None).max_model_len == len(ids) - 1
+    # the request's own fault -> error, not internal
+    ids, err, internal = chat.tokenize(request(
+        chat_template_kwargs_json=json.dumps({"chat_template": "x"})))
+    assert ids == [] and "chat template kwargs" in err and not internal
+
+
 # --- the real tokenizer + template (no model) ----------------------------------------------
 @pytest.fixture(scope="module")
 def ornith():

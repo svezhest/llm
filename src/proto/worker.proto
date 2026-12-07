@@ -8,6 +8,7 @@ service Worker {
   rpc Cancel(CancelReq) returns (Ack);
   rpc Health(Empty)     returns (HealthReply);
   rpc Check(Request)     returns (CheckReply);    // would Generate reject it? (before queueing)
+  rpc Tokenize(Request)  returns (TokenizeReply); // the prompt Generate would build, as token ids
   rpc Shutdown(Empty)   returns (Ack);
 }
 
@@ -139,5 +140,15 @@ message HealthReply {
 }
 // error empty = ok; internal: the worker failed (500), else the request is bad (400)
 message CheckReply { string error = 1; string model = 2; bool internal = 3; }
+// The request's prompt as Generate would tokenize it (chat template, tools, template
+// kwargs, images through the image processor): `tokens`, their `count` (= what
+// Usage.prompt_tokens would report) and the context limit `max_model_len`. No length
+// check (a prompt longer than the limit is counted, not refused), no generation, no
+// queue. error / internal as in CheckReply.
+message TokenizeReply {
+  string error = 1; bool internal = 2; string model = 3;
+  uint32 count = 4; uint32 max_model_len = 5;
+  repeated uint32 tokens = 6;
+}
 message Ack {}
 message Empty {}

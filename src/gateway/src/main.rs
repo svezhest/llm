@@ -76,6 +76,7 @@ async fn main() -> anyhow::Result<()> {
     let metrics_state = state.clone();
     let app = Router::new()
         .route("/v1/chat/completions", post(api::chat_completions))
+        .route("/tokenize", post(api::tokenize))
         .route("/v1/models", get(api::list_models))
         .route("/health", get(api::health))
         .route("/metrics", get(move || {

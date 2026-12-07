@@ -123,6 +123,15 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
 - **Model id** = the worker's weights dir name (Health.model, Start.model, Check.model);
   `model` in a request must be it or a GATEWAY_SERVED_MODEL_NAMES alias, else 404
   (vLLM). `MODEL_NAME` is gone.
+- **`POST /tokenize`** (vLLM's route, the chat form only): the body of a
+  `/v1/chat/completions` request → `{"count", "max_model_len", "tokens", "token_strs": null}`.
+  The prompt is built by the code a generation uses (gateway `to_pb`, worker `_render` +
+  `_encode_prompt`, images through the image processor: `Engine.tokenize`, the `Tokenize`
+  RPC), so `count` is the `usage.prompt_tokens` the same body would report. Sampling fields
+  are checked and have no effect. No queue slot, no generation, no MLX; no context-length
+  check (a prompt past `max_model_len` = `QWEN_MAX_CONTEXT` is counted, not refused: that
+  is what the route is for). `prompt` (the completion form) and `return_token_strs: true`
+  are a 400. Needs a worker with the RPC (an older one → 502).
 - **Gateway `ReqGuard`** (Drop) owns both slots (`pool::Slot`: permit + its gauge,
   decremented on drop) AND fires `Worker.Cancel` on client disconnect. Without
   owning the permits there, `queue_depth` stuck non-zero after a mid-stream disconnect.

@@ -673,6 +673,34 @@ class Engine:
             return f"{type(e).__name__}: {e}", True
         return "", False
 
+    def tokenize(self, req: pb.Request):
+        """The prompt Generate would build for this request -> (ids, error,
+        internal): the same rendering and the same encoding (text:
+        _encode_prompt; images: through the image processor, _vision_inputs, no
+        text-only count), so len(ids) is the Usage.prompt_tokens a generation
+        would report. No length check: the count is asked for exactly when a
+        prompt may not fit. Handler thread: no model, no queue."""
+        tmp_files = []
+        try:
+            images, tmp_files = materialize_images(list(req.images))
+            formatted, _ = self._render(req, images)
+            if images:
+                ids = self._vision_inputs(formatted, images)["input_ids"].reshape(-1).tolist()
+            else:
+                ids = list(self._encode_prompt(req, formatted))
+            return ids, "", False
+        except _Reject as e:
+            return [], str(e), False
+        except Exception as e:  # noqa: BLE001 — a worker fault, not the request's
+            log.exception("tokenize failed: %s", req.id)
+            return [], f"{type(e).__name__}: {e}", True
+        finally:
+            for f in tmp_files:
+                try:
+                    os.unlink(f)
+                except OSError:
+                    pass
+
     # --- prompt preparation ----------------------------------------------
     def _vision_inputs(self, formatted, images):
         """Handler thread: an image prompt through mlx-vlm 0.6.2's

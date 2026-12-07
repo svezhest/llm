@@ -205,6 +205,11 @@ loaded; `/v1/models` is 503 while the worker is down. The request's `"model"` mu
 be that id or a `GATEWAY_SERVED_MODEL_NAMES` alias, anything else is a 404 (see
 **model** below).
 
+`POST /tokenize` takes the same body as `/v1/chat/completions` and returns
+`{"count", "max_model_len", "tokens"}`: the prompt's token count exactly as a
+generation would report it in `usage.prompt_tokens`, without generating
+([docs/api.md](docs/api.md)).
+
 **API behaviour = vLLM.** The reference is `vllm serve` (v0.30) with the card's
 recipe (`--tool-call-parser qwen3_xml --reasoning-parser qwen3`); where this gateway
 cannot do what vLLM does it says so with a 400 instead of ignoring the field.

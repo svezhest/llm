@@ -150,20 +150,10 @@ pub async fn chat_completions(State(st): State<AppState>, body: Bytes) -> Respon
         Ok(v) => v,
         Err(e) => return error(StatusCode::BAD_REQUEST, "BadRequestError", &e.to_string(), None),
     };
-    let Some(fields) = raw.as_object() else {
-        return error(StatusCode::BAD_REQUEST, "BadRequestError", "request body must be a JSON object", None);
-    };
-    if let Err(e) = request::check_fields(fields) {
-        return bad_request(e);
-    }
-    // vLLM answers 400 (not 422) for a request that does not fit the schema too.
-    let req: ChatRequest = match serde_json::from_value(raw.clone()) {
+    let req = match chat_request(raw) {
         Ok(r) => r,
-        Err(e) => return error(StatusCode::BAD_REQUEST, "BadRequestError", &e.to_string(), None),
+        Err(resp) => return resp,
     };
-    if let Err(e) = request::validate(&req) {
-        return bad_request(e);
-    }
     // vLLM: the response id is chatcmpl-<request_id> when the client gives one. The
     // worker gets an id unique per generation (Cancel goes by it): a client reusing a
     // request_id for concurrent requests must not cancel the other one.
@@ -243,6 +233,91 @@ pub async fn chat_completions(State(st): State<AppState>, body: Bytes) -> Respon
     } else {
         json_response(st, job).await.into_response()
     }
+}
+
+/// A chat body checked as vLLM checks it (fields, schema, values) -> the request, or
+/// the 400 to answer with.
+fn chat_request(raw: Value) -> Result<ChatRequest, Response> {
+    let Some(fields) = raw.as_object() else {
+        return Err(error(StatusCode::BAD_REQUEST, "BadRequestError",
+                         "request body must be a JSON object", None));
+    };
+    request::check_fields(fields).map_err(bad_request)?;
+    // vLLM answers 400 (not 422) for a request that does not fit the schema too.
+    let req: ChatRequest = serde_json::from_value(raw)
+        .map_err(|e| error(StatusCode::BAD_REQUEST, "BadRequestError", &e.to_string(), None))?;
+    request::validate(&req).map_err(bad_request)?;
+    Ok(req)
+}
+
+/// POST /tokenize (vLLM's route, the chat form): the body of a /v1/chat/completions
+/// request -> `{"count", "max_model_len", "tokens", "token_strs": null}`, the prompt as a
+/// generation would tokenize it (chat template, tools, template kwargs, images), so
+/// `count` is the `usage.prompt_tokens` that request would report. Everything that
+/// shapes the prompt goes through the same code as a chat request; sampling fields
+/// are checked and have no effect. No queue slot, no generation, and no context-length
+/// check: a prompt longer than `max_model_len` is counted, not refused.
+pub async fn tokenize(State(st): State<AppState>, body: Bytes) -> Response {
+    let mut raw: Value = match serde_json::from_slice(&body) {
+        Ok(v) => v,
+        Err(e) => return error(StatusCode::BAD_REQUEST, "BadRequestError", &e.to_string(), None),
+    };
+    if let Some(fields) = raw.as_object_mut() {
+        if let Err(e) = request::tokenize_fields(fields) {
+            return bad_request(e);
+        }
+    }
+    let req = match chat_request(raw) {
+        Ok(r) => r,
+        Err(resp) => return resp,
+    };
+    let id = format!("tokenize-{}", Uuid::new_v4().simple());
+    let pbreq = match request::to_pb(&id, &req) {
+        Ok(r) => r,
+        Err(e) => return bad_request(e),
+    };
+    let mut client = st.client.clone();
+    let limit = check_timeout();
+    let mut treq = tonic::Request::new(pbreq);
+    treq.set_timeout(limit);
+    let r = match tokio::time::timeout(limit, client.tokenize(treq)).await {
+        Ok(Ok(r)) => r.into_inner(),
+        Ok(Err(e)) if is_busy(&e) || e.code() == tonic::Code::DeadlineExceeded => {
+            return busy(&format!("worker busy: {}", e.message()));
+        }
+        Ok(Err(e)) => {
+            metrics::counter!("qwen_errors_total", "kind" => "rpc").increment(1);
+            let msg = if e.code() == tonic::Code::Unimplemented {
+                "worker is older than the gateway (no Tokenize RPC)".to_string()
+            } else {
+                e.to_string()
+            };
+            return error(StatusCode::BAD_GATEWAY, "rpc", &msg, None);
+        }
+        Err(_) => {
+            warn!(id = %id, timeout_s = limit.as_secs_f64(), "worker Tokenize timed out");
+            return busy(&format!("worker busy: no answer to the tokenize request within {}s",
+                                 limit.as_secs_f64()));
+        }
+    };
+    if let Some(m) = &req.model {
+        if *m != r.model && !served_names().contains(m) {
+            return error(StatusCode::NOT_FOUND, "NotFoundError",
+                         &format!("The model `{m}` does not exist."), Some("model"));
+        }
+    }
+    if r.internal {
+        return error(StatusCode::INTERNAL_SERVER_ERROR, "InternalServerError", &r.error, None);
+    }
+    if !r.error.is_empty() {
+        return error(StatusCode::BAD_REQUEST, "BadRequestError", &r.error, None);
+    }
+    Json(json!({
+        "count": r.count,
+        "max_model_len": r.max_model_len,
+        "tokens": r.tokens,
+        "token_strs": null,
+    })).into_response()
 }
 
 /// GATEWAY_CHECK_TIMEOUT_S (default 30): how long Check may take before a 503.

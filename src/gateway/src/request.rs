@@ -256,6 +256,20 @@ pub fn check_fields(body: &Map<String, Value>) -> Result<(), BadRequest> {
     Ok(())
 }
 
+/// POST /tokenize: the keys of vLLM's tokenize request that its chat request does not
+/// have, taken off the body (the rest is checked as a chat request). The completion
+/// form (`prompt`) and `return_token_strs` are not implemented -> 400.
+pub fn tokenize_fields(body: &mut Map<String, Value>) -> Result<(), BadRequest> {
+    if body.contains_key("prompt") {
+        return bad("`prompt` (the completion form of /tokenize) is not supported by this \
+                    server; send `messages`", "prompt");
+    }
+    match body.remove("return_token_strs") {
+        None | Some(Value::Null | Value::Bool(false)) => Ok(()),
+        Some(_) => bad("`return_token_strs` is not supported by this server", "return_token_strs"),
+    }
+}
+
 /// List caps (vLLM has none; these bound the per-request setup the worker does before
 /// generating — a stop string is matched on every chunk, a bad word is tokenized
 /// twice, an allowed-ids list becomes a vocab mask). allowed_token_ids: 2^18 covers a
@@ -873,6 +887,20 @@ mod tests {
         assert_eq!(template_kwargs_with(&r, "x", Some(true)).get("enable_thinking"), Some(&json!(true)));
         let r = req(json!({})).ok().unwrap();
         assert_eq!(template_kwargs_with(&r, "x", Some(true)).get("enable_thinking"), Some(&json!(true)));
+    }
+
+    #[test]
+    fn tokenize_only_fields() {
+        let body = |v: Value| v.as_object().unwrap().clone();
+        let mut b = body(json!({"messages": [], "return_token_strs": false, "tools": []}));
+        assert!(tokenize_fields(&mut b).is_ok());
+        assert!(!b.contains_key("return_token_strs") && b.contains_key("tools"));
+        // what is left is a chat body: nothing in it is unknown to the chat checks
+        assert!(check_fields(&b).is_ok());
+        let mut b = body(json!({"messages": [], "return_token_strs": true}));
+        assert_eq!(tokenize_fields(&mut b).err().unwrap().param, Some("return_token_strs"));
+        let mut b = body(json!({"prompt": "hi"}));
+        assert_eq!(tokenize_fields(&mut b).err().unwrap().param, Some("prompt"));
     }
 
     #[test]

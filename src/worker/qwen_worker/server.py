@@ -12,7 +12,7 @@ import grpc
 import worker_pb2 as pb
 import worker_pb2_grpc as pb_grpc
 
-from .config import DEFAULT_MODEL, GEN_SLOTS, log
+from .config import DEFAULT_MODEL, GEN_SLOTS, MAX_CONTEXT, log
 from .engine import Engine
 
 
@@ -64,6 +64,13 @@ class WorkerServicer(pb_grpc.WorkerServicer):
         # grammar checks, nothing that touches MLX.
         error, internal = self.engine.check(request)
         return pb.CheckReply(error=error, internal=internal, model=self.engine.model_id)
+
+    def Tokenize(self, request, context):
+        # As Check: own pool thread, beside the generations; template, tokenizer
+        # and (for images) the image processor, no model.
+        ids, error, internal = self.engine.tokenize(request)
+        return pb.TokenizeReply(error=error, internal=internal, model=self.engine.model_id,
+                                count=len(ids), max_model_len=MAX_CONTEXT, tokens=ids)
 
     def Shutdown(self, request, context):
         log.warning("shutdown requested")
