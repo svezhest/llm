@@ -286,6 +286,28 @@ def test_quantized_child_of_fp16_parent(dense, small):
     check_cold(pc, Cold(dense, **kw))
 
 
+# --- quantized KV: siblings that share a prefix shorter than quantized_kv_start ---
+@pytest.mark.parametrize("start, hits", [(0, True), (40, False)])
+def test_siblings_share_a_short_prefix(dense, small, start, hits):
+    """Parallel sessions: the same tools + system (24 tokens, a slab end), then
+    different long first messages. With the start past the shared part the
+    quantized entry of the first is not resumable there and the sibling
+    prefills everything (the log's MISS with a non-zero common prefix);
+    with QWEN_KV_START=0 it resumes at the shared slab end. Either way the
+    answer is a cold run's and every entry restores as cold."""
+    kw = dict(kv_bits=8, kv_start=start)
+    head, a, b = ([IM_START] + x for x in prompts([23, 39, 39], 192))   # system, user, user
+    sched = scheduler(dense, **kw)
+    pc = sched.eng._pcache
+    run(sched, [request(head + a, 2, "a")])
+    r = request(head + b, 6, "b")
+    out = run(sched, [r])["b"]
+    assert all(e.quantized for e in pc.entries)
+    assert r.reused == (24 if hits else 0)
+    assert out == cold(dense, head + b, 6, "b", **kw)
+    assert check_cold(pc, Cold(dense, **kw))
+
+
 # --- A-T8: admission keeps the entry it would resume from (finding 1) ------------
 def test_admission_keeps_the_resumable_entry(dense, small):
     """Quantized KV (start 40): an entry sharing the longest prefix with the

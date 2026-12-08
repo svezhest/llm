@@ -76,7 +76,16 @@ MAX_CONTEXT = int(os.environ.get("QWEN_MAX_CONTEXT", "131072"))
 # which the 9B (11.6 GB loaded) can afford. Keep q8 for the 27B (64 KB/token
 # fp16 = 8.4 GB @128K, over budget) and q4 for the 35B.
 KV_BITS = int(os.environ.get("QWEN_KV_BITS", "4"))
-KV_KWARGS = {"kv_bits": KV_BITS or None, "kv_group_size": 64, "quantized_kv_start": 5000}
+# QWEN_KV_START (default 5000): a quantized-KV row keeps its KV fp16 until its
+# cache holds this many tokens, then the whole cache is quantized. A quantized
+# prompt-cache entry is resumable only from the start on (a cold run below it
+# reads fp16 KV, the entry holds quantized), so prompts that share a prefix
+# SHORTER than the start (tools + system of parallel sessions)
+# never reuse it from a long sibling: each prefills it again. 0 = quantized
+# from the first token: every checkpoint of an entry is a resume point, a hit
+# still equals a cold run (which then quantizes from the first slab too).
+KV_START = max(0, int(os.environ.get("QWEN_KV_START", "5000")))
+KV_KWARGS = {"kv_bits": KV_BITS or None, "kv_group_size": 64, "quantized_kv_start": KV_START}
 
 # Chunked prefill: process a long prompt in N-token slabs instead of one giant
 # matmul, so the prefill ACTIVATION peak (not the KV cache) stays bounded. A 39K

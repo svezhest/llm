@@ -118,6 +118,19 @@ Current conclusions (the state of all topics: [MAP.md](MAP.md)):
   offset; a previous vision request leaves its own delta there). Text-only.
   7.5K shared system prompt, new conversation: TTFT 14.4 → 0.20 s, byte-identical.
 
+- **Short shared prefixes on quantized KV (2026-12-08).** With q8 KV a
+  quantized entry is not resumable below `quantized_kv_start` (5000), so parallel sessions that
+  share only tools + system (a prefix shorter than that) each prefill that part again: the log
+  shows `MISS (common prefix N)` with N > 0 and nothing reused.
+  `QWEN_KV_START=0` (new knob) makes every checkpoint resumable; CPU test
+  `test_siblings_share_a_short_prefix`. GPU check on the 9B (q8 KV, `QWEN_BATCH_INVARIANT=1`, 2026-12-08, a smoke,
+  two separate processes): a 6.8K-token sibling after a 7.8K one resumes at the system block
+  (2,653 tokens cached, 11.0 s vs 17.0 s with the default start, where it is a MISS); 7 of 7 hits
+  equal their cold runs at either setting; 5 of 6 short greedy answers are the same between the
+  settings (below 5000 tokens the KV is q8 instead of fp16: the usual near-tie class). With the
+  default start a sibling shorter than 5000 tokens is stored fp16 and does serve the others, so
+  the loss needs every parallel first prompt to be long.
+
 ## Partial store
 
   **Partial store (2026-10-17)**: a text `_prefill` that stops early — cancel at the slab
